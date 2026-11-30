@@ -7,6 +7,7 @@
     compare    compare runs against a baseline, paired by task
     submit     copy a finished run into results/ in its public form (no paths, no transcripts)
     validate   check results/ (what CI runs on every pull request)
+    readme     rebuild the board figure and tables in README.md from results/
     publish    build the leaderboard dataset and static Space from results/
     traps      write the loop-trap task suite to a directory
     harnesses  list the harnesses and whether each can run here
@@ -234,7 +235,7 @@ def cmd_compare(a: argparse.Namespace) -> int:
 
 
 def cmd_submit(a: argparse.Namespace) -> int:
-    from agent_loop_bench import submit
+    from agent_loop_bench import figure, submit
 
     model = json.loads(Path(a.model_json).read_text()) if a.model_json else None
     bench = None
@@ -243,7 +244,23 @@ def cmd_submit(a: argparse.Namespace) -> int:
     dest = submit.submit(a.run_dir, a.results, a.model_id, profile=a.profile, model=model, server=a.server,
                          harness_version=a.harness_version, hardware=a.hardware, submitter=a.submitter,
                          notes=a.notes, bench=bench)
-    print(f"wrote {dest}; check it with `alb validate {a.results}` and open a pull request")
+    print(f"wrote {dest}")
+    root = Path(a.results).resolve().parent
+    if (root / "README.md").is_file() and figure.START in (root / "README.md").read_text():
+        figure.update(a.results, root / "README.md", root / "docs" / "board.svg")
+        print("updated the board in README.md and docs/board.svg")
+    print(f"check it with `alb validate {a.results}` and open a pull request")
+    return 0
+
+
+def cmd_readme(a: argparse.Namespace) -> int:
+    from agent_loop_bench import figure
+
+    current = figure.update(a.results, a.readme, a.figure, check=a.check)
+    if a.check and not current:
+        print(f"{a.readme} or {a.figure} does not match {a.results}: run `alb readme` and commit the result")
+        return 1
+    print(f"{a.readme} and {a.figure} " + ("are up to date" if current else "updated"))
     return 0
 
 
@@ -363,6 +380,13 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("validate", help="check a results directory")
     p.add_argument("results", nargs="?", default="results")
     p.set_defaults(fn=cmd_validate)
+
+    p = sub.add_parser("readme", help="rebuild the board figure and tables shown in README.md")
+    p.add_argument("results", nargs="?", default="results")
+    p.add_argument("--readme", default="README.md")
+    p.add_argument("--figure", default="docs/board.svg")
+    p.add_argument("--check", action="store_true", help="change nothing; fail when they are out of date")
+    p.set_defaults(fn=cmd_readme)
 
     p = sub.add_parser("publish", help="build the Agent Loop Index dataset and static Space from results/")
     p.add_argument("results", nargs="?", default="results",

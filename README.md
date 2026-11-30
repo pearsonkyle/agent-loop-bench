@@ -15,6 +15,37 @@ build the **Agent Loop Index** leaderboard on Hugging Face.
 **Leaderboard:** https://huggingface.co/spaces/pearsonkyle/agent-loop-index
 (scores as a dataset: https://huggingface.co/datasets/pearsonkyle/agent-loop-index)
 
+## Current results
+
+<!-- board:start -->
+
+[![Where each model's attempts went](docs/board.svg)](https://huggingface.co/spaces/pearsonkyle/agent-loop-index)
+
+| Rank | Model | Quant | Solved | Coding | Loop traps | Stuck in a loop | Any loop | Did not finish |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Gemma 4 E2B QAT * | Q4_0 | 50% (14/28) | 50% (9/18) | 50% (5/10) | 0% (0/28) | 11% (3/28) | 4% (1/28) |
+
+\* provisional: fewer than 3 samples per task.
+
+**In [`results/`](results/README.md):** 1 model(s), 6 run(s), 168 attempts. Each run records its sampling settings, server, harness and benchmark version.
+
+<details><summary>Every run, by serving settings</summary>
+
+| Model | Profile | Reasoning | Sampling | Solved | Stuck in a loop | Any loop | Did not finish | Benchmark |
+|---|---|---|---|---|---|---|---|---|
+| Gemma 4 E2B QAT | `none_think-off` (ranked) | off | temperature 1.0, top_p 0.95, top_k 64 | 50% (14/28) | 0% (0/28) | 11% (3/28) | 4% (1/28) | 0.1.0 |
+| Gemma 4 E2B QAT | `none_think-on` | on | temperature 1.0, top_p 0.95, top_k 64 | 46% (13/28) | 0% (0/28) | 7% (2/28) | 0% (0/28) | 0.1.0 |
+| Gemma 4 E2B QAT | `presence1.5_think-off` | off | temperature 1.0, top_p 0.95, top_k 64, presence_penalty 1.5 | 57% (16/28) | 0% (0/28) | 4% (1/28) | 0% (0/28) | 0.1.0 |
+| Gemma 4 E2B QAT | `presence1.5_think-on` | on | temperature 1.0, top_p 0.95, top_k 64, presence_penalty 1.5 | 54% (15/28) | 0% (0/28) | 0% (0/28) | 0% (0/28) | 0.1.0 |
+| Gemma 4 E2B QAT | `repeat1.1_think-off` | off | temperature 1.0, top_p 0.95, top_k 64, repeat_penalty 1.1 | 50% (14/28) | 0% (0/28) | 7% (2/28) | 0% (0/28) | 0.1.0 |
+| Gemma 4 E2B QAT | `repeat1.1_think-on` | on | temperature 1.0, top_p 0.95, top_k 64, repeat_penalty 1.1 | 46% (13/28) | 0% (0/28) | 0% (0/28) | 0% (0/28) | 0.1.0 |
+
+</details>
+
+<!-- board:end -->
+
+The figure and tables above are generated from [`results/`](results/README.md) by `alb readme`.
+
 ## Install
 
 ```bash
@@ -63,7 +94,8 @@ alb validate
 
 Then open a pull request with the new files under `results/`. Each result records the benchmark
 version and commit, the server, the harness and the full sampling settings, so different quants
-and sampling parameters of one model sit side by side. See [CONTRIBUTING.md](CONTRIBUTING.md).
+and sampling parameters of one model sit side by side. [CONTRIBUTING.md](CONTRIBUTING.md) has the
+full steps, and also covers adding tasks, harnesses and translations.
 
 ## More
 

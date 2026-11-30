@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from agent_loop_bench import cli, publish, submit
+from agent_loop_bench import cli, figure, publish, submit
 
 GENERATED = "2026-11-29T00:00:00Z"
 LIMITS = {"max_turns": 40, "max_tokens": 16384, "context_window": 131072, "attempt_timeout": 7200}
@@ -240,3 +240,27 @@ def test_cli_submit_validate_publish(results: Path, tmp_path: Path, capsys: pyte
     assert "fresh-model" in capsys.readouterr().out.lower()
     (results / "fresh-model" / "model.json").write_text("{}")
     assert cli.main(["validate", str(results)]) == 1
+
+
+def test_readme_figure_and_tables_follow_the_results(results: Path, tmp_path: Path, capsys: pytest.CaptureFixture) -> None:
+    readme = tmp_path / "README.md"
+    readme.write_text(f"# Title\n\n{figure.START}\nold\n{figure.END}\n\ntail\n")
+    fig = tmp_path / "docs" / "board.svg"
+    assert cli.main(["readme", str(results), "--readme", str(readme), "--figure", str(fig), "--check"]) == 1
+    assert cli.main(["readme", str(results), "--readme", str(readme), "--figure", str(fig)]) == 0
+    assert cli.main(["readme", str(results), "--readme", str(readme), "--figure", str(fig), "--check"]) == 0
+    text, image = readme.read_text(), fig.read_text()
+    assert text.startswith("# Title") and text.endswith("tail\n") and "old" not in text
+    assert "](docs/board.svg)" in text and "| =1 | STRONG | Q4_0 | 93% (39/42) |" in text
+    assert "`repeat1.1_think-on` | on |" in text and "WEAK *" in text and "4 run(s), 140 attempts" in text
+    assert image.startswith("<svg") and image.count("<title>") == 7 and "93%" in image and "/secret" not in image
+    # a submit made inside a checkout refreshes both
+    (results.parent / "README.md").write_text(text)
+    _submit(tmp_path, results, "fourth", "none_think-off", 7, _model("fourth", name="<Fourth & co>"))
+    raw = _raw_run(tmp_path / "raw3", 5)
+    assert cli.main(["submit", str(raw), "--results", str(results), "--model-id", "fourth", "--profile", "t0.2",
+                     "--server", "s", "--harness-version", "h"]) == 0
+    assert "updated the board" in capsys.readouterr().out
+    assert "&lt;Fourth &amp; co&gt;" in (results.parent / "docs" / "board.svg").read_text()
+    with pytest.raises(ValueError, match="no <!-- board:start -->"):
+        figure.replace_block("nothing here", "x")
