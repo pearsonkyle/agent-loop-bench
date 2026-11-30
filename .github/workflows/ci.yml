@@ -17,4 +17,5 @@ jobs:
       - run: ruff check src tests
       - run: pytest -q
       - run: alb validate results
+      - run: alb readme --check
       - run: alb publish results --out "$RUNNER_TEMP/board"
