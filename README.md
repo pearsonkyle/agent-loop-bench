@@ -24,10 +24,11 @@ build the **Agent Loop Index** leaderboard on Hugging Face.
 | Rank | Model | Quant | Solved | Coding | Loop traps | Stuck in a loop | Any loop | Did not finish |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Gemma 4 E2B QAT * | Q4_0 | 50% (14/28) | 50% (9/18) | 50% (5/10) | 0% (0/28) | 11% (3/28) | 4% (1/28) |
+| 2 | Ternary Bonsai 2 2B | Q2_0 | 25% (21/84) | 7% (4/54) | 57% (17/30) | 4% (3/84) | 11% (9/84) | 65% (55/84) |
 
 \* provisional: fewer than 3 samples per task.
 
-**In [`results/`](results/README.md):** 1 model(s), 6 run(s), 168 attempts. Each run records its sampling settings, server, harness and benchmark version.
+**In [`results/`](results/README.md):** 2 model(s), 7 run(s), 252 attempts. Each run records its sampling settings, server, harness and benchmark version.
 
 <details><summary>Every run, by serving settings</summary>
 
@@ -39,6 +40,7 @@ build the **Agent Loop Index** leaderboard on Hugging Face.
 | Gemma 4 E2B QAT | `presence1.5_think-on` | on | temperature 1.0, top_p 0.95, top_k 64, presence_penalty 1.5 | 54% (15/28) | 0% (0/28) | 0% (0/28) | 0% (0/28) | 0.1.0 |
 | Gemma 4 E2B QAT | `repeat1.1_think-off` | off | temperature 1.0, top_p 0.95, top_k 64, repeat_penalty 1.1 | 50% (14/28) | 0% (0/28) | 7% (2/28) | 0% (0/28) | 0.1.0 |
 | Gemma 4 E2B QAT | `repeat1.1_think-on` | on | temperature 1.0, top_p 0.95, top_k 64, repeat_penalty 1.1 | 46% (13/28) | 0% (0/28) | 0% (0/28) | 0% (0/28) | 0.1.0 |
+| Ternary Bonsai 2 2B | `none_think-off` (ranked) | off | temperature 0.7, top_p 0.8, top_k 20 | 25% (21/84) | 4% (3/84) | 11% (9/84) | 65% (55/84) | 0.1.0 |
 
 </details>
 
