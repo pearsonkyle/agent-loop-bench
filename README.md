@@ -1,1 +1,69 @@
-# agent-loop-bench
+# Agent Loop Bench
+
+How often does a model get stuck in a loop when it runs inside a real agent harness?
+
+Small and heavily quantized models fail agentic work in a particular way: they repeat a tool call,
+bounce between two of them, or write the same line until the token cap. Agent Loop Bench runs a
+model through coding tasks and loop traps inside an agent harness, records every request, and
+reports how often it solved the task, stopped with a wrong result, ran out of turns, or was still
+looping when it was cut off.
+
+It works with any OpenAI-compatible endpoint (llama-server, vLLM, Ollama, LM Studio, or a hosted
+API) and can serve a local GGUF itself. Results contributed to [`results/`](results/README.md)
+build the **Agent Loop Index** leaderboard on Hugging Face.
+
+## Install
+
+```bash
+git clone https://github.com/pearsonkyle/agent-loop-bench && cd agent-loop-bench
+pip install -e .                      # the runner needs only the Python standard library
+npm i -g @mariozechner/pi-coding-agent   # the harness the leaderboard uses
+```
+
+The coding tasks need `bash`, `python3`, `node`, `gcc`, `go` and `rustc`; a language without its
+toolchain is skipped with a message.
+
+## Run
+
+```bash
+alb selftest --harness bare,pi        # no model needed: checks the detectors and the harness wiring
+
+# a server that is already running, local or hosted
+alb run --base-url http://127.0.0.1:8000/v1 --label my-model --samples 3 --out out
+alb run --base-url https://api.example.com/v1 --model some-model --label some-model --samples 3 --out out
+
+# a local GGUF, served with llama-server for the length of the run
+alb run --gguf my-model-Q4_K_M.gguf --label my-model-q4_k_m --samples 3 --out out
+
+# the same tasks under several sampling settings (penalties x reasoning), one directory per profile
+alb matrix --gguf my-model-Q4_K_M.gguf --label my-model-q4_k_m --out out \
+    --sampling '{"temperature": 0.7, "top_p": 0.8}' --penalties none,repeat=1.1 --thinking off,on
+```
+
+An API key is read from `--api-key`, `$ALB_API_KEY` or `$OPENAI_API_KEY` and is never written to
+disk. For a hosted API use `alb matrix --server openai --thinking default`, which sends only
+fields such APIs accept.
+
+Each run writes `report.md`, `summary.json`, `attempts.jsonl` and full transcripts under
+`<out>/<label>/`. An interrupted run resumes when the same command is run again.
+
+> **The agent runs shell commands.** Run the benchmark in a throwaway container or VM. On Linux as
+> root every attempt is sandboxed; elsewhere it is not, and each record says which.
+
+## Contribute a result
+
+```bash
+alb submit out/my-model-q4_k_m/none_think-off --model-id my-model-q4_k_m --model-json model.json \
+    --server "llama.cpp 9c003a9" --harness-version "pi 0.73.1" --hardware "RTX 4090" --submitter you
+alb validate
+```
+
+Then open a pull request with the new files under `results/`. Each result records the benchmark
+version and commit, the server, the harness and the full sampling settings, so different quants
+and sampling parameters of one model sit side by side. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## More
+
+- [docs/guide.md](docs/guide.md): harnesses, tasks, what counts as a loop, reading the report,
+  setup pitfalls that look like model failures, and how the leaderboard is built and published.
+- [results/README.md](results/README.md): the results format.

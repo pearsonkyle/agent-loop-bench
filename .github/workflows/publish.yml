@@ -1,0 +1,39 @@
+name: publish
+# Rebuild the Agent Loop Index from results/ and upload it to Hugging Face.
+# Needs the secret HF_TOKEN and the variables HF_DATASET_REPO and HF_SPACE_REPO (e.g. user/agent-loop-index).
+on:
+  push:
+    branches: [main]
+    paths: ["results/**", "src/**", ".github/workflows/publish.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      HF_DATASET_REPO: ${{ vars.HF_DATASET_REPO }}
+      HF_SPACE_REPO: ${{ vars.HF_SPACE_REPO }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e '.[publish]' 'huggingface_hub[cli]>=0.34'
+      - run: alb validate results
+      - run: alb publish results --out board
+      - name: Upload
+        run: |
+          if [ -z "$HF_TOKEN" ] || [ -z "$HF_DATASET_REPO" ] || [ -z "$HF_SPACE_REPO" ]; then
+            echo "HF_TOKEN, HF_DATASET_REPO or HF_SPACE_REPO is not set: built the board, skipping the upload"; exit 0
+          fi
+          if [ "$(python -c 'import json; print(len(json.load(open("board/space/data/index.json"))["entries"]))')" = 0 ]; then
+            echo "results/ has no models yet: skipping the upload"; exit 0
+          fi
+          msg="agent-loop-bench ${GITHUB_SHA::7}"
+          hf upload "$HF_DATASET_REPO" board/dataset . --repo-type dataset --commit-message "$msg"
+          hf upload "$HF_SPACE_REPO" board/space . --repo-type space --commit-message "$msg"
