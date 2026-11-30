@@ -15,7 +15,7 @@
   "max_turns": 40
  },
  "notes": "Run before this repository existed, from the same code in the Quant-Tuner development branch.",
- "samples": 1,
+ "samples": 3,
  "sampling": {
   "chat_template_kwargs": {
    "enable_thinking": false
