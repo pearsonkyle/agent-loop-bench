@@ -5,8 +5,10 @@ generator, detectors and proxy that produced it.
 """
 from __future__ import annotations
 
+import json
 import os
 import subprocess
+from importlib import metadata
 from pathlib import Path
 
 __version__ = "0.1.0"
@@ -18,14 +20,24 @@ def edition(version: str = __version__) -> str:
     return ".".join(version.split(".")[:2])
 
 
+def _installed_commit() -> str | None:
+    """The commit pip recorded when the package was installed from a git URL (PEP 610)."""
+    try:
+        text = metadata.distribution("agent-loop-bench").read_text("direct_url.json")
+        return (json.loads(text or "{}").get("vcs_info") or {}).get("commit_id")
+    except (metadata.PackageNotFoundError, ValueError):
+        return None
+
+
 def commit() -> str | None:
-    """Commit of the checkout this package runs from; ``$AGENT_LOOP_BENCH_COMMIT`` overrides it
-    (for an installed wheel). ``-dirty`` is appended when the checkout has local changes."""
+    """Commit of the code that is running: ``$AGENT_LOOP_BENCH_COMMIT`` if set, else the checkout
+    this package runs from (``-dirty`` appended when ``src`` has local changes), else the commit
+    pip recorded for an install from a git URL. ``None`` when none of these is known."""
     if os.environ.get("AGENT_LOOP_BENCH_COMMIT"):
         return os.environ["AGENT_LOOP_BENCH_COMMIT"]
     root = Path(__file__).resolve().parents[2]
     if not (root / ".git").exists():
-        return None
+        return _installed_commit()
     try:
         sha = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True,
                              timeout=10, check=True).stdout.strip()

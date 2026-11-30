@@ -580,6 +580,24 @@ def test_commit_can_be_given_by_the_environment(monkeypatch):
     assert version.provenance()["commit"] == "cafe123"
 
 
+def test_commit_of_a_git_install_comes_from_pip_metadata(monkeypatch):
+    from agent_loop_bench import version
+
+    class Dist:
+        def read_text(self, name):
+            assert name == "direct_url.json"
+            return json.dumps({"url": "https://example.com/r.git", "vcs_info": {"vcs": "git", "commit_id": "beef456"}})
+
+    monkeypatch.setattr(version.metadata, "distribution", lambda name: Dist())
+    assert version._installed_commit() == "beef456"
+
+    def missing(name):
+        raise version.metadata.PackageNotFoundError(name)
+
+    monkeypatch.setattr(version.metadata, "distribution", missing)
+    assert version._installed_commit() is None
+
+
 def test_hosted_api_profiles_send_only_fields_such_apis_accept():
     from agent_loop_bench import profiles as pf
 
