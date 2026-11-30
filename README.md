@@ -12,6 +12,9 @@ It works with any OpenAI-compatible endpoint (llama-server, vLLM, Ollama, LM Stu
 API) and can serve a local GGUF itself. Results contributed to [`results/`](results/README.md)
 build the **Agent Loop Index** leaderboard on Hugging Face.
 
+**Leaderboard:** https://huggingface.co/spaces/pearsonkyle/agent-loop-index
+(scores as a dataset: https://huggingface.co/datasets/pearsonkyle/agent-loop-index)
+
 ## Install
 
 ```bash

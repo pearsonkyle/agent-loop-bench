@@ -1,0 +1,12 @@
+{
+ "format": "gguf",
+ "id": "gemma-4-e2b-qat-q4_0",
+ "kind": "quantization-aware training",
+ "name": "Gemma 4 E2B QAT",
+ "organization": "Google",
+ "profile": "none_think-off",
+ "quant": "Q4_0",
+ "sha256": "fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634",
+ "weights_file": "gemma-4-E2B_q4_0-it.gguf",
+ "weights_repo": "google/gemma-4-E2B-it-qat-q4_0-gguf"
+}
