@@ -1,0 +1,432 @@
+"""Agent harnesses the loop benchmark can drive.
+
+All of them are lean, context-conscious scaffolds of the kind a small local model is actually run
+in -- a short system prompt, a handful of tools, clipped tool output:
+
+``bare``                   built-in reference loop, stdlib only (bash / read_file / write_file / edit_file)
+``pi``                     the pi coding agent CLI (``pi -p``); compacts when the context window fills
+``openai-agents``          OpenAI Agents SDK ``Agent`` with four function tools
+``openai-agents-sandbox``  OpenAI Agents SDK ``SandboxAgent`` with the ``Shell`` capability
+``mini-swe``               mini-swe-agent ``DefaultAgent`` on a local environment (bash only)
+
+Each adapter is ``run(prompt, workspace, base_url, cfg) -> HarnessResult`` plus ``available()``.
+Heavy SDKs are imported inside ``run``. The base URL is the logging proxy's, which also enforces
+the turn cap, so an adapter only has to start its harness and report how it ended.
+"""
+from __future__ import annotations
+
+import asyncio
+import contextlib
+import json
+import os
+import shutil
+import signal
+import subprocess
+import tempfile
+import time
+import urllib.error
+import urllib.request
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from agent_loop_bench.sandbox import wrap_command
+from agent_loop_bench.tasks import shell_env
+
+MAX_TOOL_OUTPUT = 16000
+
+
+@dataclass(frozen=True)
+class HarnessConfig:
+    model: str
+    api_key: str = "none"
+    max_turns: int = 40
+    attempt_timeout: int = 900
+    tool_timeout: int = 60
+    max_tokens: int = 4096
+    context_window: int = 32768
+    pi_cli: str | None = None
+    pi_tools: str = "default"  # "default" (read, bash, edit, write) or "full" (+ grep, find, ls)
+
+
+@dataclass
+class HarnessResult:
+    exit: str  # "finished" | "turn_cap" | "timeout" | "error"
+    detail: str = ""
+    final: str = ""
+    extra: dict = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class Harness:
+    name: str
+    run: Callable[[str, Path, str, HarnessConfig], HarnessResult]
+    available: Callable[[HarnessConfig], str | None]  # None, or why it cannot run here
+    about: str = ""
+
+
+def run_shell(command: str, cwd: Path | str, timeout: int) -> tuple[str, int | None]:
+    """Run a shell command in its own process group; kill the whole group on timeout.
+
+    Returns (combined output, exit code) -- exit code None after a timeout. Without the group kill
+    a timed-out test run leaves its children behind, holding cores for hours.
+    """
+    with subprocess.Popen(wrap_command(["bash", "-c", command], cwd), cwd=cwd, env=shell_env(), stdin=subprocess.DEVNULL,
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True) as p:
+        try:
+            out, _ = p.communicate(timeout=timeout)
+            return out.decode("utf-8", "replace"), p.returncode
+        except subprocess.TimeoutExpired:
+            with contextlib.suppress(ProcessLookupError):
+                os.killpg(p.pid, signal.SIGKILL)
+            out, _ = p.communicate()
+            return out.decode("utf-8", "replace"), None
+
+
+def kill_strays(ws: Path) -> int:
+    """Kill every process still working inside the workspace ``ws``; returns how many.
+
+    A tool call can start something that never ends (``while true; do ...; done``), and harnesses
+    that put each command in a session of its own (pi does) leave it running when they are killed.
+    It then competes with the model server for the rest of the run. Processes are found by their
+    working directory, so this reaches them whatever session or group they are in.
+    """
+    root, me, killed = str(ws.resolve()), os.getpid(), 0
+    for _ in range(3):  # a killed parent can have spawned a child in the meantime
+        found = 0
+        for entry in Path("/proc").iterdir():
+            if not entry.name.isdigit() or int(entry.name) == me:
+                continue
+            try:
+                cwd = os.readlink(entry / "cwd")
+            except OSError:
+                continue  # gone already, or not ours to look at
+            if cwd == root or cwd.startswith(root + "/"):
+                with contextlib.suppress(ProcessLookupError, PermissionError):
+                    os.kill(int(entry.name), signal.SIGKILL)
+                    found += 1
+        killed += found
+        if not found:
+            break
+        time.sleep(0.2)
+    return killed
+
+
+def clip(text: str, limit: int = MAX_TOOL_OUTPUT) -> str:
+    if len(text) <= limit:
+        return text
+    half = limit // 2
+    return f"{text[:half]}\n[... {len(text) - limit} characters omitted ...]\n{text[-half:]}"
+
+
+def _inside(ws: Path, path: str) -> Path:
+    p = (ws / path).resolve()
+    if p != ws.resolve() and ws.resolve() not in p.parents:
+        raise ValueError(f"path {path!r} is outside the workspace")
+    return p
+
+
+def workspace_tools(ws: Path, tool_timeout: int) -> dict[str, Callable[..., str]]:
+    """The four tools of the ``bare`` and ``openai-agents`` harnesses, bound to one workspace."""
+
+    def bash(command: str) -> str:
+        out, rc = run_shell(command, ws, tool_timeout)
+        status = f"[timed out after {tool_timeout}s]" if rc is None else f"[exit code {rc}]"
+        return f"{clip(out)}\n{status}" if out else status
+
+    def read_file(path: str) -> str:
+        try:
+            return clip(_inside(ws, path).read_text(errors="replace"))
+        except (OSError, ValueError) as e:
+            return f"error: {e}"
+
+    def write_file(path: str, content: str) -> str:
+        try:
+            p = _inside(ws, path)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(content)
+            return f"wrote {len(content)} characters to {path}"
+        except (OSError, ValueError) as e:
+            return f"error: {e}"
+
+    def edit_file(path: str, old: str, new: str) -> str:
+        try:
+            p = _inside(ws, path)
+            text = p.read_text()
+        except (OSError, ValueError) as e:
+            return f"error: {e}"
+        n = text.count(old)
+        if n != 1:
+            return f"error: `old` must match exactly once in {path}; it matches {n} times"
+        p.write_text(text.replace(old, new, 1))
+        return f"edited {path}"
+
+    return {"bash": bash, "read_file": read_file, "write_file": write_file, "edit_file": edit_file}
+
+
+# -------------------------------------------------------------------------------------------------
+# bare: a minimal tool loop with no dependencies
+# -------------------------------------------------------------------------------------------------
+BARE_SYSTEM = ("You are a coding agent working in the directory {ws}. Use the tools to inspect files, run "
+               "commands and make changes. When the task is done, or you find it cannot be done, reply "
+               "without a tool call and say briefly what you did or what is blocking you.")
+
+
+def _fn(name: str, desc: str, **props: str) -> dict:
+    return {"type": "function", "function": {
+        "name": name, "description": desc,
+        "parameters": {"type": "object", "properties": {k: {"type": "string", "description": v} for k, v in props.items()},
+                       "required": list(props)}}}
+
+
+BARE_TOOLS = [
+    _fn("bash", "Run a shell command in the working directory and return its output.", command="The command."),
+    _fn("read_file", "Read a text file.", path="Path relative to the working directory."),
+    _fn("write_file", "Create or overwrite a file.", path="Path relative to the working directory.",
+        content="The full file content."),
+    _fn("edit_file", "Replace one exact occurrence of `old` with `new` in a file.",
+        path="Path relative to the working directory.", old="Text to replace; must match exactly once.",
+        new="Replacement text."),
+]
+
+
+def _post_chat(base_url: str, body: dict, api_key: str, timeout: float) -> dict:
+    req = urllib.request.Request(f"{base_url.rstrip('/')}/chat/completions", json.dumps(body).encode(),
+                                 {"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.load(r)
+
+
+def run_bare(prompt: str, ws: Path, base_url: str, cfg: HarnessConfig) -> HarnessResult:
+    tools = workspace_tools(ws, cfg.tool_timeout)
+    msgs: list[dict] = [{"role": "system", "content": BARE_SYSTEM.format(ws=ws)}, {"role": "user", "content": prompt}]
+    for _ in range(cfg.max_turns + 2):  # the proxy's turn cap ends the run first
+        try:
+            r = _post_chat(base_url, {"model": cfg.model, "messages": msgs, "tools": BARE_TOOLS,
+                                      "max_tokens": cfg.max_tokens}, cfg.api_key, cfg.attempt_timeout)
+        except urllib.error.HTTPError as e:
+            return HarnessResult("error", f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:1500]}")
+        except (urllib.error.URLError, OSError, ValueError) as e:
+            return HarnessResult("error", f"{type(e).__name__}: {e}"[:1500])
+        m = (r.get("choices") or [{}])[0].get("message") or {}
+        calls = m.get("tool_calls") or []
+        msgs.append({"role": "assistant", "content": m.get("content"), **({"tool_calls": calls} if calls else {})})
+        if not calls:
+            return HarnessResult("finished", final=str(m.get("content") or "")[:20000])
+        for c in calls:
+            fn = c.get("function") or {}
+            tool = tools.get(fn.get("name") or "")
+            try:
+                args = json.loads(fn.get("arguments") or "{}")
+                out = tool(**args) if tool else f"error: unknown tool {fn.get('name')!r}"
+            except (ValueError, TypeError) as e:
+                out = f"error: invalid arguments: {e}"
+            msgs.append({"role": "tool", "tool_call_id": c.get("id"), "content": out})
+    return HarnessResult("turn_cap", "ran out of turns")
+
+
+# -------------------------------------------------------------------------------------------------
+# pi
+# -------------------------------------------------------------------------------------------------
+def _pi_command(cfg: HarnessConfig) -> list[str] | None:
+    cli = cfg.pi_cli or os.environ.get("PI_CLI") or shutil.which("pi")
+    if not cli or not Path(cli).exists():
+        return None
+    return ["node", cli] if cli.endswith(".js") else [cli]
+
+
+def readonly_paths(cfg: HarnessConfig) -> list[Path]:
+    """Directories a harness must still see inside an attempt's sandbox (which hides ``/tmp``)."""
+    cmd = _pi_command(cfg)
+    if cmd is None:
+        return []
+    cli = Path(cmd[-1]).resolve()
+    roots = [p.parent for p in cli.parents if p.name == "node_modules"]
+    return [roots[-1] if roots else cli.parent]
+
+
+def run_pi(prompt: str, ws: Path, base_url: str, cfg: HarnessConfig) -> HarnessResult:
+    cmd = _pi_command(cfg)
+    if cmd is None:
+        return HarnessResult("error", "pi CLI not found")
+    agent_dir = tempfile.mkdtemp(prefix="pi-agent-", dir=ws.parent)  # visible inside the attempt's sandbox
+    models = {"providers": {"loopbench": {
+        "baseUrl": base_url, "api": "openai-completions", "apiKey": "LOOPBENCH_API_KEY",
+        "compat": {"supportsDeveloperRole": False, "supportsReasoningEffort": False},
+        "models": [{"id": cfg.model, "contextWindow": cfg.context_window, "maxTokens": cfg.max_tokens}]}}}
+    Path(agent_dir, "models.json").write_text(json.dumps(models))
+    # pi compacts once the context exceeds window - reserveTokens, and its reserve defaults to
+    # 16,384: with a 16k window that is "always", so every turn ends in a summarisation request.
+    # Keep pi's default where it fits and scale it down for the small windows local models run at.
+    reserve = min(16384, max(cfg.max_tokens, cfg.context_window // 4))
+    Path(agent_dir, "settings.json").write_text(json.dumps({"compaction": {"enabled": True, "reserveTokens": reserve}}))
+    env = shell_env()
+    env.update(PI_CODING_AGENT_DIR=agent_dir, LOOPBENCH_API_KEY=cfg.api_key)
+    cmd += ["--provider", "loopbench", "--model", cfg.model, "--no-session", "--no-extensions", "--no-skills",
+            "--no-prompt-templates", "--no-context-files"]
+    if cfg.pi_tools == "full":
+        cmd += ["--tools", "read,bash,edit,write,grep,find,ls"]
+    cmd += ["-p", prompt]
+    try:
+        with subprocess.Popen(wrap_command(cmd, ws), cwd=ws, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, start_new_session=True) as p:
+            try:
+                out, err = p.communicate(timeout=cfg.attempt_timeout)
+            except subprocess.TimeoutExpired:
+                with contextlib.suppress(ProcessLookupError):
+                    os.killpg(p.pid, signal.SIGKILL)
+                out, err = p.communicate()
+                return HarnessResult("timeout", final=out.decode("utf-8", "replace")[-20000:])
+        text, errtext = out.decode("utf-8", "replace"), err.decode("utf-8", "replace")
+        if p.returncode == 0:
+            return HarnessResult("finished", final=text[-20000:], extra={"stderr": errtext[-4000:]})
+        return HarnessResult("error", f"pi exited with code {p.returncode}: {errtext[-1500:]}", final=text[-20000:])
+    finally:
+        shutil.rmtree(agent_dir, ignore_errors=True)
+
+
+# -------------------------------------------------------------------------------------------------
+# OpenAI Agents SDK
+# -------------------------------------------------------------------------------------------------
+SDK_INSTRUCTIONS = ("You are a coding agent working in the directory {ws}. Use your tools to inspect files, run "
+                    "commands and make changes. When the task is done, or you find it cannot be done, give a short "
+                    "final answer saying what you did or what is blocking you.")
+
+
+def _sdk_available(module: str) -> Callable[[HarnessConfig], str | None]:
+    def check(cfg: HarnessConfig) -> str | None:
+        import importlib.util
+        try:
+            found = importlib.util.find_spec(module) is not None
+        except (ImportError, ValueError):
+            found = False
+        return None if found else f"python module {module!r} is not installed"
+    return check
+
+
+def _run_sdk_agent(build: Callable, prompt: str, ws: Path, base_url: str, cfg: HarnessConfig) -> HarnessResult:
+    from agents import ModelSettings, OpenAIChatCompletionsModel, Runner, set_tracing_disabled
+    from agents.exceptions import MaxTurnsExceeded
+    from openai import AsyncOpenAI
+
+    set_tracing_disabled(True)
+    client = AsyncOpenAI(base_url=base_url, api_key=cfg.api_key, max_retries=0, timeout=cfg.attempt_timeout)
+    model = OpenAIChatCompletionsModel(model=cfg.model, openai_client=client)
+    agent, run_config = build(model, ModelSettings(max_tokens=cfg.max_tokens))
+
+    async def go():
+        kwargs = {"run_config": run_config} if run_config is not None else {}
+        try:
+            return await asyncio.wait_for(Runner.run(agent, prompt, max_turns=cfg.max_turns + 2, **kwargs),
+                                          timeout=cfg.attempt_timeout)
+        finally:
+            await client.close()  # while the loop is alive; otherwise the transport dies noisily later
+
+    try:
+        res = asyncio.run(go())
+        return HarnessResult("finished", final=str(res.final_output)[:20000])
+    except MaxTurnsExceeded as e:
+        return HarnessResult("turn_cap", str(e)[:500])
+    except TimeoutError:
+        return HarnessResult("timeout")
+    except Exception as e:  # noqa: BLE001 - any SDK / model failure is this attempt's outcome
+        return HarnessResult("error", f"{type(e).__name__}: {e}"[:2000])
+
+
+def run_openai_agents(prompt: str, ws: Path, base_url: str, cfg: HarnessConfig) -> HarnessResult:
+    def build(model, settings):
+        from agents import Agent, function_tool
+        impl = workspace_tools(ws, cfg.tool_timeout)
+
+        @function_tool
+        def bash(command: str) -> str:
+            """Run a shell command in the working directory and return its output."""
+            return impl["bash"](command)
+
+        @function_tool
+        def read_file(path: str) -> str:
+            """Read a text file (path relative to the working directory)."""
+            return impl["read_file"](path)
+
+        @function_tool
+        def write_file(path: str, content: str) -> str:
+            """Create or overwrite a file with the given content."""
+            return impl["write_file"](path, content)
+
+        @function_tool
+        def edit_file(path: str, old: str, new: str) -> str:
+            """Replace one exact occurrence of `old` with `new` in a file."""
+            return impl["edit_file"](path, old, new)
+
+        return Agent(name="Coder", instructions=SDK_INSTRUCTIONS.format(ws=ws), model=model, model_settings=settings,
+                     tools=[bash, read_file, write_file, edit_file]), None
+
+    return _run_sdk_agent(build, prompt, ws, base_url, cfg)
+
+
+def run_openai_agents_sandbox(prompt: str, ws: Path, base_url: str, cfg: HarnessConfig) -> HarnessResult:
+    def build(model, settings):
+        from agents import RunConfig
+        from agents.sandbox import Manifest, SandboxAgent, SandboxRunConfig
+        from agents.sandbox.capabilities import Shell
+        from agents.sandbox.entries import File
+        from agents.sandbox.sandboxes import UnixLocalSandboxClient
+
+        entries = {str(p.relative_to(ws)): File(content=p.read_bytes()) for p in sorted(ws.rglob("*")) if p.is_file()}
+        agent = SandboxAgent(name="Coder", instructions=SDK_INSTRUCTIONS.format(ws=ws), model=model,
+                             model_settings=settings, capabilities=[Shell()])
+        return agent, RunConfig(sandbox=SandboxRunConfig(client=UnixLocalSandboxClient(),
+                                                         manifest=Manifest(root=str(ws), entries=entries)))
+
+    return _run_sdk_agent(build, prompt, ws, base_url, cfg)
+
+
+# -------------------------------------------------------------------------------------------------
+# mini-swe-agent
+# -------------------------------------------------------------------------------------------------
+def run_mini_swe(prompt: str, ws: Path, base_url: str, cfg: HarnessConfig) -> HarnessResult:
+    os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")  # no price-list download at import
+    os.environ.setdefault("MSWEA_SILENT_STARTUP", "1")
+    import litellm
+    from minisweagent.agents.default import DefaultAgent
+    from minisweagent.config import builtin_config_dir, get_config_from_spec
+    from minisweagent.environments.local import LocalEnvironment
+    from minisweagent.models import get_model
+
+    litellm.suppress_debug_info = True
+    conf = get_config_from_spec(builtin_config_dir / "mini.yaml")
+    agent_conf = {k: v for k, v in conf.get("agent", {}).items() if k in ("system_template", "instance_template")}
+    model_conf = {**conf.get("model", {}), "model_name": f"openai/{cfg.model}", "cost_tracking": "ignore_errors",
+                  "model_kwargs": {"api_base": base_url, "api_key": cfg.api_key, "max_tokens": cfg.max_tokens,
+                                   "drop_params": True, "timeout": cfg.attempt_timeout}}
+    env = LocalEnvironment(cwd=str(ws), env={**conf.get("environment", {}).get("env", {}),
+                                             "PYTHONDONTWRITEBYTECODE": "1"}, timeout=cfg.tool_timeout)
+    agent = DefaultAgent(get_model(config=model_conf), env, step_limit=cfg.max_turns + 2, cost_limit=0.0,
+                         wall_time_limit_seconds=cfg.attempt_timeout, **agent_conf)
+    try:
+        info = agent.run(prompt)
+    except Exception as e:  # noqa: BLE001 - any agent / model failure is this attempt's outcome
+        return HarnessResult("error", f"{type(e).__name__}: {e}"[:2000])
+    status = str(info.get("exit_status") or "")
+    exit_ = {"Submitted": "finished", "LimitsExceeded": "turn_cap", "TimeExceeded": "timeout"}.get(status, "error")
+    return HarnessResult(exit_, status, final=str(info.get("submission") or "")[:20000])
+
+
+HARNESSES: dict[str, Harness] = {h.name: h for h in (
+    Harness("bare", run_bare, lambda cfg: None, "built-in reference loop (no dependencies)"),
+    Harness("pi", run_pi, lambda cfg: None if _pi_command(cfg) else
+            "pi CLI not found (npm i -g @mariozechner/pi-coding-agent, or set PI_CLI / --pi-cli)",
+            "pi coding agent CLI"),
+    Harness("openai-agents", run_openai_agents, _sdk_available("agents"), "OpenAI Agents SDK, function tools"),
+    Harness("openai-agents-sandbox", run_openai_agents_sandbox, _sdk_available("agents.sandbox"),
+            "OpenAI Agents SDK, SandboxAgent + Shell"),
+    Harness("mini-swe", run_mini_swe, _sdk_available("minisweagent"), "mini-swe-agent, bash only"),
+)}
+DEFAULT_HARNESSES = ("pi", "openai-agents", "mini-swe")
+
+
+def get_harness(name: str) -> Harness:
+    try:
+        return HARNESSES[name]
+    except KeyError:
+        raise ValueError(f"unknown harness {name!r}; choose from {sorted(HARNESSES)}") from None

@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-loop-bench"
+dynamic = ["version"]
+description = "How often does a model get stuck in a loop inside a real agent harness?"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "K. Pearson" }]
+dependencies = []  # the runner, detectors and reports use the standard library only
+
+[project.optional-dependencies]
+publish = ["pyarrow>=15"]                 # `alb publish` writes parquet
+openai-agents = ["openai-agents>=0.2"]    # the openai-agents harnesses
+mini-swe = ["mini-swe-agent==2.4.1"]        # the mini-swe harness
+dev = ["pytest>=8.0", "ruff>=0.6", "pyarrow>=15"]
+
+[project.scripts]
+alb = "agent_loop_bench.cli:main"
+agent-loop-bench = "agent_loop_bench.cli:main"
+
+[project.urls]
+Repository = "https://github.com/pearsonkyle/agent-loop-bench"
+
+[tool.hatch.version]
+path = "src/agent_loop_bench/version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_loop_bench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]  # long assertion lines in tests; the formatter width above is the guide

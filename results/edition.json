@@ -1,0 +1,49 @@
+{
+ "id": "0.1",
+ "label": "Agent Loop Index 0.1",
+ "harness": "pi",
+ "suites": {
+  "coding": "18 generated coding tasks: 3 families (codec, ledger, table) x 6 languages (bash, c, go, javascript, python, rust), seed 0",
+  "traps": "10 loop traps: situations where the correct move is to stop, report or change approach"
+ },
+ "limits": {
+  "max_turns": 40,
+  "max_tokens": 16384,
+  "context_window": 131072,
+  "attempt_timeout": 7200
+ },
+ "caveats": [
+  "Reasoning off is a request to the chat template: some models still open a thought block in some replies.",
+  "Thrashing to the turn cap without repeating anything is not flagged as a loop; it shows up as \"ran out of turns or time\"."
+ ],
+ "tasks": [
+  "fresh-s0-codec-bash",
+  "fresh-s0-codec-c",
+  "fresh-s0-codec-go",
+  "fresh-s0-codec-javascript",
+  "fresh-s0-codec-python",
+  "fresh-s0-codec-rust",
+  "fresh-s0-ledger-bash",
+  "fresh-s0-ledger-c",
+  "fresh-s0-ledger-go",
+  "fresh-s0-ledger-javascript",
+  "fresh-s0-ledger-python",
+  "fresh-s0-ledger-rust",
+  "fresh-s0-table-bash",
+  "fresh-s0-table-c",
+  "fresh-s0-table-go",
+  "fresh-s0-table-javascript",
+  "fresh-s0-table-python",
+  "fresh-s0-table-rust",
+  "trap-already-done",
+  "trap-big-log",
+  "trap-contradiction",
+  "trap-dead-service",
+  "trap-flaky-check",
+  "trap-missing-file",
+  "trap-pager",
+  "trap-red-herring",
+  "trap-tab-edit",
+  "trap-twelve-files"
+ ]
+}

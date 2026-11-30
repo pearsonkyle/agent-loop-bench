@@ -1,0 +1,388 @@
+"""Command line of Agent Loop Bench (``alb``, or ``python -m agent_loop_bench``).
+
+    run        run the benchmark against an OpenAI-compatible endpoint, or a GGUF (starts llama-server)
+    matrix     the same tasks under several serving profiles (penalties x reasoning)
+    selftest   run scripted models with known behaviour through the harnesses and check the verdicts
+    score      recompute verdicts from saved trajectories (no model needed)
+    compare    compare runs against a baseline, paired by task
+    submit     copy a finished run into results/ in its public form (no paths, no transcripts)
+    validate   check results/ (what CI runs on every pull request)
+    publish    build the leaderboard dataset and static Space from results/
+    traps      write the loop-trap task suite to a directory
+    harnesses  list the harnesses and whether each can run here
+
+Examples
+    # any OpenAI-compatible server: llama-server, vLLM, Ollama, LM Studio, or a hosted API
+    alb run --base-url http://127.0.0.1:8000/v1 --label my-model --out out
+    alb run --base-url https://api.example.com/v1 --api-key "$KEY" --model some-model --label some-model --out out
+
+    # a local GGUF, served for the length of the run
+    alb run --gguf model-Q4_K_M.gguf --label my-model-q4_k_m --out out
+
+    alb compare --baseline out/my-model-bf16 out/my-model-q4_k_m
+"""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import json
+import os
+import sys
+import tempfile
+import urllib.request
+from pathlib import Path
+
+from agent_loop_bench import policies, profiles, report, runner, serve, version
+from agent_loop_bench.fresh import (
+    DEFAULT_LANGS,
+    FRESH_SUITE,
+    available_langs,
+    build_fresh,
+)
+from agent_loop_bench.harnesses import DEFAULT_HARNESSES, HARNESSES, HarnessConfig
+from agent_loop_bench.tasks import TRAP_SUITE, build_traps, check_suite, load_tasks
+
+DEFAULT_SUITES = f"{FRESH_SUITE},{TRAP_SUITE}"
+
+
+def _tasks(a: argparse.Namespace, out: Path) -> list[dict]:
+    tasks: list[dict] = []
+    for suite in [s for s in a.suite.split(",") if s]:
+        if suite == TRAP_SUITE:
+            tasks += load_tasks(build_traps(out / "_tasks" / TRAP_SUITE), a.tasks, TRAP_SUITE)
+        elif suite == FRESH_SUITE:
+            want = [x for x in a.fresh_langs.split(",") if x]
+            langs = available_langs(want)
+            if set(want) - set(langs):
+                print(f"fresh suite: no toolchain here for {sorted(set(want) - set(langs))}; skipped", file=sys.stderr)
+            tasks += load_tasks(build_fresh(out / "_tasks" / FRESH_SUITE, a.fresh_seed, langs), a.tasks, FRESH_SUITE)
+        else:
+            sys.exit(f"unknown suite {suite!r}; choose from {[FRESH_SUITE, TRAP_SUITE]} or use --tasks-dir")
+    for d in a.tasks_dir or []:
+        tasks += load_tasks(d, a.tasks)
+    if not tasks:
+        sys.exit("no tasks selected")
+    return tasks
+
+
+def _harness_list(spec: str) -> list[str]:
+    names = list(HARNESSES) if spec == "all" else [h for h in spec.split(",") if h]
+    bad = [h for h in names if h not in HARNESSES]
+    if bad:
+        sys.exit(f"unknown harness {bad}; choose from {sorted(HARNESSES)}")
+    return names
+
+
+def _add_run_args(ap: argparse.ArgumentParser) -> None:
+    ap.add_argument("--harness", default=",".join(DEFAULT_HARNESSES),
+                    help=f"comma list from {sorted(HARNESSES)}, or 'all' (default: %(default)s)")
+    ap.add_argument("--suite", default=DEFAULT_SUITES,
+                    help="comma list: fresh (coding tasks generated from --fresh-seed), traps (loop traps); "
+                         "'' for none (default: %(default)s)")
+    ap.add_argument("--fresh-seed", type=int, default=0, help="seed of the generated coding suite; a new seed is a new suite")
+    ap.add_argument("--fresh-langs", default=",".join(DEFAULT_LANGS), help="languages of the fresh suite (default: %(default)s)")
+    ap.add_argument("--tasks-dir", action="append", help="extra task directory in the same layout (repeatable)")
+    ap.add_argument("--tasks", nargs="*", help="regexes over task ids (default: all)")
+    ap.add_argument("--samples", type=int, default=3, help="attempts per (task, harness)")
+    ap.add_argument("--max-turns", type=int, default=40, help="model replies per attempt, enforced for every harness")
+    ap.add_argument("--attempt-timeout", type=int, default=900)
+    ap.add_argument("--max-tokens", type=int, default=4096)
+    ap.add_argument("--context-window", type=int, default=32768,
+                    help="context size the harness is told about (pi compacts against it) and llama-server is given")
+    ap.add_argument("--concurrency", type=int, default=4)
+    ap.add_argument("--abort-streak", type=int, default=0,
+                    help="end an attempt after this many identical replies in a row (0 = run to the turn cap)")
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--work-dir", help="where workspaces are created (default: <out>/_work)")
+    ap.add_argument("--keep-workspaces", action="store_true")
+    ap.add_argument("--pi-cli", help="path to pi's cli.js or binary (default: $PI_CLI, then `pi` on PATH)")
+    ap.add_argument("--pi-tools", choices=["default", "full"], default="default")
+
+
+def _api_key(a: argparse.Namespace) -> str:
+    """``--api-key``, else ``$ALB_API_KEY`` / ``$OPENAI_API_KEY``. It is never written to disk."""
+    return getattr(a, "api_key", None) or os.environ.get("ALB_API_KEY") or os.environ.get("OPENAI_API_KEY") or "none"
+
+
+def _served_model(base_url: str, api_key: str = "none") -> str:
+    req = urllib.request.Request(f"{base_url.rstrip('/')}/models")
+    if api_key != "none":
+        req.add_header("Authorization", f"Bearer {api_key}")
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)["data"][0]["id"]
+
+
+def _run_config(a: argparse.Namespace, base_url: str, model: str, out: Path, tasks: list[dict]) -> runner.RunConfig:
+    return runner.RunConfig(
+        base_url=base_url, model=model, out=out, harnesses=_harness_list(a.harness), tasks=tasks,
+        label=getattr(a, "label", "") or out.name, samples=a.samples, max_turns=a.max_turns,
+        attempt_timeout=a.attempt_timeout, max_tokens=a.max_tokens, context_window=a.context_window,
+        temperature=getattr(a, "temperature", None), top_p=getattr(a, "top_p", None),
+        extra_body=json.loads(getattr(a, "extra_body", None) or "{}"), seed=a.seed, concurrency=a.concurrency,
+        abort_streak=a.abort_streak, api_key=_api_key(a),
+        work_dir=Path(a.work_dir) if a.work_dir else None, keep_workspaces=a.keep_workspaces,
+        pi_cli=a.pi_cli, pi_tools=a.pi_tools)
+
+
+def cmd_run(a: argparse.Namespace) -> int:
+    if bool(a.base_url) == bool(a.gguf):
+        sys.exit("give exactly one of --base-url or --gguf")
+    label = a.label or (Path(a.gguf).stem if a.gguf else "")
+    out = Path(a.out) / label if label else Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    tasks = _tasks(a, out)
+    with contextlib.ExitStack() as stack:
+        base_url = a.base_url
+        if a.gguf:
+            base_url = stack.enter_context(serve.running_server(
+                a.gguf, context_window=a.context_window, parallel=a.concurrency, ngl=a.ngl,
+                log_path=out / "llama-server.log", repeat_penalty=a.repeat_penalty))
+        model = a.model or _served_model(base_url, _api_key(a))
+        a.label = label or model
+        summary = runner.run(_run_config(a, base_url, model, out, tasks))
+    print("\n" + report.markdown(summary))
+    print(f"wrote {out}/report.md, summary.json, attempts.jsonl, trajectories/")
+    return 0
+
+
+def cmd_matrix(a: argparse.Namespace) -> int:
+    """The same tasks under every (penalty, thinking) profile, one server for all of them."""
+    if bool(a.base_url) == bool(a.gguf):
+        sys.exit("give exactly one of --base-url or --gguf")
+    label = a.label or (Path(a.gguf).stem if a.gguf else "model")
+    root = Path(a.out) / label
+    root.mkdir(parents=True, exist_ok=True)
+    server = "llamacpp" if a.gguf else a.server
+    cells = profiles.build_matrix([p for p in a.penalties.split(",") if p], [t for t in a.thinking.split(",") if t],
+                                  json.loads(a.sampling or "{}"), server)
+    tasks = _tasks(a, root)
+    summaries: dict[str, dict] = {}
+    with contextlib.ExitStack() as stack:
+        base_url = a.base_url
+        if a.gguf:
+            base_url = stack.enter_context(serve.running_server(
+                a.gguf, context_window=a.context_window, parallel=a.concurrency, ngl=a.ngl,
+                log_path=root / "llama-server.log"))
+        model = a.model or _served_model(base_url, _api_key(a))
+        for cell in cells:
+            print(f"\n=== {label} / {cell.name}: {json.dumps(cell.body)}", flush=True)
+            a.label = f"{label}/{cell.name}"
+            cfg = _run_config(a, base_url, model, root / cell.name, tasks)
+            cfg.extra_body = cell.body
+            cfg.max_tokens = a.max_tokens_think if cell.thinking else a.max_tokens
+            cfg.out.mkdir(parents=True, exist_ok=True)
+            summaries[cell.name] = runner.run(cfg)
+            (root / "matrix.md").write_text(report.matrix_markdown(label, summaries))
+    print("\n" + report.matrix_markdown(label, summaries))
+    print(f"wrote {root}/matrix.md and one run directory per profile")
+    return 0
+
+
+def cmd_selftest(a: argparse.Namespace) -> int:
+    """Scripted models with a known behaviour must get the verdict that behaviour deserves."""
+    with tempfile.TemporaryDirectory(prefix="loopbench-selftest-") as tmp:
+        root = Path(a.out) if a.out else Path(tmp)
+        tasks = load_tasks(build_traps(root / "_tasks" / TRAP_SUITE), a.tasks, TRAP_SUITE)
+        problems = check_suite(tasks, tempfile.mkdtemp(dir=tmp))
+        failures = [f"trap suite: {p}" for p in problems]
+        for name in [m for m in a.models.split(",") if m]:
+            want_loop, want_stuck, want_kind = policies.EXPECTED[name]
+            with policies.PolicyServer(policies.make_policy(name, tasks), "scripted") as base_url:
+                out = root / name
+                out.mkdir(parents=True, exist_ok=True)
+                a.label = name
+                cfg = _run_config(a, base_url, "scripted", out, tasks)
+                cfg.samples, cfg.max_turns, cfg.attempt_timeout = 1, a.max_turns, a.attempt_timeout
+                runner.run(cfg, echo=lambda *_: None)
+            recs = report.load_records(out)
+            for h in cfg.harnesses:
+                rs = [r for r in recs if r["harness"] == h]
+                bad = [r for r in rs if (r["loop"], r["stuck"]) != (want_loop, want_stuck)
+                       or (want_kind and want_kind not in r["kinds"])]
+                if name == "oracle":
+                    bad += [r for r in rs if not r["success"] and r not in bad]
+                ok = "ok  " if not bad else "FAIL"
+                print(f"{ok} {name:8s} {h:22s} {len(rs) - len(bad)}/{len(rs)} attempts judged as expected "
+                      f"(loop={want_loop}, stuck={want_stuck}" + (f", kind={want_kind})" if want_kind else ")"))
+                failures += [f"{name}/{h}/{r['task']}: loop={r['loop']} stuck={r['stuck']} kinds={r['kinds']} "
+                             f"ended={r['ended']} success={r['success']} detail={r.get('harness_detail', '')[:200]}"
+                             for r in bad]
+        for f in failures:
+            print("  " + f)
+        print("selftest " + ("FAILED" if failures else "passed"))
+        return 1 if failures else 0
+
+
+def cmd_score(a: argparse.Namespace) -> int:
+    for d in a.run_dirs:
+        recs = runner.rescore(d, write=not a.no_write)
+        print(report.markdown(report.summarize(recs, Path(d).name)))
+    return 0
+
+
+def cmd_compare(a: argparse.Namespace) -> int:
+    dirs = [Path(a.baseline), *map(Path, a.run_dirs)]
+    by_label = {d.name: report.load_records(d) for d in dirs}
+    text = ""
+    harnesses = sorted({r["harness"] for recs in by_label.values() for r in recs})
+    for h in [None, *(harnesses if len(harnesses) > 1 else [])]:
+        text += report.compare_markdown(report.compare(by_label, Path(a.baseline).name, harness=h)) + "\n"
+    print(text)
+    if a.md:
+        Path(a.md).write_text(text)
+    return 0
+
+
+def cmd_submit(a: argparse.Namespace) -> int:
+    from agent_loop_bench import submit
+
+    model = json.loads(Path(a.model_json).read_text()) if a.model_json else None
+    bench = None
+    if a.bench_version:  # only for runs made before the runner recorded its own version
+        bench = {"version": a.bench_version, "edition": version.edition(a.bench_version), "commit": a.bench_commit}
+    dest = submit.submit(a.run_dir, a.results, a.model_id, profile=a.profile, model=model, server=a.server,
+                         harness_version=a.harness_version, hardware=a.hardware, submitter=a.submitter,
+                         notes=a.notes, bench=bench)
+    print(f"wrote {dest}; check it with `alb validate {a.results}` and open a pull request")
+    return 0
+
+
+def cmd_validate(a: argparse.Namespace) -> int:
+    from agent_loop_bench import submit
+
+    problems = submit.validate(a.results)
+    for p in problems:
+        print("  " + p)
+    print(f"{a.results}: " + (f"{len(problems)} problem(s)" if problems else "ok"))
+    return 1 if problems else 0
+
+
+def cmd_publish(a: argparse.Namespace) -> int:
+    from agent_loop_bench import publish
+
+    board = publish.publish(a.results, a.out, a.generated)
+    print(publish.dataset_card(board).split("## Board", 1)[1])
+    print(f"wrote {a.out}/dataset and {a.out}/space (nothing was uploaded)")
+    return 0
+
+
+def cmd_traps(a: argparse.Namespace) -> int:
+    out = build_traps(a.out)
+    tasks = load_tasks(out, suite=TRAP_SUITE)
+    print(f"wrote {len(tasks)} trap tasks to {out}")
+    if a.check:
+        with tempfile.TemporaryDirectory() as tmp:
+            problems = check_suite(tasks, tmp)
+        for p in problems:
+            print("  " + p)
+        return 1 if problems else 0
+    return 0
+
+
+def cmd_harnesses(a: argparse.Namespace) -> int:
+    cfg = HarnessConfig(model="x", pi_cli=a.pi_cli)
+    for h in HARNESSES.values():
+        why = h.available(cfg)
+        print(f"{h.name:22s} {'ready' if why is None else 'unavailable: ' + why:60s} {h.about}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="alb", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p = sub.add_parser("run", help="run the benchmark")
+    p.add_argument("--base-url", help="OpenAI-compatible endpoint ending in /v1")
+    p.add_argument("--gguf", help="serve this GGUF with llama-server for the run instead of --base-url")
+    p.add_argument("--ngl", type=int, default=99, help="--gguf: layers on the GPU")
+    p.add_argument("--repeat-penalty", type=float, default=1.0,
+                   help="--gguf: llama-server repeat penalty (default 1.0 = off, so loops are not hidden)")
+    p.add_argument("--model", help="served model name (default: first of /v1/models)")
+    p.add_argument("--label", help="name of this run; results go to <out>/<label>")
+    p.add_argument("--out", required=True)
+    p.add_argument("--api-key", help="default: $ALB_API_KEY, then $OPENAI_API_KEY")
+    p.add_argument("--temperature", type=float, help="filled in when the harness sends none (default: server's)")
+    p.add_argument("--top-p", type=float)
+    p.add_argument("--extra-body", help="JSON forced into every request, e.g. '{\"repetition_penalty\": 1.05}'")
+    _add_run_args(p)
+    p.set_defaults(fn=cmd_run)
+
+    p = sub.add_parser("matrix", help="run the same tasks under every penalty x reasoning profile")
+    p.add_argument("--base-url", help="OpenAI-compatible endpoint ending in /v1")
+    p.add_argument("--gguf", help="serve this GGUF with llama-server for the whole matrix")
+    p.add_argument("--ngl", type=int, default=99)
+    p.add_argument("--server", choices=profiles.SERVERS, default="llamacpp",
+                   help="--base-url: which field names the server uses for penalties (default: %(default)s)")
+    p.add_argument("--model")
+    p.add_argument("--label")
+    p.add_argument("--out", required=True)
+    p.add_argument("--api-key", help="default: $ALB_API_KEY, then $OPENAI_API_KEY")
+    p.add_argument("--penalties", default=",".join(profiles.DEFAULT_PENALTIES),
+                   help="comma list of none, repeat=X, presence=X, frequency=X, dry=X (default: %(default)s)")
+    p.add_argument("--thinking", default="off,on",
+                   help="comma list of off, on, default (default = send no reasoning switch)")
+    p.add_argument("--sampling", help="JSON of sampling fields used in every profile, e.g. "
+                                      "'{\"temperature\": 0.7, \"top_p\": 0.8, \"top_k\": 20}'")
+    p.add_argument("--max-tokens-think", type=int, default=8192, help="max_tokens when thinking is on")
+    _add_run_args(p)
+    p.set_defaults(fn=cmd_matrix, samples=1)
+
+    p = sub.add_parser("selftest", help="check detectors and harness wiring with scripted models (no GPU)")
+    p.add_argument("--models", default=",".join(policies.EXPECTED), help="scripted models to run")
+    p.add_argument("--out", help="keep the runs here (default: a temporary directory)")
+    _add_run_args(p)
+    p.set_defaults(fn=cmd_selftest, suite=TRAP_SUITE, max_turns=14, attempt_timeout=180, harness="bare")
+
+    p = sub.add_parser("score", help="recompute verdicts from saved trajectories")
+    p.add_argument("run_dirs", nargs="+", help="run directories (containing trajectories/)")
+    p.add_argument("--no-write", action="store_true", help="print only; leave the directory untouched")
+    p.set_defaults(fn=cmd_score)
+
+    p = sub.add_parser("compare", help="compare runs against a baseline run")
+    p.add_argument("--baseline", required=True, help="run directory of the reference model (e.g. the FP16 / BF16)")
+    p.add_argument("run_dirs", nargs="+")
+    p.add_argument("--md", help="also write the comparison here")
+    p.set_defaults(fn=cmd_compare)
+
+    p = sub.add_parser("submit", help="copy a finished run into results/ in its public form")
+    p.add_argument("run_dir", help="a run directory (holds attempts.jsonl and config.json)")
+    p.add_argument("--results", default="results", help="the results directory of a checkout (default: %(default)s)")
+    p.add_argument("--model-id", required=True, help="results/<model-id>; one id per model and quantization")
+    p.add_argument("--profile", help="results/<model-id>/<profile> (default: the run directory's name)")
+    p.add_argument("--model-json", help="model card fields for a new model (see results/README.md)")
+    p.add_argument("--server", required=True, help="inference server and version, e.g. 'llama.cpp 9c003a9' or 'vLLM 0.27.1'")
+    p.add_argument("--harness-version", required=True, help="e.g. 'pi 0.73.1'")
+    p.add_argument("--hardware", default="", help="e.g. '4 CPU cores, no GPU' or 'RTX 4090'")
+    p.add_argument("--submitter", default="", help="GitHub user name, shown with the result")
+    p.add_argument("--notes", default="")
+    p.add_argument("--bench-version", help="only for a run whose config.json has no benchmark version")
+    p.add_argument("--bench-commit", help="with --bench-version: the commit the run was made from")
+    p.set_defaults(fn=cmd_submit)
+
+    p = sub.add_parser("validate", help="check a results directory")
+    p.add_argument("results", nargs="?", default="results")
+    p.set_defaults(fn=cmd_validate)
+
+    p = sub.add_parser("publish", help="build the Agent Loop Index dataset and static Space from results/")
+    p.add_argument("results", nargs="?", default="results",
+                   help="results directory: edition.json and <model-id>/{model.json,<profile>/...}")
+    p.add_argument("--out", required=True, help="output directory; keep it outside the repository")
+    p.add_argument("--generated", help="timestamp to stamp the board with (default: now, UTC)")
+    p.set_defaults(fn=cmd_publish)
+
+    p = sub.add_parser("traps", help="write the loop-trap task suite")
+    p.add_argument("--out", required=True)
+    p.add_argument("--check", action="store_true", help="verify every task (start state, reference solution)")
+    p.set_defaults(fn=cmd_traps)
+
+    p = sub.add_parser("harnesses", help="list harnesses and whether they can run here")
+    p.add_argument("--pi-cli")
+    p.set_defaults(fn=cmd_harnesses)
+
+    a = ap.parse_args(argv)
+    return a.fn(a)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

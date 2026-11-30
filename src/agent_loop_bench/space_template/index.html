@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Loop Index</title>
+<meta name="description" content="Do small open models finish agent work, or do they loop and stall?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lilita+One&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="board">
+<main>
+<div class="topbar">
+  <nav class="switch" aria-label="Pages">
+    <a href="index.html" data-i18n="nav_board" class="on" aria-current="page">Board</a>
+    <a href="methodology.html" data-i18n="nav_method">Method</a>
+  </nav>
+  <select class="lang" id="lang" aria-label="Language"></select>
+</div>
+  <header class="hero">
+    <h1 translate="no">Agent Loop <mark>Index</mark></h1>
+    <p data-i18n="lede">Do small open models finish agent work, or do they loop and stall?</p>
+    <div class="meta" id="meta"></div>
+  </header>
+  <section class="tiles" id="tiles" aria-label="Summary"></section>
+
+  <div class="head"><h2 data-i18n="h_rank">Ranking</h2><p data-i18n="rank_sub"></p></div>
+  <section class="panel pad">
+    <div class="legend" id="legend"></div>
+    <div id="ranking"></div>
+  </section>
+
+  <div class="head"><h2 data-i18n="h_all">All results</h2><p data-i18n="all_sub"></p></div>
+  <section class="panel"><div class="scroll"><table id="board"></table></div></section>
+  <p class="note" data-i18n="foot"></p>
+  <noscript>This page needs JavaScript to read data/index.json.</noscript>
+</main>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

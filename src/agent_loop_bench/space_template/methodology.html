@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Loop Index: method</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lilita+One&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="methodology">
+<main>
+<div class="topbar">
+  <nav class="switch" aria-label="Pages">
+    <a href="index.html" data-i18n="nav_board">Board</a>
+    <a href="methodology.html" data-i18n="nav_method" class="on" aria-current="page">Method</a>
+  </nav>
+  <select class="lang" id="lang" aria-label="Language"></select>
+</div>
+  <header class="hero">
+    <h1><span translate="no">Agent Loop Index</span>: <mark data-i18n="m_title">Method</mark></h1>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <div class="head"><h2 data-i18n="m_how">How a model is tested</h2></div>
+  <section class="panel pad steps">
+    <div><b data-i18n="m_s1"></b><p data-i18n="m_s1p"></p></div>
+    <div><b data-i18n="m_s2"></b><p data-i18n="m_s2p"></p></div>
+    <div><b data-i18n="m_s3"></b><p data-i18n="m_s3p"></p></div>
+  </section>
+
+  <div class="head"><h2 data-i18n="m_read">How to read the numbers</h2></div>
+  <section class="panel pad">
+    <dl class="deflist">
+      <dt><i class="sw passed"></i><span data-i18n="c_pass"></span></dt><dd data-i18n="m_pass"></dd>
+      <dt><i class="sw stuck"></i><span data-i18n="c_stuck"></span></dt><dd data-i18n="m_stuck"></dd>
+      <dt><i class="sw stuck"></i><span data-i18n="c_loop"></span></dt><dd data-i18n="m_loop"></dd>
+      <dt><i class="sw cut_off"></i><span data-i18n="c_nf"></span></dt><dd data-i18n="m_nf"></dd>
+    </dl>
+    <p class="note" data-i18n="m_why"></p>
+  </section>
+
+  <div class="head"><h2 data-i18n="m_rank">Ranking and ties</h2></div>
+  <section class="panel pad paper"><span data-i18n="m_rankp"></span></section>
+
+  <div class="head"><h2 data-i18n="m_edition">This edition</h2></div>
+  <section class="panel pad">
+    <dl id="edition-facts"></dl>
+    <h3 data-i18n="m_suites">Tasks</h3>
+    <ul id="suites"></ul>
+    <h3 data-i18n="m_caveats">Known limits</h3>
+    <ul id="caveats"></ul>
+  </section>
+
+  <div class="head"><h2 data-i18n="m_lb">LoopsBench column</h2></div>
+  <section class="panel pad"><span data-i18n="m_lbp"></span></section>
+</main>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+"""Results directory and Agent Loop Index: run directories -> results/ -> dataset files and the static Space."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from agent_loop_bench import cli, publish, submit
+
+GENERATED = "2026-11-29T00:00:00Z"
+LIMITS = {"max_turns": 40, "max_tokens": 16384, "context_window": 131072, "attempt_timeout": 7200}
+BENCH = {"version": "0.1.0", "edition": "0.1", "commit": "abc1234def"}
+
+
+def _rec(task: str, sample: int, ok: bool, *, suite: str = "fresh", stuck: bool = False,
+         ended: str = "finished") -> dict:
+    fam, lang = (task.split("-")[2], task.split("-")[3]) if suite == "fresh" else (None, None)
+    return {"attempt": f"{task}--pi--{sample}", "label": "x", "model": "/secret/home/user/models/m.gguf",
+            "task": task, "suite": suite, "trap": "retry-control" if suite == "traps" else None,
+            "lang": lang, "family": fam, "harness": "pi", "sample": sample, "max_turns": 40,
+            "context_window": 131072, "sandboxed": True, "seconds": 10.0, "ended": ended, "steps": 5,
+            "calls": 4, "loop": stuck, "tool_loop": stuck, "text_loop": False, "stuck": stuck,
+            "recovered": False, "kinds": [], "stuck_kind": None, "onset_step": 2 if stuck else None,
+            "onset_context_tokens": 100 if stuck else None, "looped_steps": 0, "wasted_frac": 0.0,
+            "legacy_streak3": False, "length_capped": 0, "malformed_calls": 0, "aux_requests": 0,
+            "completion_tokens": 100, "reasoning_chars": 0, "repeat_after_error": 0, "errors_followed": 0,
+            "base_context_tokens": 10, "peak_context_tokens": 20, "tests_pass": ok, "success": ok,
+            "harness_detail": "Traceback /secret/home/user/x.py"}
+
+
+TASKS = [f"fresh-s0-codec-{lang}" for lang in ("c", "go", "python", "rust", "bash", "javascript")] + \
+        [f"fresh-s0-table-{lang}" for lang in ("c", "go", "python", "rust", "bash", "javascript")]
+TRAPS = ["trap-pager", "trap-big-log"]
+
+
+def _raw_run(root: Path, n_pass: int, samples: int = 3, stuck: int = 0, thinking: bool = False,
+             **config) -> Path:
+    """A run directory as ``alb run`` leaves it: local paths included."""
+    root.mkdir(parents=True)
+    recs = []
+    for i, t in enumerate(TASKS + TRAPS):
+        for s in range(samples):
+            recs.append(_rec(t, s, i < n_pass, suite="traps" if t.startswith("trap") else "fresh",
+                             stuck=i >= len(TASKS + TRAPS) - stuck,
+                             ended="turn_cap" if i >= len(TASKS + TRAPS) - stuck else "finished"))
+    (root / "attempts.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs))
+    (root / "config.json").write_text(json.dumps({
+        "model": "/secret/home/user/models/m.gguf", "out": "/secret/out", "work_dir": "/secret/w",
+        "base_url": "http://127.0.0.1:1/v1", "label": "x", "samples": samples, "seed": 0, "concurrency": 1,
+        "harnesses": ["pi"], "tasks": TASKS + TRAPS, "bench": BENCH, "temperature": None, "top_p": None,
+        "extra_body": {"temperature": 1.0, "repeat_penalty": 1.0,
+                       "chat_template_kwargs": {"enable_thinking": thinking}}, **LIMITS, **config}))
+    return root
+
+
+def _model(mid: str, **kw) -> dict:
+    return {"name": mid.upper(), "organization": "Org", "weights_repo": f"org/{mid}", "quant": "Q4_0",
+            "format": "gguf", "params_b": 2.0, **kw}
+
+
+def _submit(tmp: Path, results: Path, mid: str, profile: str, n_pass: int, model: dict | None = None, **kw) -> Path:
+    raw = _raw_run(tmp / "raw" / mid / profile, n_pass, **kw)
+    return submit.submit(raw, results, mid, model=model, server="llama.cpp 9c003a9", harness_version="pi 0.73.1",
+                         hardware="4 CPU cores", submitter="someone", submitted="2026-11-29")
+
+
+@pytest.fixture
+def results(tmp_path: Path) -> Path:
+    root = tmp_path / "results"
+    root.mkdir()
+    (root / "edition.json").write_text(json.dumps({
+        "id": "0.1", "label": "Agent Loop Index 0.1", "harness": "pi", "limits": LIMITS, "tasks": TASKS + TRAPS}))
+    _submit(tmp_path, root, "strong", "none_think-off", 13, _model("strong"))
+    _submit(tmp_path, root, "strong", "repeat1.1_think-on", 12, thinking=True)
+    _submit(tmp_path, root, "close", "none_think-off", 12, _model("close"))
+    _submit(tmp_path, root, "weak", "none_think-off", 2, _model("weak"), samples=1, stuck=3)
+    return root
+
+
+def _board(results: Path) -> dict:
+    return publish.build_board(results, generated=GENERATED)
+
+
+def test_submit_writes_only_public_fields(results: Path) -> None:
+    text = "".join(p.read_text() for p in results.rglob("*") if p.is_file())
+    assert "/secret" not in text and "127.0.0.1" not in text
+    run = json.loads((results / "strong" / "none_think-off" / "run.json").read_text())
+    assert run["bench"] == BENCH and run["server"] == "llama.cpp 9c003a9" and run["limits"] == LIMITS
+    assert run["sampling"]["repeat_penalty"] == 1.0 and run["harness"] == "pi" and run["samples"] == 3
+    model = json.loads((results / "strong" / "model.json").read_text())
+    assert model["id"] == "strong" and model["profile"] == "none_think-off"
+    rec = json.loads((results / "weak" / "none_think-off" / "attempts.jsonl").read_text().splitlines()[0])
+    assert not set(submit.PRIVATE_KEYS) & set(rec) and rec["task"] and "stuck" in rec
+    assert submit.validate(results) == []
+
+
+def test_submit_refuses_unknown_models_and_bad_ids(results: Path, tmp_path: Path) -> None:
+    raw = _raw_run(tmp_path / "raw2", 3)
+    kw = {"server": "s", "harness_version": "h"}
+    with pytest.raises(ValueError, match="new model"):
+        submit.submit(raw, results, "newcomer", **kw)
+    with pytest.raises(ValueError, match="must match"):
+        submit.submit(raw, results, "../etc", model=_model("x"), **kw)
+    with pytest.raises(ValueError, match="unknown fields"):
+        submit.submit(raw, results, "newcomer", model=_model("newcomer", colour="red"), **kw)
+    with pytest.raises(ValueError, match="loopsbench"):
+        submit.submit(raw, results, "newcomer", model=_model("newcomer", loopsbench={"status": "done"}), **kw)
+    (raw / "config.json").write_text(json.dumps({k: v for k, v in json.loads(
+        (raw / "config.json").read_text()).items() if k != "bench"}))
+    with pytest.raises(ValueError, match="benchmark version"):
+        submit.submit(raw, results, "newcomer", model=_model("newcomer"), **kw)
+
+
+def test_validate_reports_what_is_wrong(results: Path, tmp_path: Path) -> None:
+    run = results / "close" / "none_think-off"
+    lines = (run / "attempts.jsonl").read_text().splitlines()
+    (run / "attempts.jsonl").write_text("\n".join(lines[:-1] + [lines[0]]) + "\n")  # one missing, one twice
+    manifest = json.loads((run / "run.json").read_text())
+    manifest["limits"]["max_turns"] = 80
+    manifest["bench"]["edition"] = "0.2"
+    manifest["notes"] = "see /home/someone/run.log"
+    (run / "run.json").write_text(json.dumps(manifest))
+    (results / "weak" / "model.json").write_text(json.dumps({"id": "other", "name": "W", "organization": "O",
+                                                             "profile": "missing"}))
+    problems = "\n".join(submit.validate(results))
+    for want in ("recorded twice", "local file path", "id 'other' must equal", "ranked profile 'missing'"):
+        assert want in problems, want
+    with pytest.raises(ValueError, match="not valid"):
+        _board(results)
+    manifest["notes"] = ""
+    (run / "run.json").write_text(json.dumps(manifest))
+    (run / "attempts.jsonl").write_text("\n".join(lines) + "\n")
+    problems = "\n".join(submit.validate(results))
+    assert "max_turns=80" in problems and "edition 0.2" in problems
+    (run / "attempts.jsonl").write_text("\n".join(lines[:-1]) + "\n")
+    assert "same number of attempts" in "\n".join(submit.validate(results))
+
+
+def test_ranks_by_pass_rate_and_ties_overlapping_entries(results: Path) -> None:
+    board = _board(results)
+    rows = board["entries"]
+    assert [e["id"] for e in rows] == ["strong", "close", "weak"]
+    assert [e["rank"] for e in rows] == [1, 1, 3]
+    assert rows[0]["tied"] and rows[1]["tied"] and not rows[2]["tied"]
+    assert rows[0]["pass"]["rate"] == pytest.approx(13 / 14, abs=1e-3)
+    assert rows[0]["pass"]["lo"] <= rows[0]["pass"]["rate"] <= rows[0]["pass"]["hi"]
+    assert rows[2]["stuck"]["k"] == 3 and rows[2]["not_finished"]["k"] == 3
+    assert rows[0]["coding_pass"]["n"] == 36 and rows[0]["trap_pass"]["n"] == 6
+    assert rows[0]["outcomes"] == {"passed": 39, "wrong": 3, "cut_off": 0, "stuck": 0}
+    assert rows[2]["outcomes"] == {"passed": 2, "wrong": 9, "cut_off": 0, "stuck": 3}
+
+
+def test_few_samples_are_provisional(results: Path) -> None:
+    rows = {e["id"]: e for e in _board(results)["entries"]}
+    assert rows["weak"]["provisional"] and rows["weak"]["samples"] == 1
+    assert not rows["strong"]["provisional"] and rows["strong"]["samples"] == 3
+
+
+def test_profiles_and_breakdowns(results: Path) -> None:
+    rows = {e["id"]: e for e in _board(results)["entries"]}
+    profs = {p["profile"]: p for p in rows["strong"]["profiles"]}
+    assert set(profs) == {"none_think-off", "repeat1.1_think-on"}
+    assert profs["repeat1.1_think-on"]["thinking"] is True and profs["none_think-off"]["thinking"] is False
+    assert profs["none_think-off"]["default"] and not profs["repeat1.1_think-on"]["default"]
+    kinds = {b["kind"] for b in rows["strong"]["breakdown"]}
+    assert kinds == {"family", "lang", "trap"}
+
+
+def test_no_local_paths_leak(results: Path) -> None:
+    assert "/secret" not in json.dumps(_board(results))
+
+
+def test_loopsbench_fields_and_provenance(results: Path, tmp_path: Path) -> None:
+    lb = {"status": "partial", "resolved": 1, "tasks": 17, "units_passed": 40, "units": 180,
+          "subset": "easy", "commit": "f44331c", "bundle": "c47e13a"}
+    model = json.loads((results / "strong" / "model.json").read_text())
+    (results / "strong" / "model.json").write_text(json.dumps({**model, "loopsbench": lb}))
+    rows = {e["id"]: e for e in _board(results)["entries"]}
+    assert rows["weak"]["loopsbench"] == {"status": "not_run"}
+    assert rows["strong"]["loopsbench"]["resolved"] == 1
+    assert rows["strong"]["bench"] == BENCH and rows["strong"]["server"] == "llama.cpp 9c003a9"
+    assert rows["strong"]["sampling"]["temperature"] == 1.0 and rows["strong"]["limits"] == LIMITS
+    assert all(p["bench"] == BENCH and p["sampling"] for p in rows["strong"]["profiles"])
+
+
+def test_write_dataset(results: Path, tmp_path: Path) -> None:
+    pq = pytest.importorskip("pyarrow.parquet")
+    out = tmp_path / "dataset"
+    publish.write_dataset(_board(results), out)
+    lb = pq.read_table(out / "leaderboard.parquet").to_pylist()
+    assert [r["model_id"] for r in lb] == ["strong", "close", "weak"]
+    assert lb[0]["rank"] == 1 and lb[0]["loopsbench_status"] == "not_run" and lb[0]["loopsbench_resolved"] is None
+    assert {"pass_rate", "pass_lo", "pass_hi", "stuck_rate", "any_loop_rate", "not_finished_rate",
+            "coding_pass_rate", "trap_pass_rate", "provisional", "weights_repo", "sampling", "server",
+            "bench_version", "bench_commit", "harness_version"} <= set(lb[0])
+    assert lb[0]["bench_version"] == "0.1.0" and json.loads(lb[0]["sampling"])["repeat_penalty"] == 1.0
+    tasks = pq.read_table(out / "tasks.parquet").to_pylist()
+    assert {t["kind"] for t in tasks} == {"family", "lang", "trap"}
+    profs = pq.read_table(out / "profiles.parquet").to_pylist()
+    assert len(profs) == 4 and {p["bench_commit"] for p in profs} == {"abc1234def"}
+    assert {json.loads(p["sampling"])["chat_template_kwargs"]["enable_thinking"] for p in profs} == {True, False}
+    readme = (out / "README.md").read_text()
+    assert "Agent Loop Index" in readme and "| =1 | STRONG |" in readme and "config_name: leaderboard" in readme
+    assert "id: agent_loop_index" in (out / "eval.yaml").read_text()
+
+
+def test_write_space(results: Path, tmp_path: Path) -> None:
+    out = tmp_path / "space"
+    publish.write_space(_board(results), out)
+    data = json.loads((out / "data" / "index.json").read_text())
+    assert data["name"] == "Agent Loop Index" and data["generated_utc"] == GENERATED
+    assert len(data["entries"]) == 3
+    for name in ("index.html", "methodology.html", "style.css", "app.js", "i18n.js", "README.md"):
+        assert (out / name).is_file(), name
+    assert "sdk: static" in (out / "README.md").read_text()
+    js = (out / "app.js").read_text()
+    assert "innerHTML" not in js  # model names are data: built with textContent only
+
+
+def test_output_is_deterministic(results: Path, tmp_path: Path) -> None:
+    a, b = tmp_path / "a", tmp_path / "b"
+    publish.write_space(_board(results), a)
+    publish.write_space(_board(results), b)
+    assert (a / "data" / "index.json").read_bytes() == (b / "data" / "index.json").read_bytes()
+
+
+def test_cli_submit_validate_publish(results: Path, tmp_path: Path, capsys: pytest.CaptureFixture) -> None:
+    raw = _raw_run(tmp_path / "raw" / "fresh-model" / "t0.7", 9)
+    card = tmp_path / "model.json"
+    card.write_text(json.dumps(_model("fresh-model", base_model="org/fresh")))
+    assert cli.main(["submit", str(raw), "--results", str(results), "--model-id", "fresh-model", "--model-json",
+                     str(card), "--server", "vLLM 0.27.1", "--harness-version", "pi 0.73.1"]) == 0
+    assert (results / "fresh-model" / "t0.7" / "run.json").is_file()
+    assert cli.main(["validate", str(results)]) == 0
+    out = tmp_path / "out"
+    assert cli.main(["publish", str(results), "--out", str(out), "--generated", GENERATED]) == 0
+    assert (out / "space" / "data" / "index.json").is_file()
+    assert (out / "dataset" / "README.md").is_file()
+    assert "fresh-model" in capsys.readouterr().out.lower()
+    (results / "fresh-model" / "model.json").write_text("{}")
+    assert cli.main(["validate", str(results)]) == 1
