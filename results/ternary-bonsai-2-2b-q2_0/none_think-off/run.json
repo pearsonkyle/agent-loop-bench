@@ -14,6 +14,10 @@
   "max_tokens": 16384,
   "max_turns": 40
  },
+ "memory": {
+  "weights_gb": 0.55,
+  "working_gb": 1.77
+ },
  "notes": "Run before this repository existed, from the same code in the Quant-Tuner development branch.",
  "samples": 3,
  "sampling": {

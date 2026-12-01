@@ -21,21 +21,23 @@ build the **Agent Loop Index** leaderboard on Hugging Face.
 
 [![Where each model's attempts went](docs/board.svg)](https://huggingface.co/spaces/pearsonkyle/agent-loop-index)
 
-| Rank | Model | Quant | Solved | Coding | Loop traps | Stuck in a loop | Any loop | Did not finish |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Inkling 2 Mini * | IQ2_XXS | 98% (55/56) | 100% (36/36) | 95% (19/20) | 0% (0/56) | 0% (0/56) | 0% (0/56) |
-| 2 | Gemma 4 E2B QAT | Q4_0 | 50% (42/84) | 50% (27/54) | 50% (15/30) | 1% (1/84) | 7% (6/84) | 4% (3/84) |
-| 3 | Ternary Bonsai 2 2B | Q2_0 | 25% (21/84) | 7% (4/54) | 57% (17/30) | 4% (3/84) | 11% (9/84) | 65% (55/84) |
+| Rank | Model | Quant | Solved | Coding | Loop traps | Stuck in a loop | Any loop | Did not finish | Memory |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Inkling 2 Mini | IQ2_XXS | 99% (83/84) | 100% (54/54) | 97% (29/30) | 0% (0/84) | 0% (0/84) | 0% (0/84) | 20.6 GB |
+| 2 | Gemma 4 E2B QAT | Q4_0 | 50% (42/84) | 50% (27/54) | 50% (15/30) | 1% (1/84) | 7% (6/84) | 4% (3/84) | 5.7 GB |
+| 3 | Ternary Bonsai 2 2B | Q2_0 | 25% (21/84) | 7% (4/54) | 57% (17/30) | 4% (3/84) | 11% (9/84) | 65% (55/84) | 2.3 GB |
 
-\* provisional: fewer than 3 samples per task.
+![Memory needed against how each model's attempts ended](docs/memory.svg)
 
-**In [`results/`](results/README.md):** 3 model(s), 8 run(s), 364 attempts. Each run records its sampling settings, server, harness and benchmark version.
+Memory is the size of the weights plus the server's working memory at the benchmark's context window, as reported with each run.
+
+**In [`results/`](results/README.md):** 3 model(s), 8 run(s), 392 attempts. Each run records its sampling settings, server, harness and benchmark version.
 
 <details><summary>Every run, by serving settings</summary>
 
 | Model | Profile | Reasoning | Sampling | Solved | Stuck in a loop | Any loop | Did not finish | Benchmark |
 |---|---|---|---|---|---|---|---|---|
-| Inkling 2 Mini | `none_think-off` (ranked) | off | temperature 1.0, top_p 1.0 | 98% (55/56) | 0% (0/56) | 0% (0/56) | 0% (0/56) | 0.1.0 |
+| Inkling 2 Mini | `none_think-off` (ranked) | off | temperature 1.0, top_p 1.0 | 99% (83/84) | 0% (0/84) | 0% (0/84) | 0% (0/84) | 0.1.0 |
 | Gemma 4 E2B QAT | `none_think-off` (ranked) | off | temperature 1.0, top_p 0.95, top_k 64 | 50% (42/84) | 1% (1/84) | 7% (6/84) | 4% (3/84) | 0.1.0 |
 | Gemma 4 E2B QAT | `none_think-on` | on | temperature 1.0, top_p 0.95, top_k 64 | 46% (13/28) | 0% (0/28) | 7% (2/28) | 0% (0/28) | 0.1.0 |
 | Gemma 4 E2B QAT | `presence1.5_think-off` | off | temperature 1.0, top_p 0.95, top_k 64, presence_penalty 1.5 | 57% (16/28) | 0% (0/28) | 4% (1/28) | 0% (0/28) | 0.1.0 |

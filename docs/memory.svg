@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 382" width="900" height="382" role="img" aria-label="Memory needed against how each model's attempts ended">
+<rect width="900" height="382" rx="14" fill="#E9E6DD"/>
+<rect x="10" y="10" width="880" height="362" rx="10" fill="#FBF8F1" stroke="#232323" stroke-width="2"/>
+<text x="30" y="44" font-size="18" fill="#232323" text-anchor="start" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Agent Loop Index: memory needed and how attempts ended</text>
+<text x="30" y="64" font-size="12" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Each dot is a model. Across: memory to serve it at the benchmark&#x27;s context window. Up: share of its attempts.</text>
+<rect x="30" y="84" width="13" height="13" rx="3" fill="#3E8E5E" stroke="#232323" stroke-width="1.5"/>
+<text x="49" y="95" font-size="13" fill="#232323" text-anchor="start" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Solved</text>
+<line x1="70" y1="302" x2="278" y2="302" stroke="#E4E0D5" stroke-width="2"/>
+<text x="64" y="306" font-size="11" fill="#55524B" text-anchor="end" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">0%</text>
+<line x1="70" y1="207" x2="278" y2="207" stroke="#E4E0D5" stroke-width="1"/>
+<text x="64" y="211" font-size="11" fill="#55524B" text-anchor="end" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">50%</text>
+<line x1="70" y1="112" x2="278" y2="112" stroke="#E4E0D5" stroke-width="1"/>
+<text x="64" y="116" font-size="11" fill="#55524B" text-anchor="end" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">100%</text>
+<text x="70" y="318" font-size="11" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">0</text>
+<text x="174" y="318" font-size="11" fill="#55524B" text-anchor="middle" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">12</text>
+<text x="278" y="318" font-size="11" fill="#55524B" text-anchor="end" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">24</text>
+<text x="174" y="334" font-size="11" fill="#55524B" text-anchor="middle" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">memory (GB)</text>
+<text x="239" y="120" font-size="11" fill="#232323" text-anchor="end" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Inkling 2 Mini</text>
+<text x="130" y="211" font-size="11" fill="#232323" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Gemma 4 E2B QAT</text>
+<text x="100" y="258" font-size="11" fill="#232323" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Ternary Bonsai 2 2B</text>
+<circle cx="249.0" cy="114.3" r="6" fill="#3E8E5E" stroke="#FBF8F1" stroke-width="2"><title>Inkling 2 Mini: 20.6 GB, solved 99% (83 of 84)</title></circle>
+<circle cx="119.7" cy="207.0" r="6" fill="#3E8E5E" stroke="#FBF8F1" stroke-width="2"><title>Gemma 4 E2B QAT: 5.7 GB, solved 50% (42 of 84)</title></circle>
+<circle cx="90.1" cy="254.5" r="6" fill="#3E8E5E" stroke="#FBF8F1" stroke-width="2"><title>Ternary Bonsai 2 2B: 2.3 GB, solved 25% (21 of 84)</title></circle>
+<rect x="320" y="84" width="13" height="13" rx="3" fill="#EF3E36" stroke="#232323" stroke-width="1.5"/>
+<text x="339" y="95" font-size="13" fill="#232323" text-anchor="start" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Stuck in a loop</text>
+<line x1="360" y1="302" x2="568" y2="302" stroke="#E4E0D5" stroke-width="2"/>
+<text x="354" y="306" font-size="11" fill="#55524B" text-anchor="end" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">0%</text>
+<line x1="360" y1="207" x2="568" y2="207" stroke="#E4E0D5" stroke-width="1"/>
+<text x="354" y="211" font-size="11" fill="#55524B" text-anchor="end" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">2%</text>
+<line x1="360" y1="112" x2="568" y2="112" stroke="#E4E0D5" stroke-width="1"/>
+<text x="354" y="116" font-size="11" fill="#55524B" text-anchor="end" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">4%</text>
+<text x="360" y="318" font-size="11" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">0</text>
+<text x="464" y="318" font-size="11" fill="#55524B" text-anchor="middle" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">12</text>
+<text x="568" y="318" font-size="11" fill="#55524B" text-anchor="end" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">24</text>
+<text x="464" y="334" font-size="11" fill="#55524B" text-anchor="middle" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">memory (GB)</text>
+<text x="529" y="300" font-size="11" fill="#232323" text-anchor="end" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Inkling 2 Mini</text>
+<text x="420" y="249" font-size="11" fill="#232323" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Gemma 4 E2B QAT</text>
+<text x="390" y="136" font-size="11" fill="#232323" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Ternary Bonsai 2 2B</text>
+<circle cx="539.0" cy="302.0" r="6" fill="#EF3E36" stroke="#FBF8F1" stroke-width="2"><title>Inkling 2 Mini: 20.6 GB, stuck in a loop 0% (0 of 84)</title></circle>
+<circle cx="409.7" cy="245.5" r="6" fill="#EF3E36" stroke="#FBF8F1" stroke-width="2"><title>Gemma 4 E2B QAT: 5.7 GB, stuck in a loop 1% (1 of 84)</title></circle>
+<circle cx="380.1" cy="132.4" r="6" fill="#EF3E36" stroke="#FBF8F1" stroke-width="2"><title>Ternary Bonsai 2 2B: 2.3 GB, stuck in a loop 4% (3 of 84)</title></circle>
+<rect x="610" y="84" width="13" height="13" rx="3" fill="#FF9D00" stroke="#232323" stroke-width="1.5"/>
+<text x="629" y="95" font-size="13" fill="#232323" text-anchor="start" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Did not finish</text>
+<line x1="650" y1="302" x2="858" y2="302" stroke="#E4E0D5" stroke-width="2"/>
+<text x="644" y="306" font-size="11" fill="#55524B" text-anchor="end" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">0%</text>
+<line x1="650" y1="207" x2="858" y2="207" stroke="#E4E0D5" stroke-width="1"/>
+<text x="644" y="211" font-size="11" fill="#55524B" text-anchor="end" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">50%</text>
+<line x1="650" y1="112" x2="858" y2="112" stroke="#E4E0D5" stroke-width="1"/>
+<text x="644" y="116" font-size="11" fill="#55524B" text-anchor="end" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">100%</text>
+<text x="650" y="318" font-size="11" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">0</text>
+<text x="754" y="318" font-size="11" fill="#55524B" text-anchor="middle" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">12</text>
+<text x="858" y="318" font-size="11" fill="#55524B" text-anchor="end" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">24</text>
+<text x="754" y="334" font-size="11" fill="#55524B" text-anchor="middle" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">memory (GB)</text>
+<text x="819" y="300" font-size="11" fill="#232323" text-anchor="end" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Inkling 2 Mini</text>
+<text x="710" y="287" font-size="11" fill="#232323" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Gemma 4 E2B QAT</text>
+<text x="680" y="182" font-size="11" fill="#232323" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Ternary Bonsai 2 2B</text>
+<circle cx="829.0" cy="302.0" r="6" fill="#FF9D00" stroke="#FBF8F1" stroke-width="2"><title>Inkling 2 Mini: 20.6 GB, did not finish 0% (0 of 84)</title></circle>
+<circle cx="699.7" cy="295.2" r="6" fill="#FF9D00" stroke="#FBF8F1" stroke-width="2"><title>Gemma 4 E2B QAT: 5.7 GB, did not finish 4% (3 of 84)</title></circle>
+<circle cx="670.1" cy="177.6" r="6" fill="#FF9D00" stroke="#FBF8F1" stroke-width="2"><title>Ternary Bonsai 2 2B: 2.3 GB, did not finish 65% (55 of 84)</title></circle>
+<text x="30" y="360" font-size="11" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Memory is the weights plus the server&#x27;s working memory. Only models whose ranked run reported it are shown.</text>
+</svg>
