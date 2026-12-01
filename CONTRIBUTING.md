@@ -58,14 +58,20 @@ alb run --base-url <url> --label <model-id> --out out --harness pi --samples 3 \
 ```bash
 alb submit out/<model-id> --model-id my-model-7b-q4_k_m --profile none_think-off --model-json model.json \
     --server "llama.cpp <commit or release>" --harness-version "pi <version>" \
-    --hardware "RTX 4090" --submitter <your GitHub name>
+    --hardware "RTX 4090" --submitter <your GitHub name> \
+    --weights-gb 4.4 --working-gb 2.1
 alb validate
 ```
+
+The two memory flags are optional and put the model on the memory figure. `--weights-gb` is the
+size of the weights file. `--working-gb` is what the server holds beyond the weights with the
+run's context window loaded: for llama.cpp on CPU, `RssAnon` of the `llama-server` process
+(`grep RssAnon /proc/<pid>/status`); on a GPU, memory in use minus the weights.
 
 `submit` writes only public fields (no file paths, endpoint, or transcripts) and refreshes the
 figure and tables in `README.md`.
 
-**4. Open a pull request** with the changes under `results/`, `README.md` and `docs/board.svg`.
+**4. Open a pull request** with the changes under `results/`, `README.md` and `docs/`.
 Merging it rebuilds the leaderboard.
 
 Naming: `<model-id>` is lower-case `name-size-quant` (`gemma-4-e2b-qat-q4_0`); `<profile>` is

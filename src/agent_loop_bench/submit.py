@@ -74,15 +74,29 @@ def public_attempt(rec: dict) -> dict:
     return {k: v for k, v in rec.items() if k not in PRIVATE_KEYS}
 
 
+MEMORY_KEYS = ("weights_gb", "working_gb")
+
+
+def check_memory(memory: object) -> dict:
+    """Validate a run's ``memory``: the size of the weights and the server's working memory, in GB."""
+    ok = isinstance(memory, dict) and set(memory) == set(MEMORY_KEYS) and all(
+        isinstance(v, (int, float)) and not isinstance(v, bool) and 0 < v < 1e5 for v in memory.values())
+    if not ok:
+        raise ValueError(f"memory must be {{{', '.join(MEMORY_KEYS)}}} with positive numbers in GB, got {memory!r}")
+    return {k: float(memory[k]) for k in MEMORY_KEYS}
+
+
 def run_manifest(config: dict, *, server: str, harness_version: str, hardware: str = "", submitter: str = "",
-                 notes: str = "", bench: dict | None = None, submitted: str | None = None) -> dict:
+                 notes: str = "", bench: dict | None = None, submitted: str | None = None,
+                 memory: dict | None = None) -> dict:
     """``run.json`` from a run's ``config.json``. Paths, the endpoint URL and the label stay behind."""
     bench = bench or config.get("bench")
     if not bench or not bench.get("version"):
         raise ValueError("the run has no benchmark version recorded; pass bench={'version': ..., 'commit': ...}")
     sampling = dict(config.get("extra_body") or {})
     sampling.update({k: config[k] for k in ("temperature", "top_p") if config.get(k) is not None})
-    return {"schema": SCHEMA, "bench": bench, "harness": ",".join(config["harnesses"]),
+    return {**({"memory": check_memory(memory)} if memory is not None else {}),
+            "schema": SCHEMA, "bench": bench, "harness": ",".join(config["harnesses"]),
             "harness_version": harness_version, "server": server, "hardware": hardware, "sampling": sampling,
             "limits": {k: config[k] for k in LIMIT_KEYS}, "samples": config["samples"], "seed": config["seed"],
             "concurrency": config.get("concurrency"), "tasks": sorted(config["tasks"]),
@@ -92,7 +106,8 @@ def run_manifest(config: dict, *, server: str, harness_version: str, hardware: s
 
 def submit(run_dir: Path | str, results: Path | str, model_id: str, *, server: str, harness_version: str,
            profile: str | None = None, model: dict | None = None, hardware: str = "", submitter: str = "",
-           notes: str = "", bench: dict | None = None, submitted: str | None = None) -> Path:
+           notes: str = "", bench: dict | None = None, submitted: str | None = None,
+           memory: dict | None = None) -> Path:
     """Write ``results/<model_id>/<profile>/`` from a finished run directory and return it.
 
     ``model`` is required the first time a model id appears and becomes its ``model.json``.
@@ -106,7 +121,8 @@ def submit(run_dir: Path | str, results: Path | str, model_id: str, *, server: s
     if not recs:
         raise ValueError(f"{run_dir} has no attempts")
     manifest = run_manifest(load_json(run_dir / "config.json"), server=server, harness_version=harness_version,
-                            hardware=hardware, submitter=submitter, notes=notes, bench=bench, submitted=submitted)
+                            hardware=hardware, submitter=submitter, notes=notes, bench=bench, submitted=submitted,
+                            memory=memory)
     model_path = results / model_id / "model.json"
     if model is not None:
         model = check_model({"id": model_id, "profile": profile, **model})
@@ -137,6 +153,11 @@ def _check_run(d: Path, ranked: bool, edition: dict) -> list[str]:
         return out
     if not (run["bench"].get("version") and run["bench"].get("edition")):
         out.append(f"{where}/run.json: bench needs a version and an edition")
+    if "memory" in run:
+        try:
+            check_memory(run["memory"])
+        except ValueError as e:
+            out.append(f"{where}/run.json: {e}")
     seen: Counter = Counter()
     for i, r in enumerate(recs, 1):
         gone = [k for k in REQUIRED_ATTEMPT if k not in r]

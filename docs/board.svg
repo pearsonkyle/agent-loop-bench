@@ -12,12 +12,12 @@
 <text x="449" y="71" font-size="12" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">stuck in a loop</text>
 <text x="30" y="116" font-size="13" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">1</text>
 <text x="62" y="111" font-size="14" fill="#232323" text-anchor="start" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Inkling 2 Mini</text>
-<text x="62" y="127" font-size="11" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">IQ2_XXS · 2 per task · provisional</text>
+<text x="62" y="127" font-size="11" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">IQ2_XXS · 3 per task</text>
 <rect x="290" y="100" width="470" height="26" rx="6" fill="#E4E0D5"/>
-<rect x="291.0" y="100" width="459.6" height="26" rx="4" fill="#3E8E5E"><title>solved: 55 of 56</title></rect>
-<text x="521" y="118" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">55</text>
-<rect x="752.6" y="100" width="6.4" height="26" rx="4" fill="#3B7CF6"><title>wrong result: 1 of 56</title></rect>
-<text x="870" y="116" font-size="18" fill="#232323" text-anchor="end" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">98%</text>
+<rect x="291.0" y="100" width="462.4" height="26" rx="4" fill="#3E8E5E"><title>solved: 83 of 84</title></rect>
+<text x="522" y="118" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">83</text>
+<rect x="755.4" y="100" width="3.6" height="26" rx="4" fill="#3B7CF6"><title>wrong result: 1 of 84</title></rect>
+<text x="870" y="116" font-size="18" fill="#232323" text-anchor="end" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">99%</text>
 <text x="870" y="130" font-size="10" fill="#55524B" text-anchor="end" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">solved</text>
 <text x="30" y="162" font-size="13" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">2</text>
 <text x="62" y="157" font-size="14" fill="#232323" text-anchor="start" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Gemma 4 E2B QAT</text>

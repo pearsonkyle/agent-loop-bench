@@ -34,5 +34,6 @@ results/
 | `server`, `harness`, `harness_version`, `hardware` | what served the model and what drove it |
 | `sampling` | every request field forced during the run (temperature, penalties, reasoning switch, ...) |
 | `limits` | `max_turns`, `max_tokens`, `context_window`, `attempt_timeout` |
+| `memory` | optional: `weights_gb` (size of the weights) and `working_gb` (the server's memory beyond the weights at the run's context window), both in GB. Their sum is the memory shown on the board |
 | `samples`, `seed`, `concurrency`, `tasks` | the shape of the run |
 | `submitter`, `submitted`, `notes` | who added it and when |

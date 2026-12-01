@@ -241,14 +241,17 @@ def cmd_submit(a: argparse.Namespace) -> int:
     bench = None
     if a.bench_version:  # only for runs made before the runner recorded its own version
         bench = {"version": a.bench_version, "edition": version.edition(a.bench_version), "commit": a.bench_commit}
+    if (a.weights_gb is None) != (a.working_gb is None):
+        raise SystemExit("pass --weights-gb and --working-gb together")
+    memory = None if a.weights_gb is None else {"weights_gb": a.weights_gb, "working_gb": a.working_gb}
     dest = submit.submit(a.run_dir, a.results, a.model_id, profile=a.profile, model=model, server=a.server,
                          harness_version=a.harness_version, hardware=a.hardware, submitter=a.submitter,
-                         notes=a.notes, bench=bench)
+                         notes=a.notes, bench=bench, memory=memory)
     print(f"wrote {dest}")
     root = Path(a.results).resolve().parent
     if (root / "README.md").is_file() and figure.START in (root / "README.md").read_text():
         figure.update(a.results, root / "README.md", root / "docs" / "board.svg")
-        print("updated the board in README.md and docs/board.svg")
+        print("updated the board in README.md and the figures in docs/")
     print(f"check it with `alb validate {a.results}` and open a pull request")
     return 0
 
@@ -372,6 +375,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--harness-version", required=True, help="e.g. 'pi 0.73.1'")
     p.add_argument("--hardware", default="", help="e.g. '4 CPU cores, no GPU' or 'RTX 4090'")
     p.add_argument("--submitter", default="", help="GitHub user name, shown with the result")
+    p.add_argument("--weights-gb", type=float, help="size of the weights file(s) in GB (with --working-gb)")
+    p.add_argument("--working-gb", type=float,
+                   help="the server's memory beyond the weights at the run's context window, in GB "
+                        "(llama.cpp on CPU: RssAnon of llama-server; on GPU: memory used minus the weights)")
     p.add_argument("--notes", default="")
     p.add_argument("--bench-version", help="only for a run whose config.json has no benchmark version")
     p.add_argument("--bench-commit", help="with --bench-version: the commit the run was made from")
