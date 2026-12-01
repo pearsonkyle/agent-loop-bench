@@ -570,7 +570,16 @@ def test_a_run_records_the_benchmark_version_and_never_the_api_key(traps, tmp_pa
     meta = json.loads(text)
     assert meta["bench"]["version"] == version.__version__ and meta["bench"]["edition"] == version.edition()
     assert "commit" in meta["bench"] and "sk-secret-value" not in text
-    assert version.edition("2.7.13") == "2.7"
+
+
+def test_the_edition_is_separate_from_the_package_version():
+    """A release that leaves scores alone (0.2.0) keeps the edition the committed results use."""
+    from agent_loop_bench import version
+
+    board = json.loads((Path(__file__).resolve().parents[1] / "results" / "edition.json").read_text())
+    assert version.edition() == version.EDITION == board["id"]
+    assert version.provenance()["edition"] == version.EDITION
+    assert tuple(int(x) for x in version.__version__.split(".")) >= (0, 2, 0)
 
 
 def test_commit_can_be_given_by_the_environment(monkeypatch):

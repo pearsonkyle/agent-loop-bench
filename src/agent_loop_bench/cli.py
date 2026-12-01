@@ -240,7 +240,7 @@ def cmd_submit(a: argparse.Namespace) -> int:
     model = json.loads(Path(a.model_json).read_text()) if a.model_json else None
     bench = None
     if a.bench_version:  # only for runs made before the runner recorded its own version
-        bench = {"version": a.bench_version, "edition": version.edition(a.bench_version), "commit": a.bench_commit}
+        bench = {"version": a.bench_version, "edition": a.bench_edition or version.EDITION, "commit": a.bench_commit}
     if (a.weights_gb is None) != (a.working_gb is None):
         raise SystemExit("pass --weights-gb and --working-gb together")
     memory = None if a.weights_gb is None else {"weights_gb": a.weights_gb, "working_gb": a.working_gb}
@@ -381,6 +381,7 @@ def main(argv: list[str] | None = None) -> int:
                         "(llama.cpp on CPU: RssAnon of llama-server; on GPU: memory used minus the weights)")
     p.add_argument("--notes", default="")
     p.add_argument("--bench-version", help="only for a run whose config.json has no benchmark version")
+    p.add_argument("--bench-edition", help="with --bench-version: the edition of that run (default: the current one)")
     p.add_argument("--bench-commit", help="with --bench-version: the commit the run was made from")
     p.set_defaults(fn=cmd_submit)
 
