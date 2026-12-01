@@ -5,21 +5,25 @@ Same tasks, same seeds per attempt; only the request fields of the profile chang
 | profile | n | pass | stuck | any loop | not finished | malformed | steps | out tokens | reasoning | s/attempt |
 |---|---|---|---|---|---|---|---|---|---|---|
 | none_think-off | 84 | 25% (21/84) | 4% (3/84) | 11% (9/84) | 65% (55/84) | 0.1% | 40 | 5970 | 0 | 965.1 |
+| repeat1.1_think-off | 28 | 29% (8/28) | 0% (0/28) | 4% (1/28) | 64% (18/28) | 0.0% | 40 | 6108 | 0 | 903.7 |
 
 Pass rate by suite:
 
 | profile | fresh | traps |
 |---|---|---|
 | none_think-off | 4/54 | 17/30 |
+| repeat1.1_think-off | 2/18 | 6/10 |
 
 Pass rate by language (fresh suite):
 
 | profile | bash | c | go | javascript | python | rust |
 |---|---|---|---|---|---|---|
 | none_think-off | 0/9 | 0/9 | 0/9 | 0/9 | 4/9 | 0/9 |
+| repeat1.1_think-off | 0/3 | 0/3 | 0/3 | 0/3 | 2/3 | 0/3 |
 
 Pass rate by task family (fresh suite):
 
 | profile | codec | ledger | table |
 |---|---|---|---|
 | none_think-off | 2/18 | 0/18 | 2/18 |
+| repeat1.1_think-off | 1/6 | 0/6 | 1/6 |
