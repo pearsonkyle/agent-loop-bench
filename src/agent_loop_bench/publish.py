@@ -109,6 +109,7 @@ def _entry(model: dict, run: Path) -> tuple[dict, list[dict]]:
         is_default = d.name == model["profile"]
         how = {k: manifest.get(k) for k in ("bench", "server", "harness_version", "hardware", "sampling",
                                              "limits", "submitter", "submitted")}
+        how["memory_gb"] = round(sum(manifest["memory"].values()), 2) if manifest.get("memory") else None
         profiles.append({"profile": d.name, "penalty": m["penalty"] if m else d.name,
                          "thinking": _thinking(d.name, manifest.get("sampling") or {}), "default": is_default,
                          **how, **cell})
@@ -170,6 +171,7 @@ def _how(x: dict) -> dict:
     bench = x.get("bench") or {}
     return {"sampling": json.dumps(x.get("sampling") or {}, sort_keys=True), "server": x.get("server"),
             "harness_version": x.get("harness_version"), "hardware": x.get("hardware"),
+            "memory_gb": x.get("memory_gb"),
             "bench_version": bench.get("version"), "bench_commit": bench.get("commit"),
             "submitter": x.get("submitter"), "submitted": x.get("submitted")}
 
@@ -225,7 +227,8 @@ def profile_rows(board: dict) -> list[dict]:
 
 
 _LB_TYPES = {"loopsbench_resolved": "int64", "loopsbench_tasks": "int64", "loopsbench_units_passed": "int64",
-             "loopsbench_units": "int64", "params_b": "float64", "malformed_call_rate": "float64"}
+             "loopsbench_units": "int64", "params_b": "float64", "malformed_call_rate": "float64",
+             "memory_gb": "float64"}
 
 
 def _write_parquet(rows: list[dict], path: Path) -> None:

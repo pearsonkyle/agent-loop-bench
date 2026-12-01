@@ -264,3 +264,64 @@ def test_readme_figure_and_tables_follow_the_results(results: Path, tmp_path: Pa
     assert "&lt;Fourth &amp; co&gt;" in (results.parent / "docs" / "board.svg").read_text()
     with pytest.raises(ValueError, match="no <!-- board:start -->"):
         figure.replace_block("nothing here", "x")
+
+
+def _submit_mem(tmp: Path, results: Path, mid: str, n_pass: int, memory: dict | None, **kw) -> Path:
+    raw = _raw_run(tmp / "rawmem" / mid, n_pass, **kw)
+    return submit.submit(raw, results, mid, profile="none_think-off", model=_model(mid), server="s",
+                         harness_version="h", submitted="2026-11-29", memory=memory)
+
+
+def test_memory_is_recorded_and_reaches_the_board(results: Path, tmp_path: Path) -> None:
+    dest = _submit_mem(tmp_path, results, "small", 6, {"weights_gb": 1.25, "working_gb": 0.5})
+    assert json.loads((dest / "run.json").read_text())["memory"] == {"weights_gb": 1.25, "working_gb": 0.5}
+    assert submit.validate(results) == []
+    board = _board(results)
+    by_id = {e["id"]: e for e in board["entries"]}
+    assert by_id["small"]["memory_gb"] == 1.75 and by_id["strong"]["memory_gb"] is None
+    rows = {r["model_id"]: r for r in publish.leaderboard_rows(board)}
+    assert rows["small"]["memory_gb"] == 1.75 and rows["strong"]["memory_gb"] is None
+    assert "memory" not in json.loads((results / "strong" / "none_think-off" / "run.json").read_text())
+
+
+@pytest.mark.parametrize("memory", [
+    {"weights_gb": -1, "working_gb": 1}, {"weights_gb": 1}, {"weights_gb": "a", "working_gb": 1},
+    {"weights_gb": 1, "working_gb": 1, "extra": 2}, {"weights_gb": True, "working_gb": 1}])
+def test_bad_memory_is_refused(results: Path, tmp_path: Path, memory: dict) -> None:
+    with pytest.raises(ValueError, match="memory"):
+        _submit_mem(tmp_path, results, "small", 6, memory)
+    dest = _submit_mem(tmp_path / "ok", results, "small", 6, {"weights_gb": 1, "working_gb": 1})
+    run = json.loads((dest / "run.json").read_text())
+    (dest / "run.json").write_text(json.dumps({**run, "memory": memory}))
+    assert any("memory" in line for line in submit.validate(results))
+
+
+def test_memory_figure_follows_the_results(results: Path, tmp_path: Path) -> None:
+    readme = tmp_path / "README.md"
+    readme.write_text(f"{figure.START}\n{figure.END}\n")
+    fig = tmp_path / "docs" / "board.svg"
+    mem = tmp_path / "docs" / "memory.svg"
+    assert cli.main(["readme", str(results), "--readme", str(readme), "--figure", str(fig)]) == 0
+    assert not mem.exists() and "memory.svg" not in readme.read_text()  # nobody reported memory yet
+    _submit_mem(tmp_path, results, "small", 6, {"weights_gb": 1.25, "working_gb": 0.5})
+    _submit_mem(tmp_path, results, "large", 13, {"weights_gb": 10.0, "working_gb": 10.5}, stuck=1)
+    raw = _raw_run(tmp_path / "rawcli", 9)
+    assert cli.main(["submit", str(raw), "--results", str(results), "--model-id", "mid", "--profile", "none_think-off",
+                     "--model-json", str(_card(tmp_path, "<Mid>")), "--server", "s", "--harness-version", "h",
+                     "--weights-gb", "4", "--working-gb", "2.5"]) == 0  # refreshes the README next to results/
+    assert cli.main(["readme", str(results), "--readme", str(readme), "--figure", str(fig), "--check"]) == 0
+    image, text = mem.read_text(), readme.read_text()
+    assert "](docs/memory.svg)" in text and "| Memory |" in text and "| 20.5 GB |" in text
+    assert image.startswith("<svg") and "/secret" not in image and "&lt;Mid&gt;" in image
+    for label in ("Solved", "Stuck in a loop", "Did not finish"):
+        assert label in image
+    assert image.count("<circle") == 9 and "LARGE: 20.5 GB" in image  # three models in each of three panels
+    assert "STRONG" not in image  # no memory reported: not on this figure
+    mem.write_text("stale")
+    assert cli.main(["readme", str(results), "--readme", str(readme), "--figure", str(fig), "--check"]) == 1
+
+
+def _card(tmp: Path, name: str) -> Path:
+    path = tmp / "card.json"
+    path.write_text(json.dumps(_model("mid", name=name)))
+    return path
