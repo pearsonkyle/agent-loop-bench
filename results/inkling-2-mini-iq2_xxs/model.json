@@ -1,0 +1,14 @@
+{
+ "base_model": "thinkingmachines/Inkling-2-Mini",
+ "format": "gguf",
+ "id": "inkling-2-mini-iq2_xxs",
+ "name": "Inkling 2 Mini",
+ "organization": "Thinking Machines Lab",
+ "params_b": 26,
+ "profile": "none_think-off",
+ "quant": "IQ2_XXS",
+ "revision": "068cce30d2c485c38059f740c389493a6f911c4d",
+ "sha256": "2c06c77bb3adeb76cca0aace251a0b395e8310f4d64b5506ca022bede3453c9b",
+ "weights_file": "Inkling-2-Mini-llama_cpp-IQ2_XXS-10.1GB.gguf",
+ "weights_repo": "omko-ai/Inkling-2-Mini-llama_cpp-GGUF"
+}

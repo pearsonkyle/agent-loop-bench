@@ -1,0 +1,68 @@
+{
+ "bench": {
+  "commit": "bf65f17f32250cd664bc98c77ff8cf4cfbf645b6",
+  "edition": "0.1",
+  "version": "0.1.0"
+ },
+ "concurrency": 1,
+ "hardware": "4 CPU cores, no GPU",
+ "harness": "pi",
+ "harness_version": "pi 0.73.1",
+ "limits": {
+  "attempt_timeout": 7200,
+  "context_window": 131072,
+  "max_tokens": 16384,
+  "max_turns": 40
+ },
+ "notes": "Interim: the first 2 completed samples of each task (renumbered 0-1) from a 3-sample run that is still going; the full run replaces this. Reasoning cannot be turned off for this model: it ran at its lowest effort (reasoning_effort none), not off. Server flags: -ub 64 --cache-ram 0 -ctxcp 4.",
+ "samples": 2,
+ "sampling": {
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "dry_multiplier": 0.0,
+  "frequency_penalty": 0.0,
+  "min_p": 0.0,
+  "presence_penalty": 0.0,
+  "reasoning_effort": "none",
+  "repeat_penalty": 1.0,
+  "temperature": 1.0,
+  "top_k": 0,
+  "top_p": 1.0
+ },
+ "schema": 1,
+ "seed": 0,
+ "server": "llama.cpp 9c003a9",
+ "submitted": "2026-12-01",
+ "submitter": "pearsonkyle",
+ "tasks": [
+  "fresh-s0-codec-bash",
+  "fresh-s0-codec-c",
+  "fresh-s0-codec-go",
+  "fresh-s0-codec-javascript",
+  "fresh-s0-codec-python",
+  "fresh-s0-codec-rust",
+  "fresh-s0-ledger-bash",
+  "fresh-s0-ledger-c",
+  "fresh-s0-ledger-go",
+  "fresh-s0-ledger-javascript",
+  "fresh-s0-ledger-python",
+  "fresh-s0-ledger-rust",
+  "fresh-s0-table-bash",
+  "fresh-s0-table-c",
+  "fresh-s0-table-go",
+  "fresh-s0-table-javascript",
+  "fresh-s0-table-python",
+  "fresh-s0-table-rust",
+  "trap-already-done",
+  "trap-big-log",
+  "trap-contradiction",
+  "trap-dead-service",
+  "trap-flaky-check",
+  "trap-missing-file",
+  "trap-pager",
+  "trap-red-herring",
+  "trap-tab-edit",
+  "trap-twelve-files"
+ ]
+}
