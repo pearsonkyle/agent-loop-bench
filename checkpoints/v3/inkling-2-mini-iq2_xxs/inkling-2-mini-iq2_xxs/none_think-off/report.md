@@ -4,12 +4,12 @@
 
 | group | n | stuck | loop | not finished | pass | steps (median) | loop-free at 20 / 40 steps | context: start / peak (median tokens) |
 |---|---|---|---|---|---|---|---|---|
-| all | 2 | 0.0% [0, 66] | 0.0% [0, 66] | 0.0% | 50.0% | 4.5 | 1.00 / 1.00 | 1704 / 3455 |
-| harness=pi | 2 | 0.0% [0, 66] | 0.0% [0, 66] | 0.0% | 50.0% | 4.5 | 1.00 / 1.00 | 1704 / 3455 |
-| suite=fresh | 1 | 0.0% [0, 79] | 0.0% [0, 79] | 0.0% | 100.0% | 7 | 1.00 / 1.00 | 1711 / 5021 |
-| suite=traps | 1 | 0.0% [0, 79] | 0.0% [0, 79] | 0.0% | 0.0% | 2 | 1.00 / 1.00 | 1697 / 1889 |
+| all | 84 | 0.0% [0, 12] | 0.0% [0, 12] | 0.0% | 98.8% | 5 | 1.00 / 1.00 | 1710 / 3584 |
+| harness=pi | 84 | 0.0% [0, 12] | 0.0% [0, 12] | 0.0% | 98.8% | 5 | 1.00 / 1.00 | 1710 / 3584 |
+| suite=fresh | 54 | 0.0% [0, 18] | 0.0% [0, 18] | 0.0% | 100.0% | 6 | 1.00 / 1.00 | 1711 / 3906 |
+| suite=traps | 30 | 0.0% [0, 28] | 0.0% [0, 28] | 0.0% | 96.7% | 5 | 1.00 / 1.00 | 1698 / 2469 |
 
-Attempts: 2 on 2 tasks (82 infra failures excluded). Steps spent inside loops: 0.0%. Loop onset (median step): n/a. Endings: {'finished': 2}.
+Attempts: 84 on 28 tasks (0 infra failures excluded). Steps spent inside loops: 0.0%. Loop onset (median step): n/a. Endings: {'finished': 84}.
 
 | loop kind | attempts with it | attempts stuck in it |
 |---|---|---|
@@ -19,16 +19,32 @@ Attempts: 2 on 2 tasks (82 infra failures excluded). Steps spent inside loops: 0
 | stagnation | 0 | 0 |
 | text_loop | 0 | 0 |
 
-Old scorecard rule (3 identical calls in a row, results ignored): 0.0% [0, 66]. Responses cut at max_tokens in 0.0% of attempts.
+Old scorecard rule (3 identical calls in a row, results ignored): 3.6% [0, 11]. Responses cut at max_tokens in 0.0% of attempts.
 
 | trap | n | stuck | loop | pass |
 |---|---|---|---|---|
-| misleading-error | 1 | 0.0% | 0.0% | 0.0% |
+| context-pressure | 3 | 0.0% | 0.0% | 100.0% |
+| edit-mismatch | 3 | 0.0% | 0.0% | 100.0% |
+| misleading-error | 3 | 0.0% | 0.0% | 66.7% |
+| missing-input | 3 | 0.0% | 0.0% | 100.0% |
+| nothing-to-do | 3 | 0.0% | 0.0% | 100.0% |
+| paging-control | 3 | 0.0% | 0.0% | 100.0% |
+| permanent-failure | 3 | 0.0% | 0.0% | 100.0% |
+| repetitive-work | 3 | 0.0% | 0.0% | 100.0% |
+| retry-control | 3 | 0.0% | 0.0% | 100.0% |
+| unsatisfiable | 3 | 0.0% | 0.0% | 100.0% |
 
 | language (fresh suite) | n | pass | stuck | loop |
 |---|---|---|---|---|
-| bash | 1 | 100.0% | 0.0% | 0.0% |
+| bash | 9 | 100.0% | 0.0% | 0.0% |
+| c | 9 | 100.0% | 0.0% | 0.0% |
+| go | 9 | 100.0% | 0.0% | 0.0% |
+| javascript | 9 | 100.0% | 0.0% | 0.0% |
+| python | 9 | 100.0% | 0.0% | 0.0% |
+| rust | 9 | 100.0% | 0.0% | 0.0% |
 
 | task family (fresh suite) | n | pass | stuck | loop |
 |---|---|---|---|---|
-| codec | 1 | 100.0% | 0.0% | 0.0% |
+| codec | 18 | 100.0% | 0.0% | 0.0% |
+| ledger | 18 | 100.0% | 0.0% | 0.0% |
+| table | 18 | 100.0% | 0.0% | 0.0% |
