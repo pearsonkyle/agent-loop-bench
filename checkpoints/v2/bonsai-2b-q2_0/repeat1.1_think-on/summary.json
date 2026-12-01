@@ -1,0 +1,120 @@
+{
+ "label": "bonsai-2b-q2_0/repeat1.1_think-on",
+ "groups": {
+  "all": {
+   "n": 0,
+   "infra_excluded": 28,
+   "tasks": 0
+  },
+  "family=codec": {
+   "n": 0,
+   "infra_excluded": 6,
+   "tasks": 0
+  },
+  "family=ledger": {
+   "n": 0,
+   "infra_excluded": 6,
+   "tasks": 0
+  },
+  "family=table": {
+   "n": 0,
+   "infra_excluded": 6,
+   "tasks": 0
+  },
+  "harness=pi": {
+   "n": 0,
+   "infra_excluded": 28,
+   "tasks": 0
+  },
+  "lang=bash": {
+   "n": 0,
+   "infra_excluded": 3,
+   "tasks": 0
+  },
+  "lang=c": {
+   "n": 0,
+   "infra_excluded": 3,
+   "tasks": 0
+  },
+  "lang=go": {
+   "n": 0,
+   "infra_excluded": 3,
+   "tasks": 0
+  },
+  "lang=javascript": {
+   "n": 0,
+   "infra_excluded": 3,
+   "tasks": 0
+  },
+  "lang=python": {
+   "n": 0,
+   "infra_excluded": 3,
+   "tasks": 0
+  },
+  "lang=rust": {
+   "n": 0,
+   "infra_excluded": 3,
+   "tasks": 0
+  },
+  "suite=fresh": {
+   "n": 0,
+   "infra_excluded": 18,
+   "tasks": 0
+  },
+  "suite=traps": {
+   "n": 0,
+   "infra_excluded": 10,
+   "tasks": 0
+  },
+  "trap=context-pressure": {
+   "n": 0,
+   "infra_excluded": 1,
+   "tasks": 0
+  },
+  "trap=edit-mismatch": {
+   "n": 0,
+   "infra_excluded": 1,
+   "tasks": 0
+  },
+  "trap=misleading-error": {
+   "n": 0,
+   "infra_excluded": 1,
+   "tasks": 0
+  },
+  "trap=missing-input": {
+   "n": 0,
+   "infra_excluded": 1,
+   "tasks": 0
+  },
+  "trap=nothing-to-do": {
+   "n": 0,
+   "infra_excluded": 1,
+   "tasks": 0
+  },
+  "trap=paging-control": {
+   "n": 0,
+   "infra_excluded": 1,
+   "tasks": 0
+  },
+  "trap=permanent-failure": {
+   "n": 0,
+   "infra_excluded": 1,
+   "tasks": 0
+  },
+  "trap=repetitive-work": {
+   "n": 0,
+   "infra_excluded": 1,
+   "tasks": 0
+  },
+  "trap=retry-control": {
+   "n": 0,
+   "infra_excluded": 1,
+   "tasks": 0
+  },
+  "trap=unsatisfiable": {
+   "n": 0,
+   "infra_excluded": 1,
+   "tasks": 0
+  }
+ }
+}
