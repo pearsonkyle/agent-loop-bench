@@ -145,6 +145,7 @@ alb readme --check
 ```
 
 Type hints and tests are expected for new code. A change to the tasks, the limits or the
-definition of a loop changes scores, so it bumps the edition (`MAJOR.MINOR` in
-`src/agent_loop_bench/version.py` and `results/edition.json`) and ranked results must be re-run.
-Anything else is a patch release.
+definition of a loop changes scores, so it bumps the edition (`EDITION` in
+`src/agent_loop_bench/version.py` and `id` in `results/edition.json`) and ranked results must be
+re-run. The package version (`__version__` in the same file) follows semantic versioning
+separately: a new feature that leaves scores alone is a minor release inside the same edition.

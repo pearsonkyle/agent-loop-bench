@@ -1,0 +1,20 @@
+# Changelog
+
+The package version follows semantic versioning. The *edition* (`results/edition.json`) is
+separate: it changes only when scores stop being comparable.
+
+## 0.2.0
+
+Edition 0.1: scores are unchanged and existing results stay valid.
+
+- Runs can record their memory use (`alb submit --weights-gb --working-gb`); the board, the
+  dataset and the README table show it.
+- New figure `docs/memory.svg`: solved, stuck in a loop and did not finish against memory.
+- The edition is now set on its own (`EDITION` in `version.py`) instead of being derived from the
+  package version; `alb submit` takes `--bench-edition` for runs stamped by hand.
+- Results: Inkling 2 Mini IQ2_XXS (full run), memory figures for all three models.
+
+## 0.1.0
+
+First edition: 18 generated coding tasks and 10 loop traps, the pi harness, the loop detectors,
+`alb run / submit / validate / publish`, and the Agent Loop Index board.

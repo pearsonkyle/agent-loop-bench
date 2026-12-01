@@ -11,13 +11,17 @@ import subprocess
 from importlib import metadata
 from pathlib import Path
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
+
+#: Results are comparable inside one edition. Only a change to the tasks, the limits or the
+#: definition of a loop bumps it (together with ``results/edition.json``); the package version
+#: follows semantic versioning on its own, so a release can add features without moving it.
+EDITION = "0.1"
 
 
-def edition(version: str = __version__) -> str:
-    """``MAJOR.MINOR``: results are comparable inside one edition. A change to the tasks, the
-    limits or the definition of a loop bumps it; a patch release never changes a score."""
-    return ".".join(version.split(".")[:2])
+def edition() -> str:
+    """The edition this code scores for (see :data:`EDITION`)."""
+    return EDITION
 
 
 def _installed_commit() -> str | None:
