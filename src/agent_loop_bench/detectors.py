@@ -278,6 +278,10 @@ def judge(traj: Trajectory, ended: str, th: Thresholds | None = None) -> dict:
         "aux_requests": traj.auxiliary,  # harness housekeeping, e.g. context compactions
         "completion_tokens": sum(s.completion_tokens or 0 for s in steps),
         "reasoning_chars": sum(len(s.reasoning) for s in steps),
+        "reasoning_steps": sum(bool(s.reasoning) for s in steps),
+        "reasoning_tokens": sum(s.reasoning_tokens for s in steps),
+        "reasoning_tokens_max": max((s.reasoning_tokens for s in steps), default=0),  # longest single reply
+        "thinking_capped": sum(s.thinking_capped for s in steps),  # replies cut while still reasoning
         "repeat_after_error": rep_err,
         "errors_followed": n_err,
         "base_context_tokens": base,  # the harness's own overhead: system prompt + tool schemas + task

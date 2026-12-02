@@ -85,6 +85,7 @@ def _aggregate(recs: list[dict], seed: int = 0) -> dict:
     out["malformed_call_rate"] = round(sum(r.get("malformed_calls", 0) for r in ok) / n_calls, 4) if n_calls else None
     out["completion_tokens_mean"] = round(statistics.fmean(r.get("completion_tokens", 0) for r in ok))
     out["reasoning_chars_mean"] = round(statistics.fmean(r.get("reasoning_chars", 0) for r in ok))
+    out.update(_reasoning(ok))
     out["aux_requests_mean"] = round(statistics.fmean(r.get("aux_requests", 0) for r in ok), 2)
     out["seconds_mean"] = round(statistics.fmean(r.get("seconds", 0) for r in ok), 1)
     n_err = sum(r["errors_followed"] for r in ok)
@@ -96,6 +97,43 @@ def _aggregate(recs: list[dict], seed: int = 0) -> dict:
     out["stuck_kinds"] = dict(collections.Counter(r["stuck_kind"] for r in ok if r["stuck"]))
     out["endings"] = dict(collections.Counter(r["ended"] for r in ok))
     return out
+
+
+REASONING_KEYS = ("reasoning_steps", "reasoning_tokens", "reasoning_tokens_max", "thinking_capped")
+
+
+def _reasoning(ok: list[dict]) -> dict:
+    """How long the model reasons and how often it runs out of budget doing so.
+
+    ``reasoning_tokens_per_step`` averages over the replies that reasoned at all (None when none
+    did), ``reasoning_tokens_step_max`` is the longest single one, ``reasoning_token_share`` the
+    part of all output tokens that was reasoning. ``thinking_capped`` counts attempts (``k`` of
+    ``n``) and replies (``steps``) cut at the output-token limit while still reasoning. Everything
+    is None for runs scored before these fields were recorded: unknown is not zero."""
+    names = ("reasoning_tokens_per_step", "reasoning_tokens_step_max", "reasoning_token_share", "thinking_capped")
+    if not ok or any(k not in r for r in ok for k in REASONING_KEYS):
+        return dict.fromkeys(names)
+    steps = sum(r["reasoning_steps"] for r in ok)
+    tokens = sum(r["reasoning_tokens"] for r in ok)
+    out_tokens = sum(r.get("completion_tokens", 0) for r in ok)
+    return {
+        "reasoning_tokens_per_step": round(tokens / steps) if steps else None,
+        "reasoning_tokens_step_max": max(r["reasoning_tokens_max"] for r in ok) if steps else None,
+        "reasoning_token_share": round(min(tokens / out_tokens, 1.0), 4) if steps and out_tokens else None,
+        "thinking_capped": {"k": sum(r["thinking_capped"] > 0 for r in ok), "n": len(ok),
+                            "steps": sum(r["thinking_capped"] for r in ok)},
+    }
+
+
+def reasoning_line(a: dict) -> str:
+    """One sentence on reasoning for a report, or "" when the run did not reason or does not say."""
+    if a.get("reasoning_tokens_per_step") is None:
+        return ""
+    cap = a["thinking_capped"]
+    return (f"Reasoning: about {a['reasoning_tokens_per_step']} tokens per reply that reasoned "
+            f"(longest {a['reasoning_tokens_step_max']}), {100 * a['reasoning_token_share']:.0f}% of all output tokens. "
+            f"Ran out of thinking budget (reply cut at max_tokens before any answer or tool call) in "
+            f"{cap['k']} of {cap['n']} attempts ({cap['steps']} replies).")
 
 
 def summarize(recs: list[dict], label: str = "") -> dict:
@@ -146,6 +184,8 @@ def markdown(summary: dict) -> str:
         lines += [f"| {k} | {a['kinds'][k]} | {a['stuck_kinds'].get(k, 0)} |" for k in KINDS]
         lines += ["", f"Old scorecard rule (3 identical calls in a row, results ignored): {_pct(a['legacy_streak3'])}. "
                       f"Responses cut at max_tokens in {_pct(a['length_capped'], False)} of attempts."]
+        if reasoning_line(a):
+            lines += ["", reasoning_line(a)]
     traps = {k[5:]: v for k, v in g.items() if k.startswith("trap=") and v.get("n")}
     if traps:
         lines += ["", "| trap | n | stuck | loop | pass |", "|---|---|---|---|---|"]
@@ -169,9 +209,12 @@ def matrix_markdown(label: str, cells: dict[str, dict]) -> str:
     lines = [f"# Serving matrix: {label}", "",
              "Same tasks, same seeds per attempt; only the request fields of the profile change. "
              "`stuck` = still looping at the cut-off, `malformed` = tool calls whose arguments are not valid JSON, "
-             "`reasoning` = mean characters of reasoning per attempt (0 means thinking was really off).", "",
-             "| profile | n | pass | stuck | any loop | not finished | malformed | steps | out tokens | reasoning | s/attempt |",
-             "|---|---|---|---|---|---|---|---|---|---|---|"]
+             "`reasoning` = mean characters of reasoning per attempt (0 means thinking was really off), "
+             "`think tok/reply` = reasoning tokens per reply that reasoned, `out of budget` = attempts with a reply "
+             "cut at max_tokens while still reasoning.", "",
+             "| profile | n | pass | stuck | any loop | not finished | malformed | steps | out tokens | reasoning "
+             "| think tok/reply | out of budget | s/attempt |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for name, s in cells.items():
         v = s["groups"].get("all") or {}
         if not v.get("n"):
@@ -179,7 +222,10 @@ def matrix_markdown(label: str, cells: dict[str, dict]) -> str:
         mal = "-" if v["malformed_call_rate"] is None else f"{100 * v['malformed_call_rate']:.1f}%"
         lines.append(f"| {name} | {v['n']} | {col(v, 'pass')} | {col(v, 'stuck')} | {col(v, 'loop')} | "
                      f"{col(v, 'not_finished')} | {mal} | {v['steps_median']:g} | {v['completion_tokens_mean']} | "
-                     f"{v['reasoning_chars_mean']} | {v['seconds_mean']} |")
+                     f"{v['reasoning_chars_mean']} | "
+                     f"{'-' if v.get('reasoning_tokens_per_step') is None else v['reasoning_tokens_per_step']} | "
+                     f"{'-' if v.get('thinking_capped') is None else str(v['thinking_capped']['k']) + '/' + str(v['n'])} | "
+                     f"{v['seconds_mean']} |")
     for prefix, title in (("suite=", "suite"), ("lang=", "language (fresh suite)"), ("family=", "task family (fresh suite)")):
         keys = sorted({k for s in cells.values() for k, v in s["groups"].items() if k.startswith(prefix) and v.get("n")})
         if not keys:

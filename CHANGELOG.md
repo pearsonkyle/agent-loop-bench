@@ -3,6 +3,16 @@
 The package version follows semantic versioning. The *edition* (`results/edition.json`) is
 separate: it changes only when scores stop being comparable.
 
+## 0.4.0
+
+Edition 0.1: scores are unchanged and existing results stay valid.
+
+- Reasoning is measured: tokens of reasoning per reply (the server's own count when it gives one,
+  else the reply's output tokens split by characters), the longest single reply, the share of all
+  output tokens, and how often a reply ran out of thinking budget (cut at `max_tokens` before any
+  answer or tool call). In the run report, the serving matrix, the dataset and the board.
+- All published results carry the new fields, recomputed from their saved trajectories.
+
 ## 0.3.0
 
 Edition 0.1: scores are unchanged and existing results stay valid.

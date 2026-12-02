@@ -258,3 +258,44 @@ def test_loop_free_survival_accounts_for_short_attempts():
     looped = [False] * 4 + [True, True, False, False]
     s = stats.loop_free_survival(times, looped, at=[10, 20, 40])
     assert s == {10: 1.0, 20: 0.5, 40: 0.5}  # the raw share that looped is 25 %
+
+
+# --- reasoning -----------------------------------------------------------------------------------
+
+def _think(i: int, reasoning: str, content: str = "", cmd: str | None = None, finish: str = "tool_calls",
+           tokens: int | None = None, reported: int | None = None) -> Step:
+    calls = (Call("bash", canonical_args({"command": cmd}), "ok"),) if cmd else ()
+    return Step(index=i, content=content, reasoning=reasoning, calls=calls, finish=finish,
+                completion_tokens=tokens, reported_reasoning_tokens=reported)
+
+
+def test_reasoning_tokens_use_the_servers_count_and_else_the_share_of_the_reply_that_was_reasoning():
+    assert _think(0, "r" * 300, cmd="ls", tokens=100, reported=42).reasoning_tokens == 42
+    s = _think(0, "r" * 300, content="c" * 100, tokens=100)  # no call: 300 of 400 characters
+    assert s.reasoning_tokens == 75
+    assert _think(0, "", cmd="ls", tokens=100).reasoning_tokens == 0
+    assert _think(0, "r" * 400).reasoning_tokens == 100  # no usage reported: four characters a token
+
+
+def test_a_reply_cut_at_the_token_limit_before_any_answer_ran_out_of_thinking_budget():
+    t = Trajectory(steps=[
+        _think(0, "plan " * 50, cmd="ls", tokens=80),
+        _think(1, "hmm " * 400, finish="length", tokens=1000),          # still thinking when cut
+        _think(2, "ok " * 10, content="half an ans", finish="length", tokens=1000),  # cut while answering
+        _think(3, "", cmd="pwd", tokens=20)])
+    v = det.judge(t, "finished")
+    assert v["thinking_capped"] == 1 and v["length_capped"] == 2
+    assert v["reasoning_steps"] == 3 and v["reasoning_tokens_max"] == 1000
+    assert v["reasoning_tokens"] == sum(s.reasoning_tokens for s in t.steps) > 1000
+
+
+def test_reasoning_token_counts_are_read_from_the_usage_block_when_the_server_gives_them():
+    entry = {"t": 0, "path": "/v1/chat/completions", "status": 200, "finish_reason": "stop",
+             "request": {"messages": [{"role": "user", "content": "hi"}]},
+             "response": {"content": "yes", "reasoning_content": "let me think"},
+             "usage": {"prompt_tokens": 5, "completion_tokens": 30, "completion_tokens_details": {"reasoning_tokens": 21}}}
+    step = from_proxy_log([entry]).steps[0]
+    assert step.reported_reasoning_tokens == 21 and step.reasoning_tokens == 21
+    del entry["usage"]["completion_tokens_details"]
+    assert from_proxy_log([entry]).steps[0].reported_reasoning_tokens is None
+
