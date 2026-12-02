@@ -3,6 +3,15 @@
 The package version follows semantic versioning. The *edition* (`results/edition.json`) is
 separate: it changes only when scores stop being comparable.
 
+## 0.3.0
+
+Edition 0.1: scores are unchanged and existing results stay valid.
+
+- `alb monitor fit` / `alb monitor eval`: a classifier fitted on finished runs that says, during a
+  session, how likely the next step is to repeat a call for nothing (`churn`) or the session to
+  run out of turns or time (`lost`). It uses only what a harness can count, so it works for any
+  model, and a monitor fitted on one model can be scored on another.
+
 ## 0.2.0
 
 Edition 0.1: scores are unchanged and existing results stay valid.
