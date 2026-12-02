@@ -31,7 +31,7 @@ build the **Agent Loop Index** leaderboard on Hugging Face.
 
 Memory is the size of the weights plus the server's working memory at the benchmark's context window, as reported with each run.
 
-**In [`results/`](results/README.md):** 3 model(s), 10 run(s), 448 attempts. Each run records its sampling settings, server, harness and benchmark version.
+**In [`results/`](results/README.md):** 3 model(s), 11 run(s), 476 attempts. Each run records its sampling settings, server, harness and benchmark version.
 
 <details><summary>Every run, by serving settings</summary>
 
@@ -45,6 +45,7 @@ Memory is the size of the weights plus the server's working memory at the benchm
 | Gemma 4 E2B QAT | `repeat1.1_think-off` | off | temperature 1.0, top_p 0.95, top_k 64, repeat_penalty 1.1 | 50% (14/28) | 0% (0/28) | 7% (2/28) | 0% (0/28) | 0.1.0 |
 | Gemma 4 E2B QAT | `repeat1.1_think-on` | on | temperature 1.0, top_p 0.95, top_k 64, repeat_penalty 1.1 | 46% (13/28) | 0% (0/28) | 0% (0/28) | 0% (0/28) | 0.1.0 |
 | Ternary Bonsai 2 2B | `none_think-off` (ranked) | off | temperature 0.7, top_p 0.8, top_k 20 | 25% (21/84) | 4% (3/84) | 11% (9/84) | 65% (55/84) | 0.1.0 |
+| Ternary Bonsai 2 2B | `none_think-on` | on | temperature 0.7, top_p 0.8, top_k 20 | 21% (6/28) | 14% (4/28) | 32% (9/28) | 68% (19/28) | 0.1.0 |
 | Ternary Bonsai 2 2B | `presence1.5_think-off` | off | temperature 0.7, top_p 0.8, top_k 20, presence_penalty 1.5 | 29% (8/28) | 0% (0/28) | 11% (3/28) | 61% (17/28) | 0.1.0 |
 | Ternary Bonsai 2 2B | `repeat1.1_think-off` | off | temperature 0.7, top_p 0.8, top_k 20, repeat_penalty 1.1 | 29% (8/28) | 0% (0/28) | 4% (1/28) | 64% (18/28) | 0.1.0 |
 
