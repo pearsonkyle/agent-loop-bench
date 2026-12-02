@@ -221,6 +221,41 @@ More samples do not shrink a zero below what 28 tasks allow. To resolve rates ne
 tasks (`--tasks-dir`, or a second `--fresh-seed`). Use sampling at temperature above 0: greedy
 decoding gives the same attempt three times.
 
+## Watching a session while it runs
+
+The verdicts above are passed once an attempt is over. `alb monitor` fits a small classifier that
+gives a risk *during* a session, from what a harness can count for itself: how many steps so far,
+how large the prompt is, how many earlier steps repeated a call and learned nothing, how long
+since the model last tried something new. It needs no access to the model, so the same command
+works for any model, quantization and harness.
+
+```bash
+# fit on finished runs (any number of run directories, any mix of models and profiles)
+alb monitor fit runs/<model>/<profile> [more ...] --target churn --out monitor.json
+# does it carry over? score runs it was not fitted on, for example another model's
+alb monitor eval runs/<other-model>/<profile> --monitor monitor.json
+```
+
+| `--target` | what is predicted | note |
+|---|---|---|
+| `churn` (default) | the step about to be taken repeats a call made earlier in the session and gets the same result as last time | wider than the loop detectors: bouncing between a few commands counts, rerunning the tests after an edit does not |
+| `lost` | the session ends by running out of turns or time, or stuck, instead of by the model's choice | the early steps say more about the task than about behaviour |
+
+`fit` prints the held-out AUROC (folds keep every task whole, so the classifier cannot pass by
+recognising a task) next to the AUROC of step number and prompt size alone, which is the bar: a
+monitor that only knows "trouble comes late" is not worth an intervention. It also prints what an
+alert at a given risk would have done: the share of lost sessions it catches, how many steps they
+still had to run, and how often it fires on a session the model would have ended by itself.
+
+Below about 30 attempts and 10 tasks on the positive side the numbers are noise and `fit` says so.
+The saved monitor is plain JSON (weights, the scaling of each feature, what it was fitted on).
+To use one live, keep a `monitor.SessionHistory` per session: `features()` before each step,
+`monitor.risk(model, features)`, then `observe(step)` once the tool results are in.
+
+When a new fine-tune of a model comes out, run the benchmark on it as usual, then `alb monitor
+eval` it against the monitor of its base model. If the AUROC holds, the monitor carries over; if
+not, fit again with the new runs added.
+
 ## Checking the benchmark itself
 
 `selftest` runs six scripted models through the harnesses you name. Each behaves in a known way,

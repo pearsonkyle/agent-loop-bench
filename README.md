@@ -110,3 +110,5 @@ full steps, and also covers adding tasks, harnesses and translations.
 - [docs/guide.md](docs/guide.md): harnesses, tasks, what counts as a loop, reading the report,
   setup pitfalls that look like model failures, and how the leaderboard is built and published.
 - [results/README.md](results/README.md): the results format.
+- [Watching a session while it runs](docs/guide.md#watching-a-session-while-it-runs): `alb monitor`
+  fits a classifier on finished runs that flags a session going wrong before it is lost.

@@ -33,7 +33,7 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
-from agent_loop_bench import policies, profiles, report, runner, serve, version
+from agent_loop_bench import monitor, policies, profiles, report, runner, serve, version
 from agent_loop_bench.fresh import (
     DEFAULT_LANGS,
     FRESH_SUITE,
@@ -234,6 +234,53 @@ def cmd_compare(a: argparse.Namespace) -> int:
     return 0
 
 
+def _alert_lines(table: list[dict]) -> str:
+    def pct(v: float | None) -> str:
+        return "n/a" if v is None else f"{100 * v:.0f}%"
+
+    return "\n".join(
+        f"  alert at risk >= {t['threshold']}: catches {pct(t['caught'])} of {t['lost_attempts']} lost sessions"
+        f" (median {t['median_steps_left'] if t['median_steps_left'] is not None else 'n/a'} steps before the end),"
+        f" false alarm on {pct(t['false_alarms'])} of {t['kept_attempts']} the model ended itself" for t in table)
+
+
+def cmd_monitor_fit(a: argparse.Namespace) -> int:
+    try:
+        rows = monitor.load_rows(*a.run_dirs)
+        model = monitor.fit(rows, a.target, folds=a.folds, seed=a.seed)
+    except (FileNotFoundError, ValueError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(json.dumps(model, indent=1) + "\n")
+    print(f"{a.target}: {model['n_pos']} positive steps of {model['n']} "
+          f"({model['positive_attempts']} of {model['attempts']} attempts, {model['tasks']} tasks)")
+    print(f"  held-out AUROC {model['cv_auc']:.3f} ({model['folds']} folds by task); "
+          f"step number and prompt size alone: {model['position_auc']:.3f}")
+    for name, w in sorted(zip(model["features"], model["weights"], strict=True), key=lambda p: -abs(p[1])):
+        print(f"  {name:<18} {w:+.2f}")
+    print(_alert_lines(monitor.alerts(model, rows)) + "\n  (alerts counted on the runs it was fitted on)")
+    if model["short_of"]:
+        lack = ", ".join(f"{k.replace('_', ' ')} {v['have']} of {v['need']}" for k, v in model["short_of"].items())
+        print(f"  too little data to trust these numbers ({lack}): add runs before relying on this monitor")
+    return 0
+
+
+def cmd_monitor_eval(a: argparse.Namespace) -> int:
+    try:
+        model = json.loads(Path(a.monitor).read_text())
+        rep = monitor.evaluate(model, monitor.load_rows(*a.run_dirs))
+    except (FileNotFoundError, ValueError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    auc = "n/a (one class only)" if rep["auc"] is None else f"{rep['auc']:.3f}"
+    print(f"{rep['target']}: AUROC {auc} on {rep['n_pos']} positive steps of {rep['n']} ({rep['attempts']} attempts)")
+    print(_alert_lines(rep["alerts"]))
+    if a.out:
+        Path(a.out).write_text(json.dumps(rep, indent=1) + "\n")
+    return 0
+
+
 def cmd_submit(a: argparse.Namespace) -> int:
     from agent_loop_bench import figure, submit
 
@@ -364,6 +411,23 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("run_dirs", nargs="+")
     p.add_argument("--md", help="also write the comparison here")
     p.set_defaults(fn=cmd_compare)
+
+    p = sub.add_parser("monitor", help="fit or apply a classifier that flags a session going wrong while it runs")
+    msub = p.add_subparsers(dest="monitor_cmd", required=True)
+    m = msub.add_parser("fit", help="fit a monitor on finished runs")
+    m.add_argument("run_dirs", nargs="+", help="run directories (containing trajectories/), any models and profiles")
+    m.add_argument("--target", choices=monitor.TARGETS, default="churn",
+                   help="churn: the next step repeats a call and learns nothing; lost: the session runs out "
+                        "of turns or time (default: %(default)s)")
+    m.add_argument("--out", required=True, help="where to save the monitor (JSON)")
+    m.add_argument("--folds", type=int, default=5)
+    m.add_argument("--seed", type=int, default=0)
+    m.set_defaults(fn=cmd_monitor_fit)
+    m = msub.add_parser("eval", help="score runs with a saved monitor (does it carry over to another model?)")
+    m.add_argument("run_dirs", nargs="+")
+    m.add_argument("--monitor", required=True, help="a monitor saved by `alb monitor fit`")
+    m.add_argument("--out", help="also write the report here (JSON)")
+    m.set_defaults(fn=cmd_monitor_eval)
 
     p = sub.add_parser("submit", help="copy a finished run into results/ in its public form")
     p.add_argument("run_dir", help="a run directory (holds attempts.jsonl and config.json)")
