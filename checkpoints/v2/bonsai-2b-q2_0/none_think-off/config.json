@@ -1,5 +1,5 @@
 {
- "base_url": "http://127.0.0.1:40837/v1",
+ "base_url": "http://127.0.0.1:38117/v1",
  "model": "/tmp/claude-0/-home-user/55b5c60a-e763-5840-b825-88e3d09e90e5/scratchpad/models/bonsai-Q2_0.gguf",
  "out": "/tmp/claude-0/-home-user/55b5c60a-e763-5840-b825-88e3d09e90e5/scratchpad/matrix2/bonsai-2b-q2_0/none_think-off",
  "harnesses": [
