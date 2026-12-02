@@ -49,6 +49,9 @@ def _cell(recs: list[dict]) -> dict:
         trap_pass=_rate(groups["suite=traps"], "pass") if "suite=traps" in groups else None,
         steps_median=agg["steps_median"], completion_tokens_mean=agg["completion_tokens_mean"],
         reasoning_chars_mean=agg["reasoning_chars_mean"], seconds_mean=agg["seconds_mean"],
+        reasoning_tokens_per_step=agg["reasoning_tokens_per_step"],
+        reasoning_tokens_step_max=agg["reasoning_tokens_step_max"],
+        reasoning_token_share=agg["reasoning_token_share"], thinking_capped=agg["thinking_capped"],
         malformed_call_rate=agg["malformed_call_rate"], endings=dict(sorted(agg["endings"].items())),
         sandboxed_frac=round(sum(bool(r.get("sandboxed")) for r in recs) / len(recs), 4))
     out["outcomes"] = outcomes(recs)
@@ -195,6 +198,7 @@ def leaderboard_rows(board: dict) -> list[dict]:
             "attempts": e["n"], "tasks": e["tasks"], "samples": e["samples"],
             "steps_median": float(e["steps_median"]), "completion_tokens_mean": e["completion_tokens_mean"],
             "reasoning_chars_mean": e["reasoning_chars_mean"], "seconds_mean": e["seconds_mean"],
+            **_flat_reasoning(e),
             "malformed_call_rate": e["malformed_call_rate"], "sandboxed_frac": e["sandboxed_frac"],
             **{f"outcome_{k}": e["outcomes"][k] for k in OUTCOMES},
             "harness": e["harness"], "profile": e["profile"], **_how(e),
@@ -222,11 +226,23 @@ def profile_rows(board: dict) -> list[dict]:
              **_flat_rate("any_loop", p["loop"]), **_flat_rate("not_finished", p["not_finished"]),
              "steps_median": float(p["steps_median"]), "completion_tokens_mean": p["completion_tokens_mean"],
              "reasoning_chars_mean": p["reasoning_chars_mean"], "seconds_mean": p["seconds_mean"],
+             **_flat_reasoning(p),
              "sandboxed_frac": p["sandboxed_frac"], "quant": e["quant"], "base_model": e["base_model"], **_how(p)}
             for e in board["entries"] for p in e["profiles"]]
 
 
-_LB_TYPES = {"loopsbench_resolved": "int64", "loopsbench_tasks": "int64", "loopsbench_units_passed": "int64",
+def _flat_reasoning(cell: dict) -> dict:
+    cap = cell.get("thinking_capped") or {}
+    return {"reasoning_tokens_per_step": cell.get("reasoning_tokens_per_step"),
+            "reasoning_tokens_step_max": cell.get("reasoning_tokens_step_max"),
+            "reasoning_token_share": cell.get("reasoning_token_share"),
+            "thinking_capped_attempts": cap.get("k"), "thinking_capped_steps": cap.get("steps")}
+
+
+_LB_TYPES = {"reasoning_tokens_per_step": "int64", "reasoning_tokens_step_max": "int64",
+             "reasoning_token_share": "float64", "thinking_capped_attempts": "int64",
+             "thinking_capped_steps": "int64",
+             "loopsbench_resolved": "int64", "loopsbench_tasks": "int64", "loopsbench_units_passed": "int64",
              "loopsbench_units": "int64", "params_b": "float64", "malformed_call_rate": "float64",
              "memory_gb": "float64"}
 

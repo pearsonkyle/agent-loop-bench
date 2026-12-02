@@ -325,3 +325,27 @@ def _card(tmp: Path, name: str) -> Path:
     path = tmp / "card.json"
     path.write_text(json.dumps(_model("mid", name=name)))
     return path
+
+
+def test_reasoning_length_and_exhausted_thinking_reach_the_board(tmp_path: Path) -> None:
+    from agent_loop_bench import report
+
+    recs = [_rec(t, 0, True) for t in TASKS]
+    for i, r in enumerate(recs):
+        r.update(reasoning_steps=4, reasoning_tokens=400 + 100 * (i == 0), reasoning_tokens_max=150 + 850 * (i == 0),
+                 thinking_capped=1 if i < 3 else 0, completion_tokens=1000)
+    agg = report.summarize(recs)["groups"]["all"]
+    assert agg["reasoning_tokens_per_step"] == round((400 * 12 + 100) / 48)
+    assert agg["reasoning_tokens_step_max"] == 1000 and agg["reasoning_token_share"] == round(4900 / 12000, 4)
+    assert agg["thinking_capped"] == {"k": 3, "n": 12, "steps": 3}
+    assert "ran out of thinking budget" in report.markdown(report.summarize(recs, "x")).lower()
+    cell = publish._cell(recs)
+    assert cell["reasoning_tokens_per_step"] == agg["reasoning_tokens_per_step"] and cell["thinking_capped"]["k"] == 3
+    # runs scored before these fields existed say "unknown", never zero
+    old = report.summarize([_rec(t, 0, True) for t in TASKS])["groups"]["all"]
+    assert old["reasoning_tokens_per_step"] is None and old["thinking_capped"] is None
+    # reasoning off: known, and nothing to average
+    off = [dict(r, reasoning_steps=0, reasoning_tokens=0, reasoning_tokens_max=0, thinking_capped=0) for r in recs]
+    agg = report.summarize(off)["groups"]["all"]
+    assert agg["reasoning_tokens_per_step"] is None and agg["thinking_capped"] == {"k": 0, "n": 12, "steps": 0}
+

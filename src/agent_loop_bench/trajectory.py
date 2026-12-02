@@ -108,6 +108,28 @@ class Step:
     completion_tokens: int | None = None
     request_chars: int = 0
     cut_off_text: str = ""  # tool-call arguments of a reply the stream was cut in the middle of
+    reported_reasoning_tokens: int | None = None  # usage.completion_tokens_details.reasoning_tokens
+
+    @property
+    def reasoning_tokens(self) -> int:
+        """Tokens of this reply spent on reasoning: the server's own count when it reports one
+        (OpenAI-style ``completion_tokens_details``), else the reply's output tokens split by how
+        many of its characters were reasoning (llama.cpp reports one total), else four characters
+        a token."""
+        if self.reported_reasoning_tokens is not None:
+            return self.reported_reasoning_tokens
+        if not self.reasoning:
+            return 0
+        if not self.completion_tokens:
+            return len(self.reasoning) // 4
+        rest = len(self.content) + len(self.cut_off_text) + sum(len(c.name) + len(c.args) for c in self.calls)
+        return round(self.completion_tokens * len(self.reasoning) / (len(self.reasoning) + rest))
+
+    @property
+    def thinking_capped(self) -> bool:
+        """The reply hit the output-token limit while the model was still reasoning: it used the
+        whole budget and produced neither an answer nor a tool call."""
+        return self.finish == "length" and bool(self.reasoning) and not self.calls and not self.content.strip()
 
     @property
     def key(self) -> str:
@@ -233,6 +255,7 @@ def from_proxy_log(entries: list[dict]) -> Trajectory:
             calls.append(Call(name=str(fn.get("name") or ""), args=canonical_args(raw),
                               result=results.get(k), valid_json=valid))
         usage = e.get("usage") or {}
+        reported = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens")
         req = e.get("request") or {}
         chars = sum(len(text_of(m.get("content"))) + len(json.dumps(m.get("tool_calls") or ""))
                     for m in req.get("messages") or []) + len(json.dumps(req.get("tools") or ""))
@@ -241,5 +264,5 @@ def from_proxy_log(entries: list[dict]) -> Trajectory:
             reasoning=text_of(resp.get("reasoning_content") or resp.get("reasoning")),
             calls=tuple(calls), finish=e.get("finish_reason"),
             prompt_tokens=usage.get("prompt_tokens"), completion_tokens=usage.get("completion_tokens"),
-            request_chars=chars))
+            request_chars=chars, reported_reasoning_tokens=reported if isinstance(reported, int) else None))
     return traj

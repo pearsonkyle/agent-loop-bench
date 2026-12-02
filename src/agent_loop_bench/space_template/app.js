@@ -192,6 +192,10 @@ function detail(e, minSamples) {
     ["d_server", [e.server, e.harness_version, e.hardware].filter(Boolean).join(" · ") || null],
     ["d_version", h("span", { translate: "no", text: version(e.bench) })],
     ["d_tokens", num(e.completion_tokens_mean)], ["d_reason", num(e.reasoning_chars_mean)],
+    ["d_think_step", e.reasoning_tokens_per_step == null ? null
+      : `${num(e.reasoning_tokens_per_step)} · ${num(e.reasoning_tokens_step_max)} · ${pct(e.reasoning_token_share)}`],
+    ["d_think_cap", e.thinking_capped && e.reasoning_tokens_per_step != null
+      ? `${num(e.thinking_capped.k)} / ${num(e.thinking_capped.n)} (${num(e.thinking_capped.steps)})` : null],
     ["d_endings", Object.entries(e.endings || {}).map(([k, v]) => `${k} ${v}`).join(" · ")],
     ["d_notes", e.notes],
   ].filter(([, v]) => v !== null && v !== undefined && v !== "");

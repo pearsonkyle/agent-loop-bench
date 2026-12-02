@@ -205,6 +205,15 @@ most tasks in six steps.
 The summary also has the loop onset step, the context fill at onset, the share of steps spent
 inside loops, the repeat-after-error rate, and counts by loop kind and by trap.
 
+For a model that reasons, the summary says how much: reasoning tokens per reply (averaged over
+the replies that reasoned), the longest single reply, and the share of all output tokens that
+went to reasoning. Where the server reports reasoning tokens they are used as given; llama.cpp
+reports one total per reply, which is split by how many of the reply's characters were reasoning.
+"Ran out of thinking budget" counts replies cut at `max_tokens` while the model was still
+reasoning, with no answer and no tool call to show for it. That is a different failure from a
+loop and the report keeps them apart. Runs scored before these fields existed show them as
+unknown; `alb score` on the run directory fills them in from the saved trajectories.
+
 `compare` pairs two runs by task and reports the difference with an interval. It calls a model
 worse or better only when the interval excludes zero.
 
