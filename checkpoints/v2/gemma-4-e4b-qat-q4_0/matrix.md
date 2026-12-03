@@ -6,6 +6,7 @@ Same tasks, same seeds per attempt; only the request fields of the profile chang
 |---|---|---|---|---|---|---|---|---|---|---|
 | none_think-off | 84 | 65% (55/84) | 0% (0/84) | 8% (7/84) | 1% (1/84) | 0.0% | 6 | 2921 | 3854 | 488.0 |
 | repeat1.1_think-off | 28 | 57% (16/28) | 0% (0/28) | 4% (1/28) | 4% (1/28) | 0.0% | 6 | 2822 | 2142 | 688.8 |
+| presence1.5_think-off | 28 | 61% (17/28) | 0% (0/28) | 4% (1/28) | 0% (0/28) | 0.0% | 5.5 | 3365 | 1927 | 515.4 |
 
 Pass rate by suite:
 
@@ -13,6 +14,7 @@ Pass rate by suite:
 |---|---|---|
 | none_think-off | 31/54 | 24/30 |
 | repeat1.1_think-off | 8/18 | 8/10 |
+| presence1.5_think-off | 10/18 | 7/10 |
 
 Pass rate by language (fresh suite):
 
@@ -20,6 +22,7 @@ Pass rate by language (fresh suite):
 |---|---|---|---|---|---|---|
 | none_think-off | 5/9 | 3/9 | 6/9 | 6/9 | 5/9 | 6/9 |
 | repeat1.1_think-off | 1/3 | 0/3 | 2/3 | 1/3 | 3/3 | 1/3 |
+| presence1.5_think-off | 1/3 | 1/3 | 2/3 | 2/3 | 2/3 | 2/3 |
 
 Pass rate by task family (fresh suite):
 
@@ -27,3 +30,4 @@ Pass rate by task family (fresh suite):
 |---|---|---|---|
 | none_think-off | 14/18 | 0/18 | 17/18 |
 | repeat1.1_think-off | 2/6 | 1/6 | 5/6 |
+| presence1.5_think-off | 5/6 | 0/6 | 5/6 |
