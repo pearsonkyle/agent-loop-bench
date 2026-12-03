@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 274" width="900" height="274" role="img" aria-label="Where each model's attempts went">
-<rect width="900" height="274" rx="14" fill="#E9E6DD"/>
-<rect x="10" y="10" width="880" height="254" rx="10" fill="#FBF8F1" stroke="#232323" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-label="Where each model's attempts went">
+<rect width="900" height="320" rx="14" fill="#E9E6DD"/>
+<rect x="10" y="10" width="880" height="300" rx="10" fill="#FBF8F1" stroke="#232323" stroke-width="2"/>
 <text x="30" y="44" font-size="18" fill="#232323" text-anchor="start" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Agent Loop Index: where each model&#x27;s attempts went</text>
 <rect x="30" y="60" width="13" height="13" rx="3" fill="#3E8E5E" stroke="#232323" stroke-width="1.5"/>
 <text x="49" y="71" font-size="12" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">solved</text>
@@ -20,28 +20,39 @@
 <text x="870" y="116" font-size="18" fill="#232323" text-anchor="end" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">99%</text>
 <text x="870" y="130" font-size="10" fill="#55524B" text-anchor="end" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">solved</text>
 <text x="30" y="162" font-size="13" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">2</text>
-<text x="62" y="157" font-size="14" fill="#232323" text-anchor="start" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Gemma 4 E2B QAT</text>
+<text x="62" y="157" font-size="14" fill="#232323" text-anchor="start" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Gemma 4 E4B QAT</text>
 <text x="62" y="173" font-size="11" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Q4_0 · 3 per task</text>
 <rect x="290" y="146" width="470" height="26" rx="6" fill="#E4E0D5"/>
-<rect x="291.0" y="146" width="233.0" height="26" rx="4" fill="#3E8E5E"><title>solved: 42 of 84</title></rect>
-<text x="408" y="164" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">42</text>
-<rect x="526.0" y="146" width="221.8" height="26" rx="4" fill="#3B7CF6"><title>wrong result: 40 of 84</title></rect>
-<text x="637" y="164" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">40</text>
-<rect x="749.8" y="146" width="9.2" height="26" rx="4" fill="#FF9D00"><title>ran out of turns or time: 2 of 84</title></rect>
-<text x="870" y="162" font-size="18" fill="#232323" text-anchor="end" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">50%</text>
+<rect x="291.0" y="146" width="305.7" height="26" rx="4" fill="#3E8E5E"><title>solved: 55 of 84</title></rect>
+<text x="444" y="164" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">55</text>
+<rect x="598.7" y="146" width="154.7" height="26" rx="4" fill="#3B7CF6"><title>wrong result: 28 of 84</title></rect>
+<text x="676" y="164" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">28</text>
+<rect x="755.4" y="146" width="3.6" height="26" rx="4" fill="#FF9D00"><title>ran out of turns or time: 1 of 84</title></rect>
+<text x="870" y="162" font-size="18" fill="#232323" text-anchor="end" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">65%</text>
 <text x="870" y="176" font-size="10" fill="#55524B" text-anchor="end" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">solved</text>
 <text x="30" y="208" font-size="13" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">3</text>
-<text x="62" y="203" font-size="14" fill="#232323" text-anchor="start" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Ternary Bonsai 2 2B</text>
-<text x="62" y="219" font-size="11" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Q2_0 · 3 per task</text>
+<text x="62" y="203" font-size="14" fill="#232323" text-anchor="start" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Gemma 4 E2B QAT</text>
+<text x="62" y="219" font-size="11" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Q4_0 · 3 per task</text>
 <rect x="290" y="192" width="470" height="26" rx="6" fill="#E4E0D5"/>
-<rect x="291.0" y="192" width="115.5" height="26" rx="4" fill="#3E8E5E"><title>solved: 21 of 84</title></rect>
-<text x="349" y="210" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">21</text>
-<rect x="408.5" y="192" width="42.8" height="26" rx="4" fill="#3B7CF6"><title>wrong result: 8 of 84</title></rect>
-<text x="430" y="210" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">8</text>
-<rect x="453.3" y="192" width="289.0" height="26" rx="4" fill="#FF9D00"><title>ran out of turns or time: 52 of 84</title></rect>
-<text x="598" y="210" font-size="12" fill="#232323" text-anchor="middle" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">52</text>
-<rect x="744.2" y="192" width="14.8" height="26" rx="4" fill="#EF3E36"><title>stuck in a loop: 3 of 84</title></rect>
-<text x="870" y="208" font-size="18" fill="#232323" text-anchor="end" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">25%</text>
+<rect x="291.0" y="192" width="233.0" height="26" rx="4" fill="#3E8E5E"><title>solved: 42 of 84</title></rect>
+<text x="408" y="210" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">42</text>
+<rect x="526.0" y="192" width="221.8" height="26" rx="4" fill="#3B7CF6"><title>wrong result: 40 of 84</title></rect>
+<text x="637" y="210" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">40</text>
+<rect x="749.8" y="192" width="9.2" height="26" rx="4" fill="#FF9D00"><title>ran out of turns or time: 2 of 84</title></rect>
+<text x="870" y="208" font-size="18" fill="#232323" text-anchor="end" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">50%</text>
 <text x="870" y="222" font-size="10" fill="#55524B" text-anchor="end" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">solved</text>
-<text x="30" y="252" font-size="11" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Numbers in the bars are attempts; &quot;per task&quot; is how many times each task was tried. Ranked by share solved.</text>
+<text x="30" y="254" font-size="13" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">4</text>
+<text x="62" y="249" font-size="14" fill="#232323" text-anchor="start" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Ternary Bonsai 2 2B</text>
+<text x="62" y="265" font-size="11" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Q2_0 · 3 per task</text>
+<rect x="290" y="238" width="470" height="26" rx="6" fill="#E4E0D5"/>
+<rect x="291.0" y="238" width="115.5" height="26" rx="4" fill="#3E8E5E"><title>solved: 21 of 84</title></rect>
+<text x="349" y="256" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">21</text>
+<rect x="408.5" y="238" width="42.8" height="26" rx="4" fill="#3B7CF6"><title>wrong result: 8 of 84</title></rect>
+<text x="430" y="256" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">8</text>
+<rect x="453.3" y="238" width="289.0" height="26" rx="4" fill="#FF9D00"><title>ran out of turns or time: 52 of 84</title></rect>
+<text x="598" y="256" font-size="12" fill="#232323" text-anchor="middle" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">52</text>
+<rect x="744.2" y="238" width="14.8" height="26" rx="4" fill="#EF3E36"><title>stuck in a loop: 3 of 84</title></rect>
+<text x="870" y="254" font-size="18" fill="#232323" text-anchor="end" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">25%</text>
+<text x="870" y="268" font-size="10" fill="#55524B" text-anchor="end" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">solved</text>
+<text x="30" y="298" font-size="11" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Numbers in the bars are attempts; &quot;per task&quot; is how many times each task was tried. Ranked by share solved.</text>
 </svg>
