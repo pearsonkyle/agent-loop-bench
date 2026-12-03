@@ -1,5 +1,5 @@
 {
- "base_url": "http://127.0.0.1:52849/v1",
+ "base_url": "http://127.0.0.1:51269/v1",
  "model": "/tmp/claude-0/-home-user/55b5c60a-e763-5840-b825-88e3d09e90e5/scratchpad/models/gemma-4-E4B-qat-q4_0.gguf",
  "out": "/tmp/claude-0/-home-user/55b5c60a-e763-5840-b825-88e3d09e90e5/scratchpad/matrix2/gemma-4-e4b-qat-q4_0/none_think-off",
  "harnesses": [
