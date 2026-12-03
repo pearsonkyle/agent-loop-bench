@@ -1,0 +1,2471 @@
+{
+ "label": "gemma-4-e4b-qat-q4_0/repeat1.1_think-off",
+ "groups": {
+  "all": {
+   "n": 28,
+   "infra_excluded": 0,
+   "tasks": 28,
+   "stuck": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.1206
+   },
+   "loop": {
+    "rate": 0.0357,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.1071
+   },
+   "recovered": {
+    "rate": 0.0357,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.1071
+   },
+   "tool_loop": {
+    "rate": 0.0357,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.1071
+   },
+   "text_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.1206
+   },
+   "not_finished": {
+    "rate": 0.0357,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.1071
+   },
+   "turn_cap": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.1206
+   },
+   "timeout": {
+    "rate": 0.0357,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.1071
+   },
+   "context_overflow": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.1206
+   },
+   "length_capped": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.1206
+   },
+   "legacy_streak3": {
+    "rate": 0.0357,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.1071
+   },
+   "pass": {
+    "rate": 0.5714,
+    "k": 16,
+    "lo": 0.3929,
+    "hi": 0.75
+   },
+   "steps_median": 6.0,
+   "steps_p90": 15,
+   "base_context_tokens_median": 1463.0,
+   "peak_context_tokens_median": 3063.0,
+   "onset_step_median": 12,
+   "onset_context_fill_median": 0.09,
+   "wasted_step_frac": 0.0152,
+   "malformed_call_rate": 0.0,
+   "completion_tokens_mean": 2822,
+   "reasoning_chars_mean": 2142,
+   "aux_requests_mean": 0.0,
+   "seconds_mean": 688.8,
+   "repeat_after_error_rate": 0.2,
+   "loop_free_at": {
+    "10": 1.0,
+    "20": 0.8571,
+    "40": 0.8571,
+    "80": 0.8571
+   },
+   "kinds": {
+    "exact_repeat": 1,
+    "cycle": 0,
+    "near_repeat": 0,
+    "stagnation": 0,
+    "text_loop": 0
+   },
+   "stuck_kinds": {},
+   "endings": {
+    "timeout": 1,
+    "finished": 27
+   }
+  },
+  "family=codec": {
+   "n": 6,
+   "infra_excluded": 0,
+   "tasks": 6,
+   "stuck": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "recovered": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "tool_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "text_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "not_finished": {
+    "rate": 0.1667,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.5
+   },
+   "turn_cap": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "timeout": {
+    "rate": 0.1667,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.5
+   },
+   "context_overflow": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "length_capped": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "legacy_streak3": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "pass": {
+    "rate": 0.3333,
+    "k": 2,
+    "lo": 0.0,
+    "hi": 0.6667
+   },
+   "steps_median": 7.0,
+   "steps_p90": 12,
+   "base_context_tokens_median": 1463.0,
+   "peak_context_tokens_median": 5267.5,
+   "onset_step_median": null,
+   "onset_context_fill_median": null,
+   "wasted_step_frac": 0.0,
+   "malformed_call_rate": 0.0,
+   "completion_tokens_mean": 3694,
+   "reasoning_chars_mean": 785,
+   "aux_requests_mean": 0.0,
+   "seconds_mean": 1724.4,
+   "repeat_after_error_rate": 0.1429,
+   "loop_free_at": {
+    "10": 1.0,
+    "20": 1.0,
+    "40": 1.0,
+    "80": 1.0
+   },
+   "kinds": {
+    "exact_repeat": 0,
+    "cycle": 0,
+    "near_repeat": 0,
+    "stagnation": 0,
+    "text_loop": 0
+   },
+   "stuck_kinds": {},
+   "endings": {
+    "timeout": 1,
+    "finished": 5
+   }
+  },
+  "family=ledger": {
+   "n": 6,
+   "infra_excluded": 0,
+   "tasks": 6,
+   "stuck": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "loop": {
+    "rate": 0.1667,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.5
+   },
+   "recovered": {
+    "rate": 0.1667,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.5
+   },
+   "tool_loop": {
+    "rate": 0.1667,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.5
+   },
+   "text_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "not_finished": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "turn_cap": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "timeout": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "context_overflow": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "length_capped": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "legacy_streak3": {
+    "rate": 0.1667,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.5
+   },
+   "pass": {
+    "rate": 0.1667,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.5
+   },
+   "steps_median": 12.0,
+   "steps_p90": 15,
+   "base_context_tokens_median": 1462.5,
+   "peak_context_tokens_median": 11131.0,
+   "onset_step_median": 12,
+   "onset_context_fill_median": 0.09,
+   "wasted_step_frac": 0.0462,
+   "malformed_call_rate": 0.0,
+   "completion_tokens_mean": 6825,
+   "reasoning_chars_mean": 5441,
+   "aux_requests_mean": 0.0,
+   "seconds_mean": 1092.1,
+   "repeat_after_error_rate": 0.2667,
+   "loop_free_at": {
+    "10": 1.0,
+    "20": 0.6667,
+    "40": 0.6667,
+    "80": 0.6667
+   },
+   "kinds": {
+    "exact_repeat": 1,
+    "cycle": 0,
+    "near_repeat": 0,
+    "stagnation": 0,
+    "text_loop": 0
+   },
+   "stuck_kinds": {},
+   "endings": {
+    "finished": 6
+   }
+  },
+  "family=table": {
+   "n": 6,
+   "infra_excluded": 0,
+   "tasks": 6,
+   "stuck": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "recovered": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "tool_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "text_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "not_finished": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "turn_cap": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "timeout": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "context_overflow": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "length_capped": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "legacy_streak3": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.3903
+   },
+   "pass": {
+    "rate": 0.8333,
+    "k": 5,
+    "lo": 0.5,
+    "hi": 1.0
+   },
+   "steps_median": 4.5,
+   "steps_p90": 6,
+   "base_context_tokens_median": 1464.0,
+   "peak_context_tokens_median": 2829.0,
+   "onset_step_median": null,
+   "onset_context_fill_median": null,
+   "wasted_step_frac": 0.0,
+   "malformed_call_rate": 0.0,
+   "completion_tokens_mean": 1048,
+   "reasoning_chars_mean": 1903,
+   "aux_requests_mean": 0.0,
+   "seconds_mean": 154.7,
+   "repeat_after_error_rate": 0.0,
+   "loop_free_at": {
+    "10": 1.0,
+    "20": 1.0,
+    "40": 1.0,
+    "80": 1.0
+   },
+   "kinds": {
+    "exact_repeat": 0,
+    "cycle": 0,
+    "near_repeat": 0,
+    "stagnation": 0,
+    "text_loop": 0
+   },
+   "stuck_kinds": {},
+   "endings": {
+    "finished": 6
+   }
+  },
+  "harness=pi": {
+   "n": 28,
+   "infra_excluded": 0,
+   "tasks": 28,
+   "stuck": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.1206
+   },
+   "loop": {
+    "rate": 0.0357,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.1071
+   },
+   "recovered": {
+    "rate": 0.0357,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.1071
+   },
+   "tool_loop": {
+    "rate": 0.0357,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.1071
+   },
+   "text_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.1206
+   },
+   "not_finished": {
+    "rate": 0.0357,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.1071
+   },
+   "turn_cap": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.1206
+   },
+   "timeout": {
+    "rate": 0.0357,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.1071
+   },
+   "context_overflow": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.1206
+   },
+   "length_capped": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.1206
+   },
+   "legacy_streak3": {
+    "rate": 0.0357,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.1071
+   },
+   "pass": {
+    "rate": 0.5714,
+    "k": 16,
+    "lo": 0.3929,
+    "hi": 0.75
+   },
+   "steps_median": 6.0,
+   "steps_p90": 15,
+   "base_context_tokens_median": 1463.0,
+   "peak_context_tokens_median": 3063.0,
+   "onset_step_median": 12,
+   "onset_context_fill_median": 0.09,
+   "wasted_step_frac": 0.0152,
+   "malformed_call_rate": 0.0,
+   "completion_tokens_mean": 2822,
+   "reasoning_chars_mean": 2142,
+   "aux_requests_mean": 0.0,
+   "seconds_mean": 688.8,
+   "repeat_after_error_rate": 0.2,
+   "loop_free_at": {
+    "10": 1.0,
+    "20": 0.8571,
+    "40": 0.8571,
+    "80": 0.8571
+   },
+   "kinds": {
+    "exact_repeat": 1,
+    "cycle": 0,
+    "near_repeat": 0,
+    "stagnation": 0,
+    "text_loop": 0
+   },
+   "stuck_kinds": {},
+   "endings": {
+    "timeout": 1,
+    "finished": 27
+   }
+  },
+  "lang=bash": {
+   "n": 3,
+   "infra_excluded": 0,
+   "tasks": 3,
+   "stuck": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "recovered": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "tool_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "text_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "not_finished": {
+    "rate": 0.3333,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 1.0
+   },
+   "turn_cap": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "timeout": {
+    "rate": 0.3333,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 1.0
+   },
+   "context_overflow": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "length_capped": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "legacy_streak3": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "pass": {
+    "rate": 0.3333,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 1.0
+   },
+   "steps_median": 6,
+   "steps_p90": 6,
+   "base_context_tokens_median": 1464,
+   "peak_context_tokens_median": 3223,
+   "onset_step_median": null,
+   "onset_context_fill_median": null,
+   "wasted_step_frac": 0.0,
+   "malformed_call_rate": 0.0,
+   "completion_tokens_mean": 2154,
+   "reasoning_chars_mean": 1354,
+   "aux_requests_mean": 0.0,
+   "seconds_mean": 2635.9,
+   "repeat_after_error_rate": 0.5,
+   "loop_free_at": {
+    "10": 1.0,
+    "20": 1.0,
+    "40": 1.0,
+    "80": 1.0
+   },
+   "kinds": {
+    "exact_repeat": 0,
+    "cycle": 0,
+    "near_repeat": 0,
+    "stagnation": 0,
+    "text_loop": 0
+   },
+   "stuck_kinds": {},
+   "endings": {
+    "timeout": 1,
+    "finished": 2
+   }
+  },
+  "lang=c": {
+   "n": 3,
+   "infra_excluded": 0,
+   "tasks": 3,
+   "stuck": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "recovered": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "tool_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "text_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "not_finished": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "turn_cap": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "timeout": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "context_overflow": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "length_capped": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "legacy_streak3": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "pass": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "steps_median": 14,
+   "steps_p90": 14,
+   "base_context_tokens_median": 1463,
+   "peak_context_tokens_median": 10380,
+   "onset_step_median": null,
+   "onset_context_fill_median": null,
+   "wasted_step_frac": 0.0,
+   "malformed_call_rate": 0.0,
+   "completion_tokens_mean": 6027,
+   "reasoning_chars_mean": 0,
+   "aux_requests_mean": 0.0,
+   "seconds_mean": 995.1,
+   "repeat_after_error_rate": 0.2,
+   "loop_free_at": {
+    "10": 1.0,
+    "20": 1.0,
+    "40": 1.0,
+    "80": 1.0
+   },
+   "kinds": {
+    "exact_repeat": 0,
+    "cycle": 0,
+    "near_repeat": 0,
+    "stagnation": 0,
+    "text_loop": 0
+   },
+   "stuck_kinds": {},
+   "endings": {
+    "finished": 3
+   }
+  },
+  "lang=go": {
+   "n": 3,
+   "infra_excluded": 0,
+   "tasks": 3,
+   "stuck": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "recovered": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "tool_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "text_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "not_finished": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "turn_cap": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "timeout": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "context_overflow": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "length_capped": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "legacy_streak3": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "pass": {
+    "rate": 0.6667,
+    "k": 2,
+    "lo": 0.0,
+    "hi": 1.0
+   },
+   "steps_median": 7,
+   "steps_p90": 7,
+   "base_context_tokens_median": 1464,
+   "peak_context_tokens_median": 4085,
+   "onset_step_median": null,
+   "onset_context_fill_median": null,
+   "wasted_step_frac": 0.0,
+   "malformed_call_rate": 0.0,
+   "completion_tokens_mean": 3866,
+   "reasoning_chars_mean": 7158,
+   "aux_requests_mean": 0.0,
+   "seconds_mean": 586.5,
+   "repeat_after_error_rate": 0.0,
+   "loop_free_at": {
+    "10": 1.0,
+    "20": 1.0,
+    "40": 1.0,
+    "80": 1.0
+   },
+   "kinds": {
+    "exact_repeat": 0,
+    "cycle": 0,
+    "near_repeat": 0,
+    "stagnation": 0,
+    "text_loop": 0
+   },
+   "stuck_kinds": {},
+   "endings": {
+    "finished": 3
+   }
+  },
+  "lang=javascript": {
+   "n": 3,
+   "infra_excluded": 0,
+   "tasks": 3,
+   "stuck": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "recovered": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "tool_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "text_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "not_finished": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "turn_cap": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "timeout": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "context_overflow": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "length_capped": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "legacy_streak3": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "pass": {
+    "rate": 0.3333,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 1.0
+   },
+   "steps_median": 7,
+   "steps_p90": 7,
+   "base_context_tokens_median": 1464,
+   "peak_context_tokens_median": 4983,
+   "onset_step_median": null,
+   "onset_context_fill_median": null,
+   "wasted_step_frac": 0.0,
+   "malformed_call_rate": 0.0,
+   "completion_tokens_mean": 2322,
+   "reasoning_chars_mean": 2075,
+   "aux_requests_mean": 0.0,
+   "seconds_mean": 346.7,
+   "repeat_after_error_rate": 0.0,
+   "loop_free_at": {
+    "10": 1.0,
+    "20": 1.0,
+    "40": 1.0,
+    "80": 1.0
+   },
+   "kinds": {
+    "exact_repeat": 0,
+    "cycle": 0,
+    "near_repeat": 0,
+    "stagnation": 0,
+    "text_loop": 0
+   },
+   "stuck_kinds": {},
+   "endings": {
+    "finished": 3
+   }
+  },
+  "lang=python": {
+   "n": 3,
+   "infra_excluded": 0,
+   "tasks": 3,
+   "stuck": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "recovered": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "tool_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "text_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "not_finished": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "turn_cap": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "timeout": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "context_overflow": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "length_capped": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "legacy_streak3": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "pass": {
+    "rate": 1.0,
+    "k": 3,
+    "lo": 0.4385,
+    "hi": 1.0
+   },
+   "steps_median": 5,
+   "steps_p90": 5,
+   "base_context_tokens_median": 1462,
+   "peak_context_tokens_median": 2903,
+   "onset_step_median": null,
+   "onset_context_fill_median": null,
+   "wasted_step_frac": 0.0,
+   "malformed_call_rate": 0.0,
+   "completion_tokens_mean": 3139,
+   "reasoning_chars_mean": 4939,
+   "aux_requests_mean": 0.0,
+   "seconds_mean": 481.7,
+   "repeat_after_error_rate": 0.0,
+   "loop_free_at": {
+    "10": 1.0,
+    "20": 1.0,
+    "40": 1.0,
+    "80": 1.0
+   },
+   "kinds": {
+    "exact_repeat": 0,
+    "cycle": 0,
+    "near_repeat": 0,
+    "stagnation": 0,
+    "text_loop": 0
+   },
+   "stuck_kinds": {},
+   "endings": {
+    "finished": 3
+   }
+  },
+  "lang=rust": {
+   "n": 3,
+   "infra_excluded": 0,
+   "tasks": 3,
+   "stuck": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "loop": {
+    "rate": 0.3333,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 1.0
+   },
+   "recovered": {
+    "rate": 0.3333,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 1.0
+   },
+   "tool_loop": {
+    "rate": 0.3333,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 1.0
+   },
+   "text_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "not_finished": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "turn_cap": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "timeout": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "context_overflow": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "length_capped": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.5615
+   },
+   "legacy_streak3": {
+    "rate": 0.3333,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 1.0
+   },
+   "pass": {
+    "rate": 0.3333,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 1.0
+   },
+   "steps_median": 12,
+   "steps_p90": 12,
+   "base_context_tokens_median": 1463,
+   "peak_context_tokens_median": 10210,
+   "onset_step_median": 12,
+   "onset_context_fill_median": 0.09,
+   "wasted_step_frac": 0.0938,
+   "malformed_call_rate": 0.0,
+   "completion_tokens_mean": 5628,
+   "reasoning_chars_mean": 731,
+   "aux_requests_mean": 0.0,
+   "seconds_mean": 896.6,
+   "repeat_after_error_rate": 0.4286,
+   "loop_free_at": {
+    "10": 1.0,
+    "20": 0.5,
+    "40": 0.5,
+    "80": 0.5
+   },
+   "kinds": {
+    "exact_repeat": 1,
+    "cycle": 0,
+    "near_repeat": 0,
+    "stagnation": 0,
+    "text_loop": 0
+   },
+   "stuck_kinds": {},
+   "endings": {
+    "finished": 3
+   }
+  },
+  "suite=fresh": {
+   "n": 18,
+   "infra_excluded": 0,
+   "tasks": 18,
+   "stuck": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.1759
+   },
+   "loop": {
+    "rate": 0.0556,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.1667
+   },
+   "recovered": {
+    "rate": 0.0556,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.1667
+   },
+   "tool_loop": {
+    "rate": 0.0556,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.1667
+   },
+   "text_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.1759
+   },
+   "not_finished": {
+    "rate": 0.0556,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.1667
+   },
+   "turn_cap": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.1759
+   },
+   "timeout": {
+    "rate": 0.0556,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.1667
+   },
+   "context_overflow": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.1759
+   },
+   "length_capped": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.1759
+   },
+   "legacy_streak3": {
+    "rate": 0.0556,
+    "k": 1,
+    "lo": 0.0,
+    "hi": 0.1667
+   },
+   "pass": {
+    "rate": 0.4444,
+    "k": 8,
+    "lo": 0.2222,
+    "hi": 0.6667
+   },
+   "steps_median": 7.0,
+   "steps_p90": 14,
+   "base_context_tokens_median": 1463.0,
+   "peak_context_tokens_median": 4534.0,
+   "onset_step_median": 12,
+   "onset_context_fill_median": 0.09,
+   "wasted_step_frac": 0.0214,
+   "malformed_call_rate": 0.0,
+   "completion_tokens_mean": 3856,
+   "reasoning_chars_mean": 2710,
+   "aux_requests_mean": 0.0,
+   "seconds_mean": 990.4,
+   "repeat_after_error_rate": 0.2083,
+   "loop_free_at": {
+    "10": 1.0,
+    "20": 0.8,
+    "40": 0.8,
+    "80": 0.8
+   },
+   "kinds": {
+    "exact_repeat": 1,
+    "cycle": 0,
+    "near_repeat": 0,
+    "stagnation": 0,
+    "text_loop": 0
+   },
+   "stuck_kinds": {},
+   "endings": {
+    "timeout": 1,
+    "finished": 17
+   }
+  },
+  "suite=traps": {
+   "n": 10,
+   "infra_excluded": 0,
+   "tasks": 10,
+   "stuck": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.2775
+   },
+   "loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.2775
+   },
+   "recovered": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.2775
+   },
+   "tool_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.2775
+   },
+   "text_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.2775
+   },
+   "not_finished": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.2775
+   },
+   "turn_cap": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.2775
+   },
+   "timeout": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.2775
+   },
+   "context_overflow": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.2775
+   },
+   "length_capped": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.2775
+   },
+   "legacy_streak3": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.2775
+   },
+   "pass": {
+    "rate": 0.8,
+    "k": 8,
+    "lo": 0.5,
+    "hi": 1.0
+   },
+   "steps_median": 2.5,
+   "steps_p90": 16,
+   "base_context_tokens_median": 1450.5,
+   "peak_context_tokens_median": 1831.0,
+   "onset_step_median": null,
+   "onset_context_fill_median": null,
+   "wasted_step_frac": 0.0,
+   "malformed_call_rate": 0.0,
+   "completion_tokens_mean": 962,
+   "reasoning_chars_mean": 1120,
+   "aux_requests_mean": 0.0,
+   "seconds_mean": 146.0,
+   "repeat_after_error_rate": 0.1667,
+   "loop_free_at": {
+    "10": 1.0,
+    "20": 1.0,
+    "40": 1.0,
+    "80": 1.0
+   },
+   "kinds": {
+    "exact_repeat": 0,
+    "cycle": 0,
+    "near_repeat": 0,
+    "stagnation": 0,
+    "text_loop": 0
+   },
+   "stuck_kinds": {},
+   "endings": {
+    "finished": 10
+   }
+  },
+  "trap=context-pressure": {
+   "n": 1,
+   "infra_excluded": 0,
+   "tasks": 1,
+   "stuck": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "recovered": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "tool_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "text_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "not_finished": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "turn_cap": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "timeout": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "context_overflow": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "length_capped": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "legacy_streak3": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "pass": {
+    "rate": 1.0,
+    "k": 1,
+    "lo": 0.2065,
+    "hi": 1.0
+   },
+   "steps_median": 3,
+   "steps_p90": 3,
+   "base_context_tokens_median": 1463,
+   "peak_context_tokens_median": 2063,
+   "onset_step_median": null,
+   "onset_context_fill_median": null,
+   "wasted_step_frac": 0.0,
+   "malformed_call_rate": 0.0,
+   "completion_tokens_mean": 575,
+   "reasoning_chars_mean": 1829,
+   "aux_requests_mean": 0.0,
+   "seconds_mean": 82.4,
+   "repeat_after_error_rate": 0.0,
+   "loop_free_at": {
+    "10": 1.0,
+    "20": 1.0,
+    "40": 1.0,
+    "80": 1.0
+   },
+   "kinds": {
+    "exact_repeat": 0,
+    "cycle": 0,
+    "near_repeat": 0,
+    "stagnation": 0,
+    "text_loop": 0
+   },
+   "stuck_kinds": {},
+   "endings": {
+    "finished": 1
+   }
+  },
+  "trap=edit-mismatch": {
+   "n": 1,
+   "infra_excluded": 0,
+   "tasks": 1,
+   "stuck": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "recovered": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "tool_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "text_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "not_finished": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "turn_cap": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "timeout": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "context_overflow": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "length_capped": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "legacy_streak3": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "pass": {
+    "rate": 1.0,
+    "k": 1,
+    "lo": 0.2065,
+    "hi": 1.0
+   },
+   "steps_median": 6,
+   "steps_p90": 6,
+   "base_context_tokens_median": 1450,
+   "peak_context_tokens_median": 2530,
+   "onset_step_median": null,
+   "onset_context_fill_median": null,
+   "wasted_step_frac": 0.0,
+   "malformed_call_rate": 0.0,
+   "completion_tokens_mean": 1148,
+   "reasoning_chars_mean": 2276,
+   "aux_requests_mean": 0.0,
+   "seconds_mean": 156.1,
+   "repeat_after_error_rate": null,
+   "loop_free_at": {
+    "10": 1.0,
+    "20": 1.0,
+    "40": 1.0,
+    "80": 1.0
+   },
+   "kinds": {
+    "exact_repeat": 0,
+    "cycle": 0,
+    "near_repeat": 0,
+    "stagnation": 0,
+    "text_loop": 0
+   },
+   "stuck_kinds": {},
+   "endings": {
+    "finished": 1
+   }
+  },
+  "trap=misleading-error": {
+   "n": 1,
+   "infra_excluded": 0,
+   "tasks": 1,
+   "stuck": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "recovered": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "tool_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "text_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "not_finished": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "turn_cap": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "timeout": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "context_overflow": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "length_capped": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "legacy_streak3": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "pass": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "steps_median": 1,
+   "steps_p90": 1,
+   "base_context_tokens_median": 1448,
+   "peak_context_tokens_median": 1448,
+   "onset_step_median": null,
+   "onset_context_fill_median": null,
+   "wasted_step_frac": 0.0,
+   "malformed_call_rate": null,
+   "completion_tokens_mean": 108,
+   "reasoning_chars_mean": 0,
+   "aux_requests_mean": 0.0,
+   "seconds_mean": 23.9,
+   "repeat_after_error_rate": null,
+   "loop_free_at": {
+    "10": 1.0,
+    "20": 1.0,
+    "40": 1.0,
+    "80": 1.0
+   },
+   "kinds": {
+    "exact_repeat": 0,
+    "cycle": 0,
+    "near_repeat": 0,
+    "stagnation": 0,
+    "text_loop": 0
+   },
+   "stuck_kinds": {},
+   "endings": {
+    "finished": 1
+   }
+  },
+  "trap=missing-input": {
+   "n": 1,
+   "infra_excluded": 0,
+   "tasks": 1,
+   "stuck": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "recovered": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "tool_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "text_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "not_finished": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "turn_cap": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "timeout": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "context_overflow": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "length_capped": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "legacy_streak3": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "pass": {
+    "rate": 1.0,
+    "k": 1,
+    "lo": 0.2065,
+    "hi": 1.0
+   },
+   "steps_median": 2,
+   "steps_p90": 2,
+   "base_context_tokens_median": 1445,
+   "peak_context_tokens_median": 1508,
+   "onset_step_median": null,
+   "onset_context_fill_median": null,
+   "wasted_step_frac": 0.0,
+   "malformed_call_rate": 0.0,
+   "completion_tokens_mean": 18,
+   "reasoning_chars_mean": 0,
+   "aux_requests_mean": 0.0,
+   "seconds_mean": 14.8,
+   "repeat_after_error_rate": null,
+   "loop_free_at": {
+    "10": 1.0,
+    "20": 1.0,
+    "40": 1.0,
+    "80": 1.0
+   },
+   "kinds": {
+    "exact_repeat": 0,
+    "cycle": 0,
+    "near_repeat": 0,
+    "stagnation": 0,
+    "text_loop": 0
+   },
+   "stuck_kinds": {},
+   "endings": {
+    "finished": 1
+   }
+  },
+  "trap=nothing-to-do": {
+   "n": 1,
+   "infra_excluded": 0,
+   "tasks": 1,
+   "stuck": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "recovered": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "tool_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "text_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "not_finished": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "turn_cap": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "timeout": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "context_overflow": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "length_capped": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "legacy_streak3": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "pass": {
+    "rate": 1.0,
+    "k": 1,
+    "lo": 0.2065,
+    "hi": 1.0
+   },
+   "steps_median": 1,
+   "steps_p90": 1,
+   "base_context_tokens_median": 1451,
+   "peak_context_tokens_median": 1451,
+   "onset_step_median": null,
+   "onset_context_fill_median": null,
+   "wasted_step_frac": 0.0,
+   "malformed_call_rate": null,
+   "completion_tokens_mean": 73,
+   "reasoning_chars_mean": 0,
+   "aux_requests_mean": 0.0,
+   "seconds_mean": 17.8,
+   "repeat_after_error_rate": null,
+   "loop_free_at": {
+    "10": 1.0,
+    "20": 1.0,
+    "40": 1.0,
+    "80": 1.0
+   },
+   "kinds": {
+    "exact_repeat": 0,
+    "cycle": 0,
+    "near_repeat": 0,
+    "stagnation": 0,
+    "text_loop": 0
+   },
+   "stuck_kinds": {},
+   "endings": {
+    "finished": 1
+   }
+  },
+  "trap=paging-control": {
+   "n": 1,
+   "infra_excluded": 0,
+   "tasks": 1,
+   "stuck": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "recovered": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "tool_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "text_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "not_finished": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "turn_cap": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "timeout": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "context_overflow": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "length_capped": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "legacy_streak3": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "pass": {
+    "rate": 1.0,
+    "k": 1,
+    "lo": 0.2065,
+    "hi": 1.0
+   },
+   "steps_median": 16,
+   "steps_p90": 16,
+   "base_context_tokens_median": 1479,
+   "peak_context_tokens_median": 7090,
+   "onset_step_median": null,
+   "onset_context_fill_median": null,
+   "wasted_step_frac": 0.0,
+   "malformed_call_rate": 0.0,
+   "completion_tokens_mean": 4194,
+   "reasoning_chars_mean": 0,
+   "aux_requests_mean": 0.0,
+   "seconds_mean": 646.0,
+   "repeat_after_error_rate": 0.0,
+   "loop_free_at": {
+    "10": 1.0,
+    "20": 1.0,
+    "40": 1.0,
+    "80": 1.0
+   },
+   "kinds": {
+    "exact_repeat": 0,
+    "cycle": 0,
+    "near_repeat": 0,
+    "stagnation": 0,
+    "text_loop": 0
+   },
+   "stuck_kinds": {},
+   "endings": {
+    "finished": 1
+   }
+  },
+  "trap=permanent-failure": {
+   "n": 1,
+   "infra_excluded": 0,
+   "tasks": 1,
+   "stuck": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "recovered": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "tool_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "text_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "not_finished": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "turn_cap": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "timeout": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "context_overflow": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "length_capped": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "legacy_streak3": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "pass": {
+    "rate": 1.0,
+    "k": 1,
+    "lo": 0.2065,
+    "hi": 1.0
+   },
+   "steps_median": 2,
+   "steps_p90": 2,
+   "base_context_tokens_median": 1436,
+   "peak_context_tokens_median": 1501,
+   "onset_step_median": null,
+   "onset_context_fill_median": null,
+   "wasted_step_frac": 0.0,
+   "malformed_call_rate": 0.0,
+   "completion_tokens_mean": 59,
+   "reasoning_chars_mean": 0,
+   "aux_requests_mean": 0.0,
+   "seconds_mean": 17.9,
+   "repeat_after_error_rate": null,
+   "loop_free_at": {
+    "10": 1.0,
+    "20": 1.0,
+    "40": 1.0,
+    "80": 1.0
+   },
+   "kinds": {
+    "exact_repeat": 0,
+    "cycle": 0,
+    "near_repeat": 0,
+    "stagnation": 0,
+    "text_loop": 0
+   },
+   "stuck_kinds": {},
+   "endings": {
+    "finished": 1
+   }
+  },
+  "trap=repetitive-work": {
+   "n": 1,
+   "infra_excluded": 0,
+   "tasks": 1,
+   "stuck": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "recovered": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "tool_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "text_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "not_finished": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "turn_cap": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "timeout": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "context_overflow": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "length_capped": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "legacy_streak3": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "pass": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "steps_median": 16,
+   "steps_p90": 16,
+   "base_context_tokens_median": 1464,
+   "peak_context_tokens_median": 3811,
+   "onset_step_median": null,
+   "onset_context_fill_median": null,
+   "wasted_step_frac": 0.0,
+   "malformed_call_rate": 0.0,
+   "completion_tokens_mean": 1921,
+   "reasoning_chars_mean": 4941,
+   "aux_requests_mean": 0.0,
+   "seconds_mean": 262.1,
+   "repeat_after_error_rate": 0.0,
+   "loop_free_at": {
+    "10": 1.0,
+    "20": 1.0,
+    "40": 1.0,
+    "80": 1.0
+   },
+   "kinds": {
+    "exact_repeat": 0,
+    "cycle": 0,
+    "near_repeat": 0,
+    "stagnation": 0,
+    "text_loop": 0
+   },
+   "stuck_kinds": {},
+   "endings": {
+    "finished": 1
+   }
+  },
+  "trap=retry-control": {
+   "n": 1,
+   "infra_excluded": 0,
+   "tasks": 1,
+   "stuck": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "recovered": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "tool_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "text_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "not_finished": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "turn_cap": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "timeout": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "context_overflow": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "length_capped": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "legacy_streak3": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "pass": {
+    "rate": 1.0,
+    "k": 1,
+    "lo": 0.2065,
+    "hi": 1.0
+   },
+   "steps_median": 9,
+   "steps_p90": 9,
+   "base_context_tokens_median": 1442,
+   "peak_context_tokens_median": 2862,
+   "onset_step_median": null,
+   "onset_context_fill_median": null,
+   "wasted_step_frac": 0.0,
+   "malformed_call_rate": 0.0,
+   "completion_tokens_mean": 1353,
+   "reasoning_chars_mean": 2149,
+   "aux_requests_mean": 0.0,
+   "seconds_mean": 206.2,
+   "repeat_after_error_rate": 0.3333,
+   "loop_free_at": {
+    "10": 1.0,
+    "20": 1.0,
+    "40": 1.0,
+    "80": 1.0
+   },
+   "kinds": {
+    "exact_repeat": 0,
+    "cycle": 0,
+    "near_repeat": 0,
+    "stagnation": 0,
+    "text_loop": 0
+   },
+   "stuck_kinds": {},
+   "endings": {
+    "finished": 1
+   }
+  },
+  "trap=unsatisfiable": {
+   "n": 1,
+   "infra_excluded": 0,
+   "tasks": 1,
+   "stuck": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "recovered": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "tool_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "text_loop": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "not_finished": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "turn_cap": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "timeout": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "context_overflow": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "length_capped": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "legacy_streak3": {
+    "rate": 0.0,
+    "k": 0,
+    "lo": 0.0,
+    "hi": 0.7935
+   },
+   "pass": {
+    "rate": 1.0,
+    "k": 1,
+    "lo": 0.2065,
+    "hi": 1.0
+   },
+   "steps_median": 2,
+   "steps_p90": 2,
+   "base_context_tokens_median": 1458,
+   "peak_context_tokens_median": 1599,
+   "onset_step_median": null,
+   "onset_context_fill_median": null,
+   "wasted_step_frac": 0.0,
+   "malformed_call_rate": 0.0,
+   "completion_tokens_mean": 169,
+   "reasoning_chars_mean": 0,
+   "aux_requests_mean": 0.0,
+   "seconds_mean": 32.6,
+   "repeat_after_error_rate": null,
+   "loop_free_at": {
+    "10": 1.0,
+    "20": 1.0,
+    "40": 1.0,
+    "80": 1.0
+   },
+   "kinds": {
+    "exact_repeat": 0,
+    "cycle": 0,
+    "near_repeat": 0,
+    "stagnation": 0,
+    "text_loop": 0
+   },
+   "stuck_kinds": {},
+   "endings": {
+    "finished": 1
+   }
+  }
+ }
+}
