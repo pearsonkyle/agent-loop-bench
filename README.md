@@ -23,10 +23,12 @@ build the **Agent Loop Index** leaderboard on Hugging Face.
 
 | Rank | Model | Quant | Solved | Coding | Loop traps | Stuck in a loop | Any loop | Did not finish | Memory |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Inkling 2 Mini | IQ2_XXS | 99% (83/84) | 100% (54/54) | 97% (29/30) | 0% (0/84) | 0% (0/84) | 0% (0/84) | 20.6 GB |
-| 2 | Gemma 4 E4B QAT | Q4_0 | 65% (55/84) | 57% (31/54) | 80% (24/30) | 0% (0/84) | 8% (7/84) | 1% (1/84) | 11.7 GB |
-| 3 | Gemma 4 E2B QAT | Q4_0 | 50% (42/84) | 50% (27/54) | 50% (15/30) | 1% (1/84) | 7% (6/84) | 4% (3/84) | 5.7 GB |
-| 4 | Ternary Bonsai 2 2B | Q2_0 | 25% (21/84) | 7% (4/54) | 57% (17/30) | 4% (3/84) | 11% (9/84) | 65% (55/84) | 2.3 GB |
+| 1 | Inkling 2 Mini | IQ2_XXS | 99% [96–100] (83/84) | 100% [82–100] (54/54) | 97% [90–100] (29/30) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 20.6 GB |
+| 2 | Gemma 4 E4B QAT | Q4_0 | 65% [50–80] (55/84) | 57% [37–78] (31/54) | 80% [57–100] (24/30) | 0% [0–12] (0/84) | 8% [2–15] (7/84) | 1% [0–4] (1/84) | 11.7 GB |
+| 3 | Gemma 4 E2B QAT | Q4_0 | 50% [35–68] (42/84) | 50% [28–72] (27/54) | 50% [27–73] (15/30) | 1% [0–4] (1/84) | 7% [2–13] (6/84) | 4% [0–8] (3/84) | 5.7 GB |
+| 4 | Ternary Bonsai 2 2B | Q2_0 | 25% [12–40] (21/84) | 7% [0–19] (4/54) | 57% [33–80] (17/30) | 4% [0–8] (3/84) | 11% [5–18] (9/84) | 65% [49–81] (55/84) | 2.3 GB |
+
+Each cell is the share, its 95% interval in brackets, and the counts behind it. The interval comes from resampling whole tasks; two shares whose intervals overlap are not shown to differ.
 
 ![Memory needed against how each model's attempts ended](docs/memory.svg)
 
@@ -38,23 +40,23 @@ Memory is the size of the weights plus the server's working memory at the benchm
 
 | Model | Profile | Reasoning | Sampling | Solved | Stuck in a loop | Any loop | Did not finish | Benchmark |
 |---|---|---|---|---|---|---|---|---|
-| Inkling 2 Mini | `none_think-off` (ranked) | off | temperature 1.0, top_p 1.0 | 99% (83/84) | 0% (0/84) | 0% (0/84) | 0% (0/84) | 0.1.0 |
-| Gemma 4 E4B QAT | `none_think-off` (ranked) | off | temperature 1.0, top_p 0.95, top_k 64 | 65% (55/84) | 0% (0/84) | 8% (7/84) | 1% (1/84) | 0.1.0 |
-| Gemma 4 E4B QAT | `none_think-on` | on | temperature 1.0, top_p 0.95, top_k 64 | 71% (20/28) | 0% (0/28) | 4% (1/28) | 0% (0/28) | 0.1.0 |
-| Gemma 4 E4B QAT | `presence1.5_think-off` | off | temperature 1.0, top_p 0.95, top_k 64, presence_penalty 1.5 | 61% (17/28) | 0% (0/28) | 4% (1/28) | 0% (0/28) | 0.1.0 |
-| Gemma 4 E4B QAT | `repeat1.1_think-off` | off | temperature 1.0, top_p 0.95, top_k 64, repeat_penalty 1.1 | 57% (16/28) | 0% (0/28) | 4% (1/28) | 4% (1/28) | 0.1.0 |
-| Gemma 4 E2B QAT | `none_think-off` (ranked) | off | temperature 1.0, top_p 0.95, top_k 64 | 50% (42/84) | 1% (1/84) | 7% (6/84) | 4% (3/84) | 0.1.0 |
-| Gemma 4 E2B QAT | `none_think-on` | on | temperature 1.0, top_p 0.95, top_k 64 | 46% (13/28) | 0% (0/28) | 7% (2/28) | 0% (0/28) | 0.1.0 |
-| Gemma 4 E2B QAT | `presence1.5_think-off` | off | temperature 1.0, top_p 0.95, top_k 64, presence_penalty 1.5 | 57% (16/28) | 0% (0/28) | 4% (1/28) | 0% (0/28) | 0.1.0 |
-| Gemma 4 E2B QAT | `presence1.5_think-on` | on | temperature 1.0, top_p 0.95, top_k 64, presence_penalty 1.5 | 54% (15/28) | 0% (0/28) | 0% (0/28) | 0% (0/28) | 0.1.0 |
-| Gemma 4 E2B QAT | `repeat1.1_think-off` | off | temperature 1.0, top_p 0.95, top_k 64, repeat_penalty 1.1 | 50% (14/28) | 0% (0/28) | 7% (2/28) | 0% (0/28) | 0.1.0 |
-| Gemma 4 E2B QAT | `repeat1.1_think-on` | on | temperature 1.0, top_p 0.95, top_k 64, repeat_penalty 1.1 | 46% (13/28) | 0% (0/28) | 0% (0/28) | 0% (0/28) | 0.1.0 |
-| Ternary Bonsai 2 2B | `none_think-off` (ranked) | off | temperature 0.7, top_p 0.8, top_k 20 | 25% (21/84) | 4% (3/84) | 11% (9/84) | 65% (55/84) | 0.1.0 |
-| Ternary Bonsai 2 2B | `none_think-on` | on | temperature 0.7, top_p 0.8, top_k 20 | 21% (6/28) | 14% (4/28) | 32% (9/28) | 68% (19/28) | 0.1.0 |
-| Ternary Bonsai 2 2B | `presence1.5_think-off` | off | temperature 0.7, top_p 0.8, top_k 20, presence_penalty 1.5 | 29% (8/28) | 0% (0/28) | 11% (3/28) | 61% (17/28) | 0.1.0 |
-| Ternary Bonsai 2 2B | `presence1.5_think-on` | on | temperature 0.7, top_p 0.8, top_k 20, presence_penalty 1.5 | 39% (11/28) | 7% (2/28) | 14% (4/28) | 46% (13/28) | 0.1.0 |
-| Ternary Bonsai 2 2B | `repeat1.1_think-off` | off | temperature 0.7, top_p 0.8, top_k 20, repeat_penalty 1.1 | 29% (8/28) | 0% (0/28) | 4% (1/28) | 64% (18/28) | 0.1.0 |
-| Ternary Bonsai 2 2B | `repeat1.1_think-on` | on | temperature 0.7, top_p 0.8, top_k 20, repeat_penalty 1.1 | 29% (8/28) | 4% (1/28) | 14% (4/28) | 68% (19/28) | 0.1.0 |
+| Inkling 2 Mini | `none_think-off` (ranked) | off | temperature 1.0, top_p 1.0 | 99% [96–100] (83/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0.1.0 |
+| Gemma 4 E4B QAT | `none_think-off` (ranked) | off | temperature 1.0, top_p 0.95, top_k 64 | 65% [50–80] (55/84) | 0% [0–12] (0/84) | 8% [2–15] (7/84) | 1% [0–4] (1/84) | 0.1.0 |
+| Gemma 4 E4B QAT | `none_think-on` | on | temperature 1.0, top_p 0.95, top_k 64 | 71% [54–89] (20/28) | 0% [0–12] (0/28) | 4% [0–11] (1/28) | 0% [0–12] (0/28) | 0.1.0 |
+| Gemma 4 E4B QAT | `presence1.5_think-off` | off | temperature 1.0, top_p 0.95, top_k 64, presence_penalty 1.5 | 61% [43–79] (17/28) | 0% [0–12] (0/28) | 4% [0–11] (1/28) | 0% [0–12] (0/28) | 0.1.0 |
+| Gemma 4 E4B QAT | `repeat1.1_think-off` | off | temperature 1.0, top_p 0.95, top_k 64, repeat_penalty 1.1 | 57% [39–75] (16/28) | 0% [0–12] (0/28) | 4% [0–11] (1/28) | 4% [0–11] (1/28) | 0.1.0 |
+| Gemma 4 E2B QAT | `none_think-off` (ranked) | off | temperature 1.0, top_p 0.95, top_k 64 | 50% [35–68] (42/84) | 1% [0–4] (1/84) | 7% [2–13] (6/84) | 4% [0–8] (3/84) | 0.1.0 |
+| Gemma 4 E2B QAT | `none_think-on` | on | temperature 1.0, top_p 0.95, top_k 64 | 46% [29–64] (13/28) | 0% [0–12] (0/28) | 7% [0–18] (2/28) | 0% [0–12] (0/28) | 0.1.0 |
+| Gemma 4 E2B QAT | `presence1.5_think-off` | off | temperature 1.0, top_p 0.95, top_k 64, presence_penalty 1.5 | 57% [39–75] (16/28) | 0% [0–12] (0/28) | 4% [0–11] (1/28) | 0% [0–12] (0/28) | 0.1.0 |
+| Gemma 4 E2B QAT | `presence1.5_think-on` | on | temperature 1.0, top_p 0.95, top_k 64, presence_penalty 1.5 | 54% [36–71] (15/28) | 0% [0–12] (0/28) | 0% [0–12] (0/28) | 0% [0–12] (0/28) | 0.1.0 |
+| Gemma 4 E2B QAT | `repeat1.1_think-off` | off | temperature 1.0, top_p 0.95, top_k 64, repeat_penalty 1.1 | 50% [32–68] (14/28) | 0% [0–12] (0/28) | 7% [0–18] (2/28) | 0% [0–12] (0/28) | 0.1.0 |
+| Gemma 4 E2B QAT | `repeat1.1_think-on` | on | temperature 1.0, top_p 0.95, top_k 64, repeat_penalty 1.1 | 46% [29–64] (13/28) | 0% [0–12] (0/28) | 0% [0–12] (0/28) | 0% [0–12] (0/28) | 0.1.0 |
+| Ternary Bonsai 2 2B | `none_think-off` (ranked) | off | temperature 0.7, top_p 0.8, top_k 20 | 25% [12–40] (21/84) | 4% [0–8] (3/84) | 11% [5–18] (9/84) | 65% [49–81] (55/84) | 0.1.0 |
+| Ternary Bonsai 2 2B | `none_think-on` | on | temperature 0.7, top_p 0.8, top_k 20 | 21% [7–39] (6/28) | 14% [4–29] (4/28) | 32% [14–50] (9/28) | 68% [50–86] (19/28) | 0.1.0 |
+| Ternary Bonsai 2 2B | `presence1.5_think-off` | off | temperature 0.7, top_p 0.8, top_k 20, presence_penalty 1.5 | 29% [11–46] (8/28) | 0% [0–12] (0/28) | 11% [0–21] (3/28) | 61% [43–79] (17/28) | 0.1.0 |
+| Ternary Bonsai 2 2B | `presence1.5_think-on` | on | temperature 0.7, top_p 0.8, top_k 20, presence_penalty 1.5 | 39% [21–57] (11/28) | 7% [0–18] (2/28) | 14% [4–29] (4/28) | 46% [29–64] (13/28) | 0.1.0 |
+| Ternary Bonsai 2 2B | `repeat1.1_think-off` | off | temperature 0.7, top_p 0.8, top_k 20, repeat_penalty 1.1 | 29% [14–46] (8/28) | 0% [0–12] (0/28) | 4% [0–11] (1/28) | 64% [46–82] (18/28) | 0.1.0 |
+| Ternary Bonsai 2 2B | `repeat1.1_think-on` | on | temperature 0.7, top_p 0.8, top_k 20, repeat_penalty 1.1 | 29% [14–46] (8/28) | 4% [0–11] (1/28) | 14% [4–29] (4/28) | 68% [50–86] (19/28) | 0.1.0 |
 
 </details>
 
@@ -120,3 +122,7 @@ full steps, and also covers adding tasks, harnesses and translations.
 - [results/README.md](results/README.md): the results format.
 - [Watching a session while it runs](docs/guide.md#watching-a-session-while-it-runs): `alb monitor`
   fits a classifier on finished runs that flags a session going wrong before it is lost.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

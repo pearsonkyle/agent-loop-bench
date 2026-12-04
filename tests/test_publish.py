@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -251,7 +252,7 @@ def test_readme_figure_and_tables_follow_the_results(results: Path, tmp_path: Pa
     assert cli.main(["readme", str(results), "--readme", str(readme), "--figure", str(fig), "--check"]) == 0
     text, image = readme.read_text(), fig.read_text()
     assert text.startswith("# Title") and text.endswith("tail\n") and "old" not in text
-    assert "](docs/board.svg)" in text and "| =1 | STRONG | Q4_0 | 93% (39/42) |" in text
+    assert "](docs/board.svg)" in text and re.search(r"\| =1 \| STRONG \| Q4_0 \| 93% \[\d+–\d+\] \(39/42\) \|", text)
     assert "`repeat1.1_think-on` | on |" in text and "WEAK *" in text and "4 run(s), 140 attempts" in text
     assert image.startswith("<svg") and image.count("<title>") == 7 and "93%" in image and "/secret" not in image
     # a submit made inside a checkout refreshes both
@@ -349,3 +350,27 @@ def test_reasoning_length_and_exhausted_thinking_reach_the_board(tmp_path: Path)
     agg = report.summarize(off)["groups"]["all"]
     assert agg["reasoning_tokens_per_step"] is None and agg["thinking_capped"] == {"k": 0, "n": 12, "steps": 0}
 
+
+
+def test_intervals_are_shown_wherever_a_rate_is(results: Path) -> None:
+    board = _board(results)
+    m = board["entries"][0]["pass"]
+    lo, hi = round(100 * m["lo"]), round(100 * m["hi"])
+    assert lo <= round(100 * m["rate"]) <= hi
+    cell = figure._pct(m)
+    assert cell == f"{100 * m['rate']:.0f}% [{lo}–{hi}] ({m['k']}/{m['n']})"
+    assert figure._pct(None) == "–" and figure._pct({"rate": 0.5, "k": 1, "n": 2}) == "50% (1/2)"
+    text = figure.markdown(board)
+    assert "95% interval" in text
+    # every rate cell of both tables carries its interval
+    rows = [ln for ln in text.splitlines() if ln.startswith("| ") and "%" in ln]
+    assert rows and all(ln.count("% [") == ln.count("% ") for ln in rows)
+    card = publish.dataset_card(board)
+    assert cell in card and "95 % interval" in card
+
+
+def test_license_file_matches_the_package_metadata() -> None:
+    root = Path(__file__).resolve().parents[1]
+    text = (root / "LICENSE").read_text()
+    assert text.startswith("MIT License") and "Permission is hereby granted, free of charge" in text
+    assert 'license = { text = "MIT" }' in (root / "pyproject.toml").read_text()

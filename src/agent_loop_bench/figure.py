@@ -167,8 +167,7 @@ def memory_svg(board: dict) -> str | None:
     return "\n".join(out) + "\n</svg>\n"
 
 
-def _pct(m: dict | None) -> str:
-    return "–" if not m or m.get("rate") is None else f"{100 * m['rate']:.0f}% ({m['k']}/{m['n']})"
+_pct = publish.pct
 
 
 def _cell(s: str) -> str:
@@ -203,6 +202,8 @@ def markdown(board: dict, figure: str = "docs/board.svg", memory_figure: str | N
                      f"{_pct(e['coding_pass'])} | {_pct(e['trap_pass'])} | {_pct(e['stuck'])} | {_pct(e['loop'])} | "
                      f"{_pct(e['not_finished'])} |"
                      + (f" {_gb(e['memory_gb']) if e.get('memory_gb') else '–'} |" if memory else ""))
+    lines += ["", "Each cell is the share, its 95% interval in brackets, and the counts behind it. The interval comes "
+              "from resampling whole tasks; two shares whose intervals overlap are not shown to differ."]
     if any(e["provisional"] for e in entries):
         lines += ["", f"\\* provisional: fewer than {board['min_samples']} samples per task."]
     if memory and memory_figure:
