@@ -262,8 +262,15 @@ def _write_parquet(rows: list[dict], path: Path) -> None:
     pq.write_table(pa.table(arrays, names=cols), path, compression="zstd")
 
 
-def _pct(m: dict | None) -> str:
-    return "–" if not m or m.get("rate") is None else f"{100 * m['rate']:.0f}% ({m['k']}/{m['n']})"
+def pct(m: dict | None) -> str:
+    """A rate as ``65% [50–80] (55/84)``: the share, its 95 % interval, the counts behind it."""
+    if not m or m.get("rate") is None:
+        return "–"
+    ci = f" [{100 * m['lo']:.0f}–{100 * m['hi']:.0f}]" if m.get("lo") is not None and m.get("hi") is not None else ""
+    return f"{100 * m['rate']:.0f}%{ci} ({m['k']}/{m['n']})"
+
+
+_pct = pct
 
 
 def dataset_card(board: dict) -> str:
@@ -291,6 +298,10 @@ def dataset_card(board: dict) -> str:
         "`stuck` = still looping when the attempt was cut off. `any_loop` = a loop was detected at any "
         "point, recovered or not. `not_finished` = the agent did not end the attempt itself (turn cap, "
         "timeout, context overflow). Loop rates do not rank: a model that gives up at once never loops.",
+        "",
+        "Every rate comes with a 95 % interval (`*_lo`, `*_hi`; in the table below as `[low–high]`), from "
+        "resampling whole tasks, because attempts on one task are not independent. Two rates whose "
+        "intervals overlap are not shown to differ.",
         "",
         f"Entries with fewer than {board['min_samples']} samples per task are `provisional`. "
         "`loopsbench_*` records an optional, unranked result on Microsoft's LoopsBench "

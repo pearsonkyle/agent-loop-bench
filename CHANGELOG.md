@@ -3,6 +3,15 @@
 The package version follows semantic versioning. The *edition* (`results/edition.json`) is
 separate: it changes only when scores stop being comparable.
 
+## 0.5.0
+
+Edition 0.1: scores are unchanged and existing results stay valid.
+
+- The README tables and the dataset card show the 95% interval of every rate
+  (`65% [50–80] (55/84)`), the same task-resampled interval the dataset and the board already
+  carried, so a run of 28 attempts is not read as more precise than it is.
+- `LICENSE` (MIT), matching the package metadata.
+
 ## 0.4.0
 
 Edition 0.1: scores are unchanged and existing results stay valid.
