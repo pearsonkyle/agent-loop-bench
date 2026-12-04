@@ -34,7 +34,7 @@ Each cell is the share, its 95% interval in brackets, and the counts behind it. 
 
 Memory is the size of the weights plus the server's working memory at the benchmark's context window, as reported with each run.
 
-**In [`results/`](results/README.md):** 4 model(s), 18 run(s), 728 attempts. Each run records its sampling settings, server, harness and benchmark version.
+**In [`results/`](results/README.md):** 4 model(s), 19 run(s), 756 attempts. Each run records its sampling settings, server, harness and benchmark version.
 
 <details><summary>Every run, by serving settings</summary>
 
@@ -44,6 +44,7 @@ Memory is the size of the weights plus the server's working memory at the benchm
 | Gemma 4 E4B QAT | `none_think-off` (ranked) | off | temperature 1.0, top_p 0.95, top_k 64 | 65% [50–80] (55/84) | 0% [0–12] (0/84) | 8% [2–15] (7/84) | 1% [0–4] (1/84) | 0.1.0 |
 | Gemma 4 E4B QAT | `none_think-on` | on | temperature 1.0, top_p 0.95, top_k 64 | 71% [54–89] (20/28) | 0% [0–12] (0/28) | 4% [0–11] (1/28) | 0% [0–12] (0/28) | 0.1.0 |
 | Gemma 4 E4B QAT | `presence1.5_think-off` | off | temperature 1.0, top_p 0.95, top_k 64, presence_penalty 1.5 | 61% [43–79] (17/28) | 0% [0–12] (0/28) | 4% [0–11] (1/28) | 0% [0–12] (0/28) | 0.1.0 |
+| Gemma 4 E4B QAT | `presence1.5_think-on` | on | temperature 1.0, top_p 0.95, top_k 64, presence_penalty 1.5 | 57% [39–75] (16/28) | 0% [0–12] (0/28) | 4% [0–11] (1/28) | 0% [0–12] (0/28) | 0.1.0 |
 | Gemma 4 E4B QAT | `repeat1.1_think-off` | off | temperature 1.0, top_p 0.95, top_k 64, repeat_penalty 1.1 | 57% [39–75] (16/28) | 0% [0–12] (0/28) | 4% [0–11] (1/28) | 4% [0–11] (1/28) | 0.1.0 |
 | Gemma 4 E4B QAT | `repeat1.1_think-on` | on | temperature 1.0, top_p 0.95, top_k 64, repeat_penalty 1.1 | 64% [46–82] (18/28) | 0% [0–12] (0/28) | 11% [0–25] (3/28) | 4% [0–11] (1/28) | 0.1.0 |
 | Gemma 4 E2B QAT | `none_think-off` (ranked) | off | temperature 1.0, top_p 0.95, top_k 64 | 50% [35–68] (42/84) | 1% [0–4] (1/84) | 7% [2–13] (6/84) | 4% [0–8] (3/84) | 0.1.0 |
