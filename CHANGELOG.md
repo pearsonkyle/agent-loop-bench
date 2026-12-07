@@ -3,6 +3,28 @@
 The package version follows semantic versioning. The *edition* (`results/edition.json`) is
 separate: it changes only when scores stop being comparable.
 
+## 0.6.0
+
+Edition 0.1: scores are unchanged and existing results stay valid. The default run
+(`--suite fresh,traps`) executes the same 28 tasks as before; the two suites below run only when
+asked for and are not part of the edition or the board.
+
+- `--suite mcp`: 12 tasks done through the tools of a mock MCP server (an issue tracker, a
+  read-only SQL database, a documentation site). The server is part of the package
+  (`python -m agent_loop_bench.mcp_server`, standard library only) and gives the same answers every
+  time. Five tasks are loop traps in tool form: a permission error that never goes away, a search
+  that has no result, a cursor that never advances, an update refused for a stated reason, and a
+  rate limit where retrying is correct.
+- The `bare` harness offers the server's tools as `mcp__<server>__<tool>` next to its four
+  workspace tools; `openai-agents` connects through the SDK's stdio MCP client. Harnesses without
+  MCP support are reported as unsupported for these tasks (in the run log, `config.json`,
+  `summary.json` and `report.md`) and get no attempts for them.
+- `--suite repo`: 8 small multi-file repositories in Python and JavaScript where the fix needs
+  two to four files read. They need only `python3` and `node`.
+- `alb suite {traps,mcp,repo} --out DIR --check` writes a suite and verifies it: every task fails
+  as shipped and passes with its reference solution. `alb harnesses` says which harnesses can run
+  the `mcp` suite.
+
 ## 0.5.0
 
 Edition 0.1: scores are unchanged and existing results stay valid.

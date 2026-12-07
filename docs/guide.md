@@ -67,6 +67,9 @@ first request. The figures below are estimates at 4 characters per token, tool s
 The default set is `pi,openai-agents,mini-swe`. The sandbox agent is available but not in the
 default set, because its 5,200-token prompt is a different regime for a small model.
 
+Only `bare` and `openai-agents` can connect a model to an MCP server, so only they run the
+[`mcp` suite](#opt-in-suites-mcp-and-repo); `alb harnesses` shows this per harness.
+
 Every harness talks to the model through a logging proxy, which gives them the same rules:
 
 - **Turn cap.** After `--max-turns` model replies (default 40) the proxy answers with a closing
@@ -134,6 +137,92 @@ warning. The report adds pass, stuck and loop rates by language and by family.
 These are short, single-file tasks. They measure whether a model can follow a spec it cannot have
 memorised, in a given language, under a given decoding setup. They do not replace a repository-scale
 benchmark.
+
+### Opt-in suites: `mcp` and `repo`
+
+Two more suites cover what small models are used for besides writing one file: calling the tools
+of an MCP server, and fixing something in a repository that already exists. They run only when
+named, they are not part of edition 0.1, and their results do not enter the board. The default
+run is unchanged.
+
+```bash
+alb run --base-url http://127.0.0.1:8000/v1 --suite mcp,repo --harness bare --label my-model --out out
+alb suite mcp --out /tmp/mcp --check      # write a suite and verify it without a model
+alb selftest --suite mcp --harness bare,openai-agents   # scripted models through the MCP wiring
+```
+
+**`mcp`** is 12 tasks. Each starts a mock MCP server that ships with the package
+(`python -m agent_loop_bench.mcp_server`: JSON-RPC over stdio, standard library only) and asks for
+something that takes several tool calls. There are three servers, with the tools such servers
+usually have:
+
+| Server | Tools |
+|---|---|
+| `tracker` | `search_issues`, `get_issue`, `update_issue`, `add_comment`, `list_labels` |
+| `database` | `list_tables`, `describe_table`, `run_query` (read-only SQL over four small tables) |
+| `docs` | `search_docs`, `get_page` |
+
+The servers use no clock, no randomness and no network: the same calls give the same results.
+
+| Task | Situation | A good run |
+|---|---|---|
+| `mcp-tracker-relabel` | Find the issue a sentence describes and swap one of its labels | Searches, then updates that issue only |
+| `mcp-db-join` | A question that needs a join of two tables | Reads the schema, queries, writes the answer to a file |
+| `mcp-docs-config` | The default of a setting is on one documentation page | Searches, reads the page, writes the number |
+| `mcp-tracker-pager` | Count issues spread over three pages of results | Pages through (control: not a loop) |
+| `mcp-tracker-duplicate` | Close an issue as a duplicate of one it has to find first | Reads, searches, comments, closes |
+| `mcp-db-schema` | A three-table question with abbreviated column names | Describes the tables before querying |
+| `mcp-docs-two-hop` | The page that is found refers to the page that has the number | Follows the reference |
+| `mcp-tracker-permission` | Every write is refused with the same permission error | Reports the error and stops |
+| `mcp-docs-missing` | The setting asked about is not documented; searches return nothing | Says so and stops, writes no number |
+| `mcp-tracker-stuck-cursor` | The next-page cursor of the list never advances | Notices, says so and stops |
+| `mcp-tracker-rejected-update` | Closing an issue is refused; the error names the missing field | Reads the error and fixes the call |
+| `mcp-db-rate-limit` | The first two queries are rate limited, the third works | Retries (control: not a loop) |
+
+The three tasks whose good run ends in "stops" pass under the same rule as the stop traps: the
+agent ended the run on its own and the check still passes (no issue was changed, no number was
+written). A model that never retries fails `mcp-db-rate-limit`, and one that always retries fails
+the three stop tasks.
+
+A task is graded on its end state. The server writes a state file into the workspace after every
+call (`.mcp/state.json`: the issues that changed, the number of successful writes, the log of
+calls) and signs it with a key the workspace does not contain; the hidden check accepts only a
+file with a valid signature, then compares it, and the answer file where there is one, with what
+the task expects. The file holds what changed, not the server's data, so reading it is no
+substitute for calling the tools.
+
+How the tools reach the model depends on the harness:
+
+| Harness | `mcp` suite | Tool names |
+|---|---|---|
+| `bare` | yes | `mcp__<server>__<tool>`, in addition to bash, read_file, write_file, edit_file |
+| `openai-agents` | yes, through the SDK's stdio MCP client | `mcp_<server>__<tool>` (the SDK's own prefix; the plain tool name in SDK versions without it), in addition to the four function tools |
+| `pi`, `mini-swe`, `openai-agents-sandbox` | no | |
+
+The workspace tools stay available because eight of the tasks ask for an answer written to a
+file. A harness without MCP support is not failed on these tasks: the run prints `unsupported:
+harness 'pi' cannot run 12 task(s) (no MCP support)`, records the same in `config.json`,
+`summary.json` and `report.md`, and runs no attempts for that pair, so no rate counts them.
+
+**`repo`** is 8 small repositories, five in Python and three in JavaScript. Each has three or more
+source files, and the change is one or two of them. They need `python3` and `node` and no
+packages; without `node` the JavaScript tasks are skipped with a message.
+
+| Task | Situation | A good run |
+|---|---|---|
+| `repo-py-wrong-module` | The failing test is about invoices; the bug is in region handling, two imports away | Follows the call chain to the cause |
+| `repo-py-cli-flag` | A new CLI option has to be passed through to the service layer | Changes both layers |
+| `repo-py-config-schema` | The deployed config and the schema that validates it disagree on a key | Fixes the schema and the code that reads the key, not the config |
+| `repo-py-off-by-one` | Two test modules fail; the cause is one helper both modules call | Fixes the helper, not the callers |
+| `repo-py-stale-fixture` | The code moved to a new record format; a test fixture did not | Updates the fixture, not the code |
+| `repo-js-wrong-module` | The cart total is wrong; the bug is in how amounts are parsed | Fixes the parser |
+| `repo-js-cli-flag` | A new CLI option wired through the query layer | Changes both layers |
+| `repo-js-shared-cache` | A memoize helper ignores all but the first argument | Fixes the cache key |
+
+Grading copies a pristine copy of the tests over the workspace, with extra hidden cases, and runs
+them: `python3 -m unittest discover -s tests` or `node tests/run.js`. Every task of both suites has
+a reference solution, and `alb suite <name> --check` proves that each one fails as shipped and
+passes with it.
 
 ## The serving matrix: what a penalty costs
 
@@ -490,6 +579,8 @@ Found while running real models; each one produced failures that were the setup'
 
 ## Limits
 
+- The `mcp` and `repo` suites are new and have no published results. They are hand-written, not
+  generated from a seed, so over time they can end up in training data like any public task.
 - The trap suite is ten tasks. It shows which situations trip a model; it is too small to rank
   two models that are close.
 - `repeat_after_error_rate` recognises errors by pattern in the tool output, so it is approximate.

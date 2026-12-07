@@ -121,6 +121,15 @@ full steps, and also covers adding tasks, harnesses and translations.
 
 - [docs/guide.md](docs/guide.md): harnesses, tasks, what counts as a loop, reading the report,
   setup pitfalls that look like model failures, and how the leaderboard is built and published.
+- [Two opt-in suites](docs/guide.md#opt-in-suites-mcp-and-repo), not part of the leaderboard:
+  `--suite mcp` is 12 tasks done through the tools of a mock MCP server (issue tracker, SQL
+  database, documentation), five of them loop traps in tool form; `--suite repo` is 8 small
+  multi-file repositories in Python and JavaScript. The `mcp` suite runs in the `bare` and
+  `openai-agents` harnesses; `repo` runs in all of them.
+
+  ```bash
+  alb run --base-url http://127.0.0.1:8000/v1 --suite mcp,repo --harness bare --label my-model --out out
+  ```
 - [results/README.md](results/README.md): the results format.
 - [Watching a session while it runs](docs/guide.md#watching-a-session-while-it-runs): `alb monitor`
   fits a classifier on finished runs that flags a session going wrong before it is lost.

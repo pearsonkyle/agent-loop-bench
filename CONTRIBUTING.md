@@ -117,6 +117,12 @@ Open an issue first to agree on the idea.
 - **A coding task family** is a generator in `src/agent_loop_bench/fresh.py` (see `_codec`,
   `_table`, `_ledger`): invented rules drawn from the seed, a Python reference implementation and
   an input generator. Tasks are graded on stdin/stdout, so one family covers every language.
+- **An MCP task** is a spec in `_mcp_specs()` in `src/agent_loop_bench/mcp_tasks.py`: one of the mock
+  servers, a prompt, the checks on the end state and the reference tool calls. **A repository task**
+  is a spec in `_repo_specs()` in `src/agent_loop_bench/repo_tasks.py`: the files, a hidden copy of
+  the tests and the reference fix. `alb suite mcp --out /tmp/m --check` and
+  `alb suite repo --out /tmp/r --check` must pass. Both suites are opt-in and outside the edition, so
+  they can grow between editions.
 - **A private suite** needs no change here: any directory of `<id>/task.json`, `repo/`, `hidden/`,
   `solution/` runs with `--tasks-dir`. Such results cannot rank but can be submitted as profiles.
 
