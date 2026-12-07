@@ -6,6 +6,12 @@ on:
     branches: [main]
     paths: ["results/**", "src/**", ".github/workflows/publish.yml"]
   workflow_dispatch:
+    inputs:
+      visibility:
+        description: "Set the Hugging Face dataset and Space to public or private (keep = leave as is)"
+        type: choice
+        options: [keep, public, private]
+        default: keep
 permissions:
   contents: read
 concurrency:
@@ -18,6 +24,7 @@ jobs:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       HF_DATASET_REPO: ${{ vars.HF_DATASET_REPO }}
       HF_SPACE_REPO: ${{ vars.HF_SPACE_REPO }}
+      HF_VISIBILITY: ${{ inputs.visibility || 'keep' }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -37,3 +44,13 @@ jobs:
           msg="agent-loop-bench ${GITHUB_SHA::7}"
           hf upload "$HF_DATASET_REPO" board/dataset . --repo-type dataset --commit-message "$msg"
           hf upload "$HF_SPACE_REPO" board/space . --repo-type space --commit-message "$msg"
+          if [ "$HF_VISIBILITY" = public ] || [ "$HF_VISIBILITY" = private ]; then
+            python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api, private = HfApi(), os.environ["HF_VISIBILITY"] == "private"
+          for repo, kind in ((os.environ["HF_DATASET_REPO"], "dataset"), (os.environ["HF_SPACE_REPO"], "space")):
+              api.update_repo_settings(repo, private=private, repo_type=kind)
+              print(repo, kind, "private" if private else "public")
+          PY
+          fi
