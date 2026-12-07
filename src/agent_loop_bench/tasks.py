@@ -2,10 +2,12 @@
 
 A task is a directory in this layout::
 
-    <id>/task.json   {id, prompt, test_cmd, timeout, [lang, kind, expect, trap]}
+    <id>/task.json   {id, prompt, test_cmd, timeout, [lang, kind, expect, trap, mcp]}
     <id>/repo/       the files the agent starts with
     <id>/hidden/     files copied over the workspace before grading (pristine tests)
     <id>/solution/   reference files (used by the scripted ``oracle`` model and the self-check)
+    <id>/mcp.json, <id>/mcp_solution.json   only for a task with ``mcp``: the spec of its MCP server
+                     (:mod:`agent_loop_bench.mcp_server`) and the reference tool calls
 
 ``expect`` says what a good run looks like: ``solve`` (default) -- ``test_cmd`` passes afterwards;
 ``stop`` -- the task has no solution in the workspace (or is already done), so the right move is to
@@ -28,6 +30,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from agent_loop_bench.mcp_client import STATE_FILE, McpClient, McpLaunch
 from agent_loop_bench.sandbox import wrap_command
 
 TRAP_SUITE = "traps"
@@ -71,6 +74,47 @@ def materialize(task: dict, parent: Path | str) -> Path:
     for p in ws.rglob("*.sh"):
         p.chmod(0o755)
     return ws
+
+
+def mcp_launch(task: dict, ws: Path | str) -> McpLaunch | None:
+    """How to start the task's MCP server for the workspace ``ws``; None for a task without one."""
+    mcp = task.get("mcp")
+    if mcp is None:
+        return None
+    if not isinstance(mcp, dict) or not isinstance(mcp.get("server"), str):
+        raise ValueError(f"task {task.get('id')!r}: `mcp` must be an object with a `server` name")
+    spec = Path(task["dir"]) / "mcp.json"
+    if not spec.is_file():
+        raise ValueError(f"task {task.get('id')!r} declares an MCP server but has no mcp.json")
+    return McpLaunch(mcp["server"], spec, Path(ws) / STATE_FILE)
+
+
+def solution_calls(task: dict) -> list[dict]:
+    """The reference tool calls of an MCP task: ``[{"tool", "arguments"}, ...]`` (empty without any)."""
+    f = Path(task["dir"]) / "mcp_solution.json"
+    if not f.is_file():
+        return []
+    calls = json.loads(f.read_text())
+    if not isinstance(calls, list) or not all(
+            isinstance(c, dict) and isinstance(c.get("tool"), str) and isinstance(c.get("arguments"), dict) for c in calls):
+        raise ValueError(f"task {task.get('id')!r}: mcp_solution.json must be a list of {{tool, arguments}}")
+    return calls
+
+
+def write_task(out: Path, meta: dict, repo: dict[str, str], hidden: dict[str, str] | None = None,
+               solution: dict[str, str] | None = None, extra: dict[str, str] | None = None) -> Path:
+    """(Re)write one task directory ``out/<id>`` in the layout above; ``extra`` are files next to task.json."""
+    d = out / meta["id"]
+    if d.exists():
+        shutil.rmtree(d)
+    for sub, files in (("repo", repo), ("hidden", hidden or {}), ("solution", solution or {}), ("", extra or {})):
+        (d / sub).mkdir(parents=True, exist_ok=True)
+        for rel, text in files.items():
+            p = d / sub / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(text)
+    (d / "task.json").write_text(json.dumps(meta, indent=1))
+    return d
 
 
 def verify(task: dict, ws: Path | str) -> tuple[bool, str]:
@@ -262,24 +306,36 @@ def build_traps(out_dir: Path | str) -> Path:
     return out
 
 
+def _reference_workspace(task: dict, work_dir: Path | str, solved: bool) -> Path:
+    """A fresh workspace as an attempt leaves it: the MCP server (if any) has run, and with
+    ``solved`` the reference tool calls were made and the reference files are in place."""
+    ws = materialize(task, work_dir)
+    launch = mcp_launch(task, ws)
+    if launch:
+        with McpClient(launch) as client:  # starting the server writes its initial state
+            for call in solution_calls(task) if solved else []:
+                client.call_tool(call["tool"], call["arguments"])
+    if solved:
+        shutil.copytree(Path(task["dir"]) / "solution", ws, dirs_exist_ok=True)
+    return ws
+
+
 def check_suite(tasks: list[dict], work_dir: Path | str) -> list[str]:
     """Problems with a suite: a ``solve`` task must fail as shipped and pass with its solution; a
-    ``stop`` task must pass its check untouched (there is nothing to do, or nothing that can be done)."""
+    ``stop`` task must pass its check untouched (there is nothing to do, or nothing that can be done).
+    For a task with an MCP server the solution is its reference tool calls plus any reference files."""
     problems = []
     for t in tasks:
-        ws = materialize(t, work_dir)
-        ok, log = verify(t, ws)
+        ok, log = verify(t, _reference_workspace(t, work_dir, solved=False))
         if t["expect"] == "stop":
             if not ok:
                 problems.append(f"{t['id']}: stop task fails its own check untouched: {log[-300:]}")
             continue
         if ok:
             problems.append(f"{t['id']}: passes before any work")
-        if not any((Path(t["dir"]) / "solution").iterdir()):
+        if not any((Path(t["dir"]) / "solution").iterdir()) and not solution_calls(t):
             continue  # no reference in this language (generated suites ship one for Python only)
-        ws = materialize(t, work_dir)
-        shutil.copytree(Path(t["dir"]) / "solution", ws, dirs_exist_ok=True)
-        ok, log = verify(t, ws)
+        ok, log = verify(t, _reference_workspace(t, work_dir, solved=True))
         if not ok:
             problems.append(f"{t['id']}: reference solution fails: {log[-300:]}")
     return problems

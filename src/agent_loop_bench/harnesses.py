@@ -12,6 +12,13 @@ in -- a short system prompt, a handful of tools, clipped tool output:
 Each adapter is ``run(prompt, workspace, base_url, cfg) -> HarnessResult`` plus ``available()``.
 Heavy SDKs are imported inside ``run``. The base URL is the logging proxy's, which also enforces
 the turn cap, so an adapter only has to start its harness and report how it ended.
+
+A task of the ``mcp`` suite comes with an MCP server (``HarnessConfig.mcp`` says how to start it).
+``bare`` starts it, lists its tools and offers them to the model as function tools named
+``mcp__<server>__<tool>``, next to the four workspace tools, which stay: several tasks end with an
+answer written to a file. ``openai-agents`` hands the same command line to the SDK's own stdio MCP
+client. The other harnesses have no MCP support (``Harness.mcp`` is False) and the runner leaves
+those tasks out for them.
 """
 from __future__ import annotations
 
@@ -30,6 +37,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from agent_loop_bench.mcp_client import McpClient, McpError, McpLaunch
 from agent_loop_bench.sandbox import wrap_command
 from agent_loop_bench.tasks import shell_env
 
@@ -47,6 +55,7 @@ class HarnessConfig:
     context_window: int = 32768
     pi_cli: str | None = None
     pi_tools: str = "default"  # "default" (read, bash, edit, write) or "full" (+ grep, find, ls)
+    mcp: McpLaunch | None = None  # the MCP server of this attempt's task, if it has one
 
 
 @dataclass
@@ -63,6 +72,7 @@ class Harness:
     run: Callable[[str, Path, str, HarnessConfig], HarnessResult]
     available: Callable[[HarnessConfig], str | None]  # None, or why it cannot run here
     about: str = ""
+    mcp: bool = False  # can run tasks that come with an MCP server
 
 
 def run_shell(command: str, cwd: Path | str, timeout: int) -> tuple[str, int | None]:
@@ -190,6 +200,35 @@ BARE_TOOLS = [
 ]
 
 
+MCP_NOTE = (" You also have the tools of the MCP server `{server}`; their names start with `{prefix}`. "
+            "Call them like any other tool.")
+
+
+def mcp_function_tools(client: McpClient, launch: McpLaunch) -> tuple[dict[str, Callable[..., str]], list[dict]]:
+    """The tools of a running MCP server as chat-completions function tools named
+    ``mcp__<server>__<tool>``: (name -> callable returning the result text, the tool declarations).
+    The server checks the arguments against each tool's schema; a failure comes back as ``error: ...``."""
+
+    def bind(tool: str) -> Callable[..., str]:
+        def call(**arguments: object) -> str:
+            try:
+                text, is_error = client.call_tool(tool, arguments)
+            except McpError as e:
+                return f"error: {e}"
+            return clip(f"error: {text}" if is_error else text)
+        return call
+
+    impl: dict[str, Callable[..., str]] = {}
+    declared: list[dict] = []
+    for t in client.list_tools():
+        name = launch.tool_name(t["name"])
+        schema = t.get("inputSchema") if isinstance(t.get("inputSchema"), dict) else {"type": "object", "properties": {}}
+        impl[name] = bind(t["name"])
+        declared.append({"type": "function", "function": {"name": name, "description": str(t.get("description") or ""),
+                                                          "parameters": schema}})
+    return impl, declared
+
+
 def _post_chat(base_url: str, body: dict, api_key: str, timeout: float) -> dict:
     req = urllib.request.Request(f"{base_url.rstrip('/')}/chat/completions", json.dumps(body).encode(),
                                  {"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"})
@@ -198,11 +237,24 @@ def _post_chat(base_url: str, body: dict, api_key: str, timeout: float) -> dict:
 
 
 def run_bare(prompt: str, ws: Path, base_url: str, cfg: HarnessConfig) -> HarnessResult:
-    tools = workspace_tools(ws, cfg.tool_timeout)
-    msgs: list[dict] = [{"role": "system", "content": BARE_SYSTEM.format(ws=ws)}, {"role": "user", "content": prompt}]
+    with contextlib.ExitStack() as stack:  # the MCP server, if the task has one, lives as long as the loop
+        tools, declared, system = workspace_tools(ws, cfg.tool_timeout), list(BARE_TOOLS), BARE_SYSTEM.format(ws=ws)
+        if cfg.mcp is not None:
+            try:
+                mcp_impl, mcp_declared = mcp_function_tools(stack.enter_context(McpClient(cfg.mcp)), cfg.mcp)
+            except McpError as e:
+                return HarnessResult("error", f"MCP server {cfg.mcp.server!r}: {e}"[:1500])
+            tools, declared = {**tools, **mcp_impl}, declared + mcp_declared
+            system += MCP_NOTE.format(server=cfg.mcp.server, prefix=cfg.mcp.tool_name(""))
+        return _bare_loop(prompt, base_url, cfg, system, tools, declared)
+
+
+def _bare_loop(prompt: str, base_url: str, cfg: HarnessConfig, system: str, tools: dict[str, Callable[..., str]],
+               declared: list[dict]) -> HarnessResult:
+    msgs: list[dict] = [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
     for _ in range(cfg.max_turns + 2):  # the proxy's turn cap ends the run first
         try:
-            r = _post_chat(base_url, {"model": cfg.model, "messages": msgs, "tools": BARE_TOOLS,
+            r = _post_chat(base_url, {"model": cfg.model, "messages": msgs, "tools": declared,
                                       "max_tokens": cfg.max_tokens}, cfg.api_key, cfg.attempt_timeout)
         except urllib.error.HTTPError as e:
             return HarnessResult("error", f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:1500]}")
@@ -218,6 +270,8 @@ def run_bare(prompt: str, ws: Path, base_url: str, cfg: HarnessConfig) -> Harnes
             tool = tools.get(fn.get("name") or "")
             try:
                 args = json.loads(fn.get("arguments") or "{}")
+                if not isinstance(args, dict):
+                    raise TypeError("the arguments must be a JSON object")
                 out = tool(**args) if tool else f"error: unknown tool {fn.get('name')!r}"
             except (ValueError, TypeError) as e:
                 out = f"error: invalid arguments: {e}"
@@ -317,8 +371,11 @@ def _run_sdk_agent(build: Callable, prompt: str, ws: Path, base_url: str, cfg: H
     async def go():
         kwargs = {"run_config": run_config} if run_config is not None else {}
         try:
-            return await asyncio.wait_for(Runner.run(agent, prompt, max_turns=cfg.max_turns + 2, **kwargs),
-                                          timeout=cfg.attempt_timeout)
+            async with contextlib.AsyncExitStack() as stack:
+                for server in getattr(agent, "mcp_servers", None) or []:  # connected for the length of the run
+                    await stack.enter_async_context(server)
+                return await asyncio.wait_for(Runner.run(agent, prompt, max_turns=cfg.max_turns + 2, **kwargs),
+                                              timeout=cfg.attempt_timeout)
         finally:
             await client.close()  # while the loop is alive; otherwise the transport dies noisily later
 
@@ -358,8 +415,17 @@ def run_openai_agents(prompt: str, ws: Path, base_url: str, cfg: HarnessConfig) 
             """Replace one exact occurrence of `old` with `new` in a file."""
             return impl["edit_file"](path, old, new)
 
+        extra: dict = {}
+        if cfg.mcp is not None:  # the SDK's own stdio client talks to the same server `bare` starts
+            from agents.mcp import MCPServerStdio
+            argv = cfg.mcp.argv()
+            extra = {"mcp_servers": [MCPServerStdio(params={"command": argv[0], "args": argv[1:], "env": cfg.mcp.env()},
+                                                    name=cfg.mcp.server, cache_tools_list=True,
+                                                    client_session_timeout_seconds=cfg.tool_timeout)],
+                     # the SDK then names the tools mcp_<server>__<tool>; versions without the switch use the bare names
+                     "mcp_config": {"include_server_in_tool_names": True}}
         return Agent(name="Coder", instructions=SDK_INSTRUCTIONS.format(ws=ws), model=model, model_settings=settings,
-                     tools=[bash, read_file, write_file, edit_file]), None
+                     tools=[bash, read_file, write_file, edit_file], **extra), None
 
     return _run_sdk_agent(build, prompt, ws, base_url, cfg)
 
@@ -413,11 +479,12 @@ def run_mini_swe(prompt: str, ws: Path, base_url: str, cfg: HarnessConfig) -> Ha
 
 
 HARNESSES: dict[str, Harness] = {h.name: h for h in (
-    Harness("bare", run_bare, lambda cfg: None, "built-in reference loop (no dependencies)"),
+    Harness("bare", run_bare, lambda cfg: None, "built-in reference loop (no dependencies)", mcp=True),
     Harness("pi", run_pi, lambda cfg: None if _pi_command(cfg) else
             "pi CLI not found (npm i -g @mariozechner/pi-coding-agent, or set PI_CLI / --pi-cli)",
             "pi coding agent CLI"),
-    Harness("openai-agents", run_openai_agents, _sdk_available("agents"), "OpenAI Agents SDK, function tools"),
+    Harness("openai-agents", run_openai_agents, _sdk_available("agents"), "OpenAI Agents SDK, function tools",
+            mcp=True),
     Harness("openai-agents-sandbox", run_openai_agents_sandbox, _sdk_available("agents.sandbox"),
             "OpenAI Agents SDK, SandboxAgent + Shell"),
     Harness("mini-swe", run_mini_swe, _sdk_available("minisweagent"), "mini-swe-agent, bash only"),
