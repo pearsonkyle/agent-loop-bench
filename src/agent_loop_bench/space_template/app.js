@@ -151,9 +151,8 @@ const COLUMNS = [
   { key: "stuck", label: "c_stuck", dir: "↓", get: (e) => e.stuck.rate, asc: true, cell: (e) => meter(e.stuck, true) },
   { key: "loop", label: "c_loop", dir: "↓", get: (e) => e.loop.rate, asc: true, cell: (e) => meter(e.loop, true) },
   { key: "nf", label: "c_nf", dir: "↓", get: (e) => e.not_finished.rate, asc: true, cell: (e) => meter(e.not_finished, true) },
-  { key: "steps", label: "c_steps", get: (e) => e.steps_median, asc: true, cell: (e) => num(e.steps_median) },
-  { key: "secs", label: "c_secs", get: (e) => e.seconds_mean, asc: true, cell: (e) => num(e.seconds_mean) },
-  { key: "lb", label: "c_lb", get: (e) => e.loopsbench?.resolved ?? -1, cell: (e) => h("span", { class: "muted", text: loopsbenchText(e.loopsbench) }) },
+  { key: "lb", label: "c_lb", get: (e) => e.loopsbench?.resolved ?? -1, cell: (e) => h("span", { class: "muted", text: loopsbenchText(e.loopsbench) }),
+    when: (entries) => entries.some((e) => e.loopsbench && e.loopsbench.status !== "not_run") },
 ];
 
 function smallTable(headers, rows) {
@@ -207,12 +206,14 @@ function detail(e, minSamples) {
 const view = { sort: { key: "rank", asc: true }, open: new Set() };
 function renderTable(data) {
   const table = document.getElementById("board");
-  const col = COLUMNS.find((c) => c.key === view.sort.key);
+  // a column with `when` is shown only if some entry has a value for it
+  const columns = COLUMNS.filter((c) => !c.when || c.when(data.entries));
+  const col = columns.find((c) => c.key === view.sort.key);
   const rows = [...data.entries].sort((a, b) => {
     const x = col.get(a), y = col.get(b);
     return (x < y ? -1 : x > y ? 1 : a.rank - b.rank) * (view.sort.asc ? 1 : -1);
   });
-  const head = h("thead", {}, h("tr", {}, COLUMNS.map((c) => {
+  const head = h("thead", {}, h("tr", {}, columns.map((c) => {
     const btn = h("button", { type: "button", title: c.dir ? t(c.dir === "↑" ? "up" : "down") : null },
       t(c.label), c.dir ? h("span", { class: "dir", "aria-hidden": "true", text: c.dir }) : null);
     btn.addEventListener("click", () => {
@@ -224,7 +225,7 @@ function renderTable(data) {
   const body = h("tbody", {});
   for (const e of rows) {
     const tr = h("tr", { class: "row", tabindex: 0, "aria-expanded": view.open.has(e.id) ? "true" : "false" },
-      COLUMNS.map((c) => {
+      columns.map((c) => {
         if (c.key === "name") return h("td", { class: "model" }, h("strong", { translate: "no", text: e.name }), chips(e));
         if (c.key === "rank") return h("td", { text: `#${e.rank}${e.tied ? " =" : ""}` });
         return h("td", {}, c.cell(e));
@@ -233,7 +234,7 @@ function renderTable(data) {
     tr.addEventListener("click", toggle);
     tr.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(); } });
     body.append(tr);
-    if (view.open.has(e.id)) body.append(h("tr", { class: "detail" }, h("td", { colspan: COLUMNS.length }, detail(e, data.min_samples))));
+    if (view.open.has(e.id)) body.append(h("tr", { class: "detail" }, h("td", { colspan: columns.length }, detail(e, data.min_samples))));
   }
   table.replaceChildren(head, body);
 }
