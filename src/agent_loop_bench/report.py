@@ -197,6 +197,9 @@ def markdown(summary: dict) -> str:
             lines += ["", f"| {title} (fresh suite) | n | pass | stuck | loop |", "|---|---|---|---|---|"]
             lines += [f"| {k} | {v['n']} | {_pct(v['pass'], False)} | {_pct(v['stuck'], False)} | "
                       f"{_pct(v['loop'], False)} |" for k, v in rows.items()]
+    for u in summary.get("unsupported") or []:
+        lines += ["", f"Not run: harness `{u['harness']}` cannot run {len(u['tasks'])} of the selected tasks "
+                      f"({u['reason']}). They have no attempts and count in no rate above."]
     return "\n".join(lines) + "\n"
 
 

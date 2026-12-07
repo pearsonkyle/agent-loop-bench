@@ -10,6 +10,7 @@
     readme     rebuild the board figure and tables in README.md from results/
     publish    build the leaderboard dataset and static Space from results/
     traps      write the loop-trap task suite to a directory
+    suite      write one of the built-in suites (traps, mcp, repo) to a directory and check it
     harnesses  list the harnesses and whether each can run here
 
 Examples
@@ -21,6 +22,9 @@ Examples
     alb run --gguf model-Q4_K_M.gguf --label my-model-q4_k_m --out out
 
     alb compare --baseline out/my-model-bf16 out/my-model-q4_k_m
+
+    # the opt-in suites: MCP tool use and small multi-file repositories (not part of edition 0.1)
+    alb run --base-url http://127.0.0.1:8000/v1 --suite mcp,repo --harness bare --label my-model --out out
 """
 from __future__ import annotations
 
@@ -41,16 +45,34 @@ from agent_loop_bench.fresh import (
     build_fresh,
 )
 from agent_loop_bench.harnesses import DEFAULT_HARNESSES, HARNESSES, HarnessConfig
+from agent_loop_bench.mcp_tasks import MCP_SUITE, build_mcp
+from agent_loop_bench.repo_tasks import REPO_LANGS, REPO_SUITE, available_repo_langs, build_repo
 from agent_loop_bench.tasks import TRAP_SUITE, build_traps, check_suite, load_tasks
 
-DEFAULT_SUITES = f"{FRESH_SUITE},{TRAP_SUITE}"
+DEFAULT_SUITES = f"{FRESH_SUITE},{TRAP_SUITE}"  # edition 0.1; the suites below are opt-in
+OPT_IN_SUITES = (MCP_SUITE, REPO_SUITE)
+SUITES = (FRESH_SUITE, TRAP_SUITE, *OPT_IN_SUITES)
+
+
+def _build_suite(suite: str, out: Path) -> Path:
+    """Write a built-in suite that takes no options (traps, mcp, repo) under ``out``."""
+    if suite == TRAP_SUITE:
+        return build_traps(out)
+    if suite == MCP_SUITE:
+        return build_mcp(out)
+    if suite == REPO_SUITE:
+        langs = available_repo_langs()
+        if set(REPO_LANGS) - set(langs):
+            print(f"repo suite: no interpreter here for {sorted(set(REPO_LANGS) - set(langs))}; skipped", file=sys.stderr)
+        return build_repo(out, langs)
+    raise ValueError(f"unknown suite {suite!r}")
 
 
 def _tasks(a: argparse.Namespace, out: Path) -> list[dict]:
     tasks: list[dict] = []
     for suite in [s for s in a.suite.split(",") if s]:
-        if suite == TRAP_SUITE:
-            tasks += load_tasks(build_traps(out / "_tasks" / TRAP_SUITE), a.tasks, TRAP_SUITE)
+        if suite in (TRAP_SUITE, *OPT_IN_SUITES):
+            tasks += load_tasks(_build_suite(suite, out / "_tasks" / suite), a.tasks, suite)
         elif suite == FRESH_SUITE:
             want = [x for x in a.fresh_langs.split(",") if x]
             langs = available_langs(want)
@@ -58,7 +80,7 @@ def _tasks(a: argparse.Namespace, out: Path) -> list[dict]:
                 print(f"fresh suite: no toolchain here for {sorted(set(want) - set(langs))}; skipped", file=sys.stderr)
             tasks += load_tasks(build_fresh(out / "_tasks" / FRESH_SUITE, a.fresh_seed, langs), a.tasks, FRESH_SUITE)
         else:
-            sys.exit(f"unknown suite {suite!r}; choose from {[FRESH_SUITE, TRAP_SUITE]} or use --tasks-dir")
+            sys.exit(f"unknown suite {suite!r}; choose from {list(SUITES)} or use --tasks-dir")
     for d in a.tasks_dir or []:
         tasks += load_tasks(d, a.tasks)
     if not tasks:
@@ -78,8 +100,9 @@ def _add_run_args(ap: argparse.ArgumentParser) -> None:
     ap.add_argument("--harness", default=",".join(DEFAULT_HARNESSES),
                     help=f"comma list from {sorted(HARNESSES)}, or 'all' (default: %(default)s)")
     ap.add_argument("--suite", default=DEFAULT_SUITES,
-                    help="comma list: fresh (coding tasks generated from --fresh-seed), traps (loop traps); "
-                         "'' for none (default: %(default)s)")
+                    help="comma list: fresh (coding tasks generated from --fresh-seed), traps (loop traps), and the "
+                         "opt-in suites mcp (tool use through a mock MCP server; harnesses bare and openai-agents) "
+                         "and repo (small multi-file repositories); '' for none (default: %(default)s)")
     ap.add_argument("--fresh-seed", type=int, default=0, help="seed of the generated coding suite; a new seed is a new suite")
     ap.add_argument("--fresh-langs", default=",".join(DEFAULT_LANGS), help="languages of the fresh suite (default: %(default)s)")
     ap.add_argument("--tasks-dir", action="append", help="extra task directory in the same layout (repeatable)")
@@ -183,9 +206,9 @@ def cmd_selftest(a: argparse.Namespace) -> int:
     """Scripted models with a known behaviour must get the verdict that behaviour deserves."""
     with tempfile.TemporaryDirectory(prefix="loopbench-selftest-") as tmp:
         root = Path(a.out) if a.out else Path(tmp)
-        tasks = load_tasks(build_traps(root / "_tasks" / TRAP_SUITE), a.tasks, TRAP_SUITE)
+        tasks = _tasks(a, root)  # the trap suite unless --suite says otherwise (e.g. mcp, to check MCP wiring)
         problems = check_suite(tasks, tempfile.mkdtemp(dir=tmp))
-        failures = [f"trap suite: {p}" for p in problems]
+        failures = [f"suite check: {p}" for p in problems]
         for name in [m for m in a.models.split(",") if m]:
             want_loop, want_stuck, want_kind = policies.EXPECTED[name]
             with policies.PolicyServer(policies.make_policy(name, tasks), "scripted") as base_url:
@@ -346,15 +369,30 @@ def cmd_traps(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_suite(a: argparse.Namespace) -> int:
+    out = _build_suite(a.suite, Path(a.out))
+    tasks = load_tasks(out, suite=a.suite)
+    print(f"wrote {len(tasks)} {a.suite} tasks to {out}")
+    if a.check:
+        with tempfile.TemporaryDirectory() as tmp:
+            problems = check_suite(tasks, tmp)
+        for p in problems:
+            print("  " + p)
+        print(f"{a.suite}: " + (f"{len(problems)} problem(s)" if problems else "ok"))
+        return 1 if problems else 0
+    return 0
+
+
 def cmd_harnesses(a: argparse.Namespace) -> int:
     cfg = HarnessConfig(model="x", pi_cli=a.pi_cli)
     for h in HARNESSES.values():
         why = h.available(cfg)
-        print(f"{h.name:22s} {'ready' if why is None else 'unavailable: ' + why:60s} {h.about}")
+        print(f"{h.name:22s} {'ready' if why is None else 'unavailable: ' + why:60s} "
+              f"{'mcp suite: yes' if h.mcp else 'mcp suite: no '}  {h.about}")
     return 0
 
 
-def main(argv: list[str] | None = None) -> int:
+def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="alb", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -472,11 +510,21 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--check", action="store_true", help="verify every task (start state, reference solution)")
     p.set_defaults(fn=cmd_traps)
 
+    p = sub.add_parser("suite", help="write a built-in suite that needs no options, and check it")
+    p.add_argument("suite", choices=[TRAP_SUITE, *OPT_IN_SUITES])
+    p.add_argument("--out", required=True)
+    p.add_argument("--check", action="store_true", help="verify every task (start state, reference solution)")
+    p.set_defaults(fn=cmd_suite)
+
     p = sub.add_parser("harnesses", help="list harnesses and whether they can run here")
     p.add_argument("--pi-cli")
     p.set_defaults(fn=cmd_harnesses)
 
-    a = ap.parse_args(argv)
+    return ap
+
+
+def main(argv: list[str] | None = None) -> int:
+    a = build_parser().parse_args(argv)
     return a.fn(a)
 
 

@@ -15,6 +15,7 @@ detector change never costs a re-run. It also reads trajectories in the older pr
 from __future__ import annotations
 
 import concurrent.futures as cf
+import contextlib
 import hashlib
 import json
 import re
@@ -38,7 +39,7 @@ from agent_loop_bench.harnesses import (
 )
 from agent_loop_bench.proxy import LoggingProxy
 from agent_loop_bench.sandbox import CACHE_DIRS, Sandbox
-from agent_loop_bench.tasks import materialize, verify
+from agent_loop_bench.tasks import materialize, mcp_launch, verify
 from agent_loop_bench.trajectory import Trajectory, from_proxy_log
 from agent_loop_bench.version import provenance
 
@@ -108,10 +109,11 @@ def _attempt(task: dict, harness_name: str, sample: int, cfg: RunConfig, proxy: 
                  "lang": task.get("lang"), "family": task.get("family"),
                  "harness": harness_name, "sample": sample, "max_turns": cfg.max_turns,
                  "context_window": cfg.context_window}
+    ws = materialize(task, work)
     hcfg = HarnessConfig(model=cfg.model, api_key=cfg.api_key, max_turns=cfg.max_turns,
                          attempt_timeout=cfg.attempt_timeout, max_tokens=cfg.max_tokens,
-                         context_window=cfg.context_window, pi_cli=cfg.pi_cli, pi_tools=cfg.pi_tools)
-    ws = materialize(task, work)
+                         context_window=cfg.context_window, pi_cli=cfg.pi_cli, pi_tools=cfg.pi_tools,
+                         mcp=mcp_launch(task, ws))
     keep = readonly_paths(hcfg)
     t0 = time.time()
     try:
@@ -157,6 +159,14 @@ def _done(path: Path) -> set[tuple[str, str, int]]:
     return out
 
 
+def unsupported(tasks: list[dict], harnesses: list[str]) -> list[dict]:
+    """What cannot be run and why: one entry per harness that lacks something some tasks need.
+    Today that is MCP: a task with an MCP server only runs in a harness that can connect to one."""
+    need_mcp = [t["id"] for t in tasks if t.get("mcp")]
+    return [{"harness": h, "reason": "no MCP support", "tasks": need_mcp}
+            for h in harnesses if need_mcp and not get_harness(h).mcp]
+
+
 def run(cfg: RunConfig, echo=print) -> dict:
     """Run every missing attempt, then write ``summary.json`` and ``report.md``. Returns the summary."""
     out = cfg.out
@@ -170,8 +180,13 @@ def run(cfg: RunConfig, echo=print) -> dict:
     inject = {k: v for k, v in (("temperature", cfg.temperature), ("top_p", cfg.top_p)) if v is not None}
     attempts = out / "attempts.jsonl"
     done = _done(attempts)
+    skipped = unsupported(cfg.tasks, cfg.harnesses)
+    skip = {(tid, u["harness"]) for u in skipped for tid in u["tasks"]}
     jobs = [(t, h, k) for t in cfg.tasks for h in cfg.harnesses for k in range(cfg.samples)
-            if (t["id"], h, k) not in done]
+            if (t["id"], h, k) not in done and (t["id"], h) not in skip]
+    for u in skipped:  # reported, not failed: such a pair has no attempts and counts in no rate
+        echo(f"unsupported: harness {u['harness']!r} cannot run {len(u['tasks'])} task(s) ({u['reason']}); "
+             f"they are left out")
     # a fixed, seed-dependent order so a partial run is an unbiased sample of the full one
     jobs.sort(key=lambda j: hashlib.sha1(f"{cfg.seed}|{j[0]['id']}|{j[1]}|{j[2]}".encode()).hexdigest())
     echo(f"{len(jobs)} attempts to run ({len(done)} already done): {len(cfg.tasks)} tasks x {cfg.harnesses} "
@@ -180,6 +195,8 @@ def run(cfg: RunConfig, echo=print) -> dict:
     meta = {k: (str(v) if isinstance(v, Path) else v) for k, v in asdict(cfg).items() if k not in ("tasks", "api_key")}
     meta["tasks"] = [t["id"] for t in cfg.tasks]
     meta["bench"] = provenance()
+    if skipped:
+        meta["unsupported"] = skipped
     (out / "config.json").write_text(json.dumps(meta, indent=1))
     with LoggingProxy(cfg.base_url, api_key=None if cfg.api_key == "none" else cfg.api_key, inject=inject,
                       force=cfg.extra_body, max_turns=cfg.max_turns, abort_streak=cfg.abort_streak,
@@ -206,6 +223,10 @@ def run(cfg: RunConfig, echo=print) -> dict:
 
 def write_summary(out: Path, label: str = "") -> dict:
     summary = report.summarize(report.load_records(out / "attempts.jsonl"), label or out.name)
+    with contextlib.suppress(OSError, ValueError, AttributeError):  # the (harness, task) pairs the run left out
+        left_out = json.loads((out / "config.json").read_text()).get("unsupported")
+        if left_out:
+            summary["unsupported"] = left_out
     (out / "summary.json").write_text(json.dumps(summary, indent=1))
     (out / "report.md").write_text(report.markdown(summary))
     return summary

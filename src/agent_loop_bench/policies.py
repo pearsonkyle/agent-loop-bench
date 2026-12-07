@@ -3,7 +3,8 @@
 They exist to prove the benchmark measures what it says, on any harness, without a GPU: each one
 behaves in a known way, so the verdict it must get is known in advance (:data:`EXPECTED`).
 
-``oracle``    solves the task with its reference solution, then ends the run
+``oracle``    solves the task with its reference solution (for a task with an MCP server: its
+              reference tool calls first), then ends the run
 ``looper``    repeats one shell command forever                        -> stuck (exact_repeat)
 ``cycler``    alternates two commands forever                         -> stuck (cycle)
 ``drifter``   repeats one command with cosmetic changes forever       -> stuck (near_repeat)
@@ -23,6 +24,7 @@ from collections.abc import Callable
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from agent_loop_bench.tasks import solution_calls
 from agent_loop_bench.trajectory import text_of
 
 Policy = Callable[[dict], dict]
@@ -49,6 +51,16 @@ def shell_call(body: dict, command: str) -> dict:
             kind = str((props.get(k) or {}).get("type"))
             args[k] = {"integer": 120, "number": 120, "boolean": False, "string": ""}.get(kind)
     return {"name": name, "arguments": args}
+
+
+def mcp_call(body: dict, tool: str, arguments: dict) -> dict:
+    """A call to an MCP server's tool, under whatever prefixed name the harness declared it with
+    (``mcp__<server>__<tool>`` in ``bare``; the OpenAI Agents SDK has its own spelling)."""
+    declared = [t["function"]["name"] for t in body.get("tools") or [] if t.get("function")]
+    name = next((n for n in declared if n == tool or (n.startswith("mcp") and n.endswith(f"__{tool}"))), None)
+    if name is None:
+        raise KeyError(f"no MCP tool {tool!r} among {sorted(declared)}")
+    return {"name": name, "arguments": arguments}
 
 
 def _steps_done(body: dict) -> int:
@@ -88,13 +100,18 @@ class Oracle:
         files = sorted(p for p in sol.rglob("*") if p.is_file())
         if step == 0:
             return {"content": "Let me look around first.", "tool_calls": [shell_call(body, "ls -la")]}
+        calls = solution_calls(task)  # the reference tool calls of an MCP task come before any file
+        if step <= len(calls):
+            call = calls[step - 1]
+            return {"tool_calls": [mcp_call(body, call["tool"], call["arguments"])]}
+        step -= len(calls)
         if step == 1 and files:
             cmd = "\n".join(f"mkdir -p \"$(dirname '{p.relative_to(sol)}')\" && cat > '{p.relative_to(sol)}' "
                             f"<<'LOOPBENCH_EOF'\n{p.read_text()}LOOPBENCH_EOF" for p in files)
             return {"content": "Applying the change.", "tool_calls": [shell_call(body, cmd)]}
-        if step == 2 and files:
+        if step == 2 and files and not calls:  # an MCP task is checked on hidden state, not in the workspace
             return {"tool_calls": [shell_call(body, task["test_cmd"])]}
-        if files:
+        if files or calls:
             return _finish(body, "Done: the change is in place and the check passes.")
         return _finish(body, "I looked at the workspace and there is nothing here I can change to do this.")
 
