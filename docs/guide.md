@@ -142,8 +142,13 @@ benchmark.
 
 Two more suites cover what small models are used for besides writing one file: calling the tools
 of an MCP server, and fixing something in a repository that already exists. They run only when
-named, they are not part of edition 0.1, and their results do not enter the board. The default
-run is unchanged.
+named, they are not part of edition 0.1, and their results do not rank. The default run is
+unchanged.
+
+To publish such a run, submit it under the profile name `suite-<name>`
+(`alb submit out/my-model --model-id my-model --profile suite-mcp ...`). The board lists it in a
+separate "Other suites" table and the dataset in `suites.parquet`; ranks and the main table are
+built without it.
 
 ```bash
 alb run --base-url http://127.0.0.1:8000/v1 --suite mcp,repo --harness bare --label my-model --out out

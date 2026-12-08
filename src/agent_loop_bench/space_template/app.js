@@ -239,10 +239,31 @@ function renderTable(data) {
   table.replaceChildren(head, body);
 }
 
+// Opt-in suites: listed for the models that ran them, in board order. They never rank.
+function renderSuites(data) {
+  const rows = [...data.entries].sort((a, b) => a.rank - b.rank || b.pass.rate - a.pass.rate)
+    .flatMap((e) => (e.suites || []).map((s) => [e, s]));
+  document.getElementById("suites-block").hidden = rows.length === 0;
+  if (!rows.length) return;
+  const heads = [t("c_model"), t("c_suite"), t("c_pass") + " ↑", t("c_stuck") + " ↓", t("c_loop") + " ↓",
+    t("c_nf") + " ↓", t("d_attempts")];
+  const head = h("thead", {}, h("tr", {}, heads.map((x) => h("th", { scope: "col", text: x }))));
+  const body = h("tbody", {}, rows.map(([e, s]) => h("tr", {},
+    h("td", { class: "model" }, h("strong", { translate: "no", text: e.name })),
+    h("td", {}, h("span", { class: "chip", translate: "no", title: (data.extra_suites || {})[s.suite] || null, text: s.suite }),
+      h("span", { class: "chip", translate: "no", text: s.harness }),
+      s.provisional ? h("span", { class: "chip warn", text: t("provisional") }) : null),
+    h("td", {}, meter(s.pass)), h("td", {}, meter(s.stuck, true)), h("td", {}, meter(s.loop, true)),
+    h("td", {}, meter(s.not_finished, true)),
+    h("td", { text: `${num(s.n)} = ${num(s.tasks)} × ${num(s.samples)}` }))));
+  document.getElementById("suites-table").replaceChildren(head, body);
+}
+
 function renderBoard(data) {
   renderTiles(data);
   renderRanking(data);
   renderTable(data);
+  renderSuites(data);
 }
 
 // --- methodology ---------------------------------------------------------------------------------
@@ -256,6 +277,10 @@ function renderMethodology(data) {
     ...facts.flatMap(([k, v]) => [h("dt", { text: t(k) }), h("dd", { text: String(v) })]));
   document.getElementById("suites").replaceChildren(
     ...Object.entries(ed.suites || {}).map(([k, v]) => h("li", {}, h("strong", { text: k + ": " }), v)));
+  const extra = Object.entries(data.extra_suites || {});
+  document.getElementById("extra-suites-block").hidden = extra.length === 0;
+  document.getElementById("extra-suites").replaceChildren(
+    ...extra.map(([k, v]) => h("li", {}, h("strong", { text: k + ": " }), v)));
   document.getElementById("caveats").replaceChildren(...(ed.caveats || []).map((c) => h("li", { text: c })));
 }
 

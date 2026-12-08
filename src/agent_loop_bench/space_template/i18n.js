@@ -11,6 +11,8 @@ window.I18N = {
     h_rank: "Ranking", rank_sub: "Each bar is every attempt of one model. Green is what counts: the task was solved.",
     passed: "solved", wrong: "stopped, wrong result", cut_off: "ran out of turns or time", stuck: "stuck in a loop",
     h_all: "All results", all_sub: "Select a row for per-task results and other serving settings.",
+    h_suites: "Other suites", suites_sub: "Opt-in task sets outside the edition. They do not affect the ranking.",
+    c_suite: "Suite", m_extra: "Other suites (not ranked)",
     c_rank: "Rank", c_model: "Model", c_pass: "Pass", c_coding: "Coding", c_traps: "Traps", c_stuck: "Stuck",
     c_loop: "Any loop", c_nf: "Not finished", c_lb: "LoopsBench",
     up: "↑ higher is better", down: "↓ lower is better",

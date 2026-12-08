@@ -30,6 +30,14 @@ TEMPLATE_DIR = Path(__file__).parent / "space_template"
 _ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,95}")
 _PROFILE = re.compile(r"(?P<penalty>.+)_think-(?P<thinking>on|off|default)")
 _RATE_KEYS = ("pass", "stuck", "loop", "not_finished")
+SUITE_PREFIX = submit.SUITE_PREFIX
+#: opt-in suites: run only when asked for, shown beside the board, never ranked
+EXTRA_SUITES = {
+    "mcp": "12 tasks done through the tools of a mock MCP server (issue tracker, read-only SQL "
+           "database, documentation site); five are loop traps in tool form",
+    "repo": "8 small multi-file repositories in Python and JavaScript where the fix needs two to "
+            "four files read",
+}
 
 
 def _rate(agg: dict, key: str) -> dict:
@@ -97,8 +105,16 @@ def _thinking(profile: str, sampling: dict) -> bool | None:
     return {"on": True, "off": False}.get(m["thinking"]) if m else None
 
 
+def _suite_run(name: str, cell: dict, how: dict, recs: list[dict]) -> dict:
+    """One opt-in suite run of a model: the same rates as a board row, with how it was run."""
+    return {"suite": name, "harness": ",".join(sorted({r["harness"] for r in recs})),
+            "provisional": cell["samples"] < MIN_SAMPLES,
+            **{k: cell[k] for k in (*_RATE_KEYS, "n", "tasks", "samples", "outcomes", "endings")}, **how}
+
+
 def _entry(model: dict, run: Path) -> tuple[dict, list[dict]]:
     profiles = []
+    suites = []
     ranked: dict | None = None
     ranked_recs: list[dict] = []
     for d in sorted(p for p in run.iterdir() if (p / "attempts.jsonl").is_file()):
@@ -113,6 +129,9 @@ def _entry(model: dict, run: Path) -> tuple[dict, list[dict]]:
         how = {k: manifest.get(k) for k in ("bench", "server", "harness_version", "hardware", "sampling",
                                              "limits", "submitter", "submitted")}
         how["memory_gb"] = round(sum(manifest["memory"].values()), 2) if manifest.get("memory") else None
+        if d.name.startswith(SUITE_PREFIX):
+            suites.append(_suite_run(d.name.removeprefix(SUITE_PREFIX), cell, how, recs))
+            continue
         profiles.append({"profile": d.name, "penalty": m["penalty"] if m else d.name,
                          "thinking": _thinking(d.name, manifest.get("sampling") or {}), "default": is_default,
                          **how, **cell})
@@ -126,7 +145,7 @@ def _entry(model: dict, run: Path) -> tuple[dict, list[dict]]:
              **{k: model.get(k) for k in MODEL_FIELDS}, "profile": model["profile"],
              "harness": ",".join(sorted({r["harness"] for r in ranked_recs})),
              "provisional": ranked["samples"] < MIN_SAMPLES, **ranked, "profiles": profiles,
-             "loopsbench": model["loopsbench"]}
+             "loopsbench": model["loopsbench"], "suites": suites}
     return entry, ranked_recs
 
 
@@ -165,8 +184,10 @@ def build_board(results: Path | str, generated: str | None = None) -> dict:
         recs[entry["id"]] = ranked_recs
     _assign_ranks(entries, recs)
     generated = generated or dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    present = sorted({s["suite"] for e in entries for s in e["suites"]})
     return {"name": BOARD_NAME, "generated_utc": generated, "edition": load_json(results / submit.EDITION_FILE),
-            "min_samples": MIN_SAMPLES, "entries": entries}
+            "min_samples": MIN_SAMPLES, "entries": entries,
+            "extra_suites": {name: EXTRA_SUITES.get(name, "") for name in present}}
 
 
 def _how(x: dict) -> dict:
@@ -231,6 +252,16 @@ def profile_rows(board: dict) -> list[dict]:
             for e in board["entries"] for p in e["profiles"]]
 
 
+def suite_rows(board: dict) -> list[dict]:
+    """Opt-in suite runs, one row per model and suite. They are not ranked."""
+    return [{"model": e["name"], "model_id": e["id"], "suite": s["suite"], "harness": s["harness"],
+             "provisional": s["provisional"], "attempts": s["n"], "tasks": s["tasks"], "samples": s["samples"],
+             **_flat_rate("pass", s["pass"]), **_flat_rate("stuck", s["stuck"]),
+             **_flat_rate("any_loop", s["loop"]), **_flat_rate("not_finished", s["not_finished"]),
+             **{f"outcome_{k}": s["outcomes"][k] for k in OUTCOMES}, "quant": e["quant"], **_how(s)}
+            for e in board["entries"] for s in e["suites"]]
+
+
 def _flat_reasoning(cell: dict) -> dict:
     cap = cell.get("thinking_capped") or {}
     return {"reasoning_tokens_per_step": cell.get("reasoning_tokens_per_step"),
@@ -275,6 +306,7 @@ _pct = pct
 
 def dataset_card(board: dict) -> str:
     ed = board["edition"]
+    extra = suite_rows(board)
     lines = [
         "---", f"pretty_name: {BOARD_NAME}", "license: cc-by-4.0",
         "tags:", "- benchmark", "- leaderboard", "- agents", "- small-models", "- quantization",
@@ -283,6 +315,8 @@ def dataset_card(board: dict) -> str:
         "  default: true",
         "- config_name: tasks", "  data_files:", "  - split: test", "    path: tasks.parquet",
         "- config_name: profiles", "  data_files:", "  - split: test", "    path: profiles.parquet",
+        *(["- config_name: suites", "  data_files:", "  - split: test", "    path: suites.parquet"]
+          if extra else []),
         "---", "", f"# {BOARD_NAME}", "",
         f"How often small open models, quantized or not, finish agentic coding work instead of looping "
         f"or stalling inside a real agent harness ({ed.get('label', ed.get('id', ''))}).", "",
@@ -314,6 +348,16 @@ def dataset_card(board: dict) -> str:
         name = e["name"] + (" (provisional)" if e["provisional"] else "")
         lines.append(f"| {mark}{e['rank']} | {name} | {_pct(e['pass'])} | {_pct(e['coding_pass'])} | "
                      f"{_pct(e['trap_pass'])} | {_pct(e['stuck'])} | {_pct(e['loop'])} | {_pct(e['not_finished'])} |")
+    if extra:
+        lines += ["", "## Other suites (not ranked)", "",
+                  "`suites`: opt-in suites that are not part of the edition and do not affect ranks. "
+                  f"Fewer than {board['min_samples']} samples per task is provisional.", ""]
+        lines += [f"- `{name}`: {text}" for name, text in board["extra_suites"].items() if text]
+        lines += ["", "| Model | Suite | Harness | Samples | Pass | Stuck | Any loop | Not finished |",
+                  "|---|---|---|---|---|---|---|---|"]
+        for e in board["entries"]:
+            lines += [f"| {e['name']} | {s['suite']} | {s['harness']} | {s['samples']} | {_pct(s['pass'])} | "
+                      f"{_pct(s['stuck'])} | {_pct(s['loop'])} | {_pct(s['not_finished'])} |" for s in e["suites"]]
     lines += ["", f"Generated {board['generated_utc']}.", ""]
     return "\n".join(lines)
 
@@ -334,6 +378,8 @@ def write_dataset(board: dict, out: Path | str) -> Path:
     _write_parquet(leaderboard_rows(board), out / "leaderboard.parquet")
     _write_parquet(task_rows(board), out / "tasks.parquet")
     _write_parquet(profile_rows(board), out / "profiles.parquet")
+    if suite_rows(board):
+        _write_parquet(suite_rows(board), out / "suites.parquet")
     (out / "README.md").write_text(dataset_card(board))
     (out / "eval.yaml").write_text(eval_yaml())
     return out

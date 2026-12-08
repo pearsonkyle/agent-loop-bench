@@ -29,6 +29,7 @@ from agent_loop_bench import report
 SCHEMA = 1
 EDITION_FILE = "edition.json"
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._=-]{0,95}")
+SUITE_PREFIX = "suite-"  # results/<model>/suite-<name>: an opt-in suite run, never ranked
 LIMIT_KEYS = ("max_turns", "max_tokens", "context_window", "attempt_timeout")
 PRIVATE_KEYS = ("model", "label", "harness_detail")  # local path, local label, harness stderr
 REQUIRED_RUN = ("schema", "bench", "harness", "harness_version", "server", "sampling", "limits", "samples",
@@ -210,6 +211,8 @@ def validate(results: Path | str) -> list[str]:
         if model["id"] != d.name:
             out.append(f"{d.name}/model.json: id {model['id']!r} must equal the directory name")
         runs = sorted(p for p in d.iterdir() if p.is_dir())
+        if model["profile"].startswith(SUITE_PREFIX):
+            out.append(f"{d.name}: {model['profile']!r} is an opt-in suite run and cannot be the ranked profile")
         if model["profile"] not in [p.name for p in runs]:
             out.append(f"{d.name}: ranked profile {model['profile']!r} has no directory")
         for run in runs:

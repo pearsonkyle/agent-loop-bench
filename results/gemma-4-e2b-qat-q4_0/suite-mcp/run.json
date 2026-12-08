@@ -1,0 +1,46 @@
+{
+ "bench": {
+  "commit": "ac9d34ec9a0e064626372d88ead5b3bf99e316f1",
+  "edition": "0.1",
+  "version": "0.6.0"
+ },
+ "concurrency": 1,
+ "hardware": "4 CPU cores, no GPU",
+ "harness": "bare",
+ "harness_version": "bare (agent-loop-bench 0.6.0)",
+ "limits": {
+  "attempt_timeout": 3600,
+  "context_window": 131072,
+  "max_tokens": 16384,
+  "max_turns": 40
+ },
+ "notes": "Opt-in suite, one sample per task: provisional.",
+ "samples": 1,
+ "sampling": {
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "temperature": 1.0,
+  "top_k": 64,
+  "top_p": 0.95
+ },
+ "schema": 1,
+ "seed": 0,
+ "server": "llama.cpp 9c003a9",
+ "submitted": "2026-12-08",
+ "submitter": "pearsonkyle",
+ "tasks": [
+  "mcp-db-join",
+  "mcp-db-rate-limit",
+  "mcp-db-schema",
+  "mcp-docs-config",
+  "mcp-docs-missing",
+  "mcp-docs-two-hop",
+  "mcp-tracker-duplicate",
+  "mcp-tracker-pager",
+  "mcp-tracker-permission",
+  "mcp-tracker-rejected-update",
+  "mcp-tracker-relabel",
+  "mcp-tracker-stuck-cursor"
+ ]
+}

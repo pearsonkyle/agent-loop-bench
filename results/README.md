@@ -15,6 +15,8 @@ results/
   `gemma-4-e2b-qat-q4_0`; `base_model` in `model.json` links the quants of one model.
 - **`<profile>`** names one set of serving settings, for example `none_think-off` or
   `repeat1.1_think-on`. A sweep over sampling parameters is several profiles of one model.
+  A profile named `suite-<name>` (`suite-mcp`, `suite-repo`) holds a run of an opt-in suite: it is
+  shown in the board's "Other suites" table, never ranked, and cannot be the ranked profile.
 
 ## model.json
 
