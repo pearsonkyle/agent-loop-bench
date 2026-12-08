@@ -11,7 +11,7 @@ import subprocess
 from importlib import metadata
 from pathlib import Path
 
-__version__ = "0.6.0"
+__version__ = "0.7.0"
 
 #: Results are comparable inside one edition. Only a change to the tasks, the limits or the
 #: definition of a loop bumps it (together with ``results/edition.json``); the package version

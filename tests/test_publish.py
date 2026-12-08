@@ -374,3 +374,67 @@ def test_license_file_matches_the_package_metadata() -> None:
     text = (root / "LICENSE").read_text()
     assert text.startswith("MIT License") and "Permission is hereby granted, free of charge" in text
     assert 'license = { text = "MIT" }' in (root / "pyproject.toml").read_text()
+
+
+# --- opt-in suites: published beside the board, never ranked ------------------------------------------
+MCP_TASKS = ["mcp-db-join", "mcp-docs-config", "mcp-tracker-pager"]
+
+
+def _submit_suite(tmp: Path, results: Path, mid: str, suite: str, tasks: list[str], n_pass: int,
+                  harness: str = "bare") -> Path:
+    raw = tmp / "raw" / mid / f"suite-{suite}"
+    raw.mkdir(parents=True)
+    recs = [{**_rec(t, 0, i < n_pass, suite=suite), "harness": harness, "trap": None}
+            for i, t in enumerate(tasks)]
+    (raw / "attempts.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs))
+    (raw / "config.json").write_text(json.dumps({
+        "model": "/secret/home/user/models/m.gguf", "samples": 1, "seed": 0, "concurrency": 1,
+        "harnesses": [harness], "tasks": tasks, "bench": {**BENCH, "version": "0.6.0"}, "temperature": None,
+        "top_p": None, "extra_body": {"chat_template_kwargs": {"enable_thinking": False}}, **LIMITS}))
+    return submit.submit(raw, results, mid, server="llama.cpp 9c003a9", harness_version="alb 0.6.0",
+                         submitted="2026-12-08")
+
+
+def test_opt_in_suites_are_listed_without_changing_the_board(results: Path, tmp_path: Path) -> None:
+    before = _board(results)
+    _submit_suite(tmp_path, results, "strong", "mcp", MCP_TASKS, 2)
+    _submit_suite(tmp_path, results, "weak", "repo", ["repo-py-cli-flag", "repo-js-cli-flag"], 0, harness="pi")
+    assert submit.validate(results) == []
+    after = _board(results)
+    strip = lambda b: [{k: v for k, v in e.items() if k != "suites"} for e in b["entries"]]  # noqa: E731
+    assert strip(after) == strip(before)  # ranks, rates and profiles are exactly what they were
+    rows = {e["id"]: e for e in after["entries"]}
+    assert rows["close"]["suites"] == []
+    (mcp,) = rows["strong"]["suites"]
+    assert mcp["suite"] == "mcp" and mcp["harness"] == "bare" and mcp["provisional"] is True
+    assert (mcp["pass"]["k"], mcp["pass"]["n"]) == (2, 3) and mcp["tasks"] == 3 and mcp["samples"] == 1
+    assert mcp["bench"]["version"] == "0.6.0" and mcp["outcomes"]["wrong"] == 1
+    assert rows["weak"]["suites"][0]["suite"] == "repo" and rows["weak"]["suites"][0]["pass"]["k"] == 0
+    assert set(after["extra_suites"]) == {"mcp", "repo"} and before["extra_suites"] == {}
+    assert "/secret" not in json.dumps(after)
+
+
+def test_a_suite_run_cannot_be_the_ranked_profile(results: Path, tmp_path: Path) -> None:
+    _submit_suite(tmp_path, results, "strong", "mcp", MCP_TASKS, 2)
+    card = results / "strong" / "model.json"
+    card.write_text(json.dumps({**json.loads(card.read_text()), "profile": "suite-mcp"}))
+    assert any("suite-mcp" in p and "ranked" in p for p in submit.validate(results))
+
+
+def test_opt_in_suites_reach_the_dataset_and_the_space(results: Path, tmp_path: Path) -> None:
+    pq = pytest.importorskip("pyarrow.parquet")
+    publish.write_dataset(_board(results), tmp_path / "plain")
+    assert not (tmp_path / "plain" / "suites.parquet").exists()
+    assert "config_name: suites" not in (tmp_path / "plain" / "README.md").read_text()
+    _submit_suite(tmp_path, results, "strong", "mcp", MCP_TASKS, 2)
+    board = publish.publish(results, tmp_path / "out", generated=GENERATED)
+    rows = pq.read_table(tmp_path / "out" / "dataset" / "suites.parquet").to_pylist()
+    assert len(rows) == 1 and rows[0]["model_id"] == "strong" and rows[0]["suite"] == "mcp"
+    assert rows[0]["pass_k"] == 2 and rows[0]["attempts"] == 3 and rows[0]["harness"] == "bare"
+    readme = (tmp_path / "out" / "dataset" / "README.md").read_text()
+    assert "config_name: suites" in readme and "## Other suites (not ranked)" in readme
+    assert len(pq.read_table(tmp_path / "out" / "dataset" / "profiles.parquet").to_pylist()) == 4
+    data = json.loads((tmp_path / "out" / "space" / "data" / "index.json").read_text())
+    assert data["entries"] == board["entries"]
+    js = (tmp_path / "out" / "space" / "app.js").read_text()
+    assert "renderSuites" in js and 'id="suites-table"' in (tmp_path / "out" / "space" / "index.html").read_text()

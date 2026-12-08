@@ -3,6 +3,15 @@
 The package version follows semantic versioning. The *edition* (`results/edition.json`) is
 separate: it changes only when scores stop being comparable.
 
+## 0.7.0
+
+Edition 0.1: scores and ranks are unchanged.
+
+- Runs of the opt-in suites can be published: submit one under the profile name `suite-<name>`
+  (`suite-mcp`, `suite-repo`). The Space lists them in an "Other suites" table, the dataset in
+  `suites.parquet`. They are left out of the ranking, the main table and the sampling-profile
+  comparison, and `alb validate` refuses one as a model's ranked profile.
+
 ## 0.6.0
 
 Edition 0.1: scores are unchanged and existing results stay valid. The default run
