@@ -66,6 +66,20 @@ Memory is the size of the weights plus the server's working memory at the benchm
 
 The figure and tables above are generated from [`results/`](results/README.md) by `alb readme`.
 
+## Findings so far
+
+- **Tool use through MCP did not make these models loop.** On the opt-in `mcp` suite Bonsai,
+  Gemma 4 E2B and E4B solved 5, 7 and 9 of 12 tasks and none looped; the failures are wrong
+  answers. On the `repo` suite they solved 0, 1 and 3 of 8. One sample per task, so provisional;
+  the runs are on the [board](https://huggingface.co/spaces/pearsonkyle/agent-loop-index) under
+  "Other suites".
+- **Editing a few neurons did not stop loops.** A published two-neuron edit for Gemma 4 E2B was
+  not reproduced: 11 of 64 long-list generations loop with it, 12 without, 10 and 17 with two
+  random edits of the same shape. A guided search on Bonsai, which loops in 40 of 64, found an
+  edit that beats random edits but not the unedited model (38 of 64). Guided edits and run-time
+  steering against loops across agent turns were nulls on E2B and E4B as well. Nothing larger
+  than E4B was tested. Method, tables and limits: [docs/weight-edits.md](docs/weight-edits.md).
+
 ## Install
 
 ```bash

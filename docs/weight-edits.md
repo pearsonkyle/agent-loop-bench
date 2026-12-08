@@ -1,0 +1,133 @@
+# Do small weight edits stop loops? What we measured
+
+Weight-space programming means changing a few weights by hand (scaling what single MLP neurons
+write, or removing one direction) instead of training, and keeping the edit if a measurement
+improves. Published work reports that edits this small remove repetition loops in small models.
+This note records what happened when we tried to reproduce one such result and to extend the
+method to the three small models we benchmark.
+
+**Short answer.** In our tests no edit reduced looping beyond what an edit of the same size at
+random positions does, on any of the three models, for either kind of loop. We did not
+reproduce the published Gemma 4 E2B result. We tested nothing larger than Gemma 4 E4B, so this
+says nothing about models above about 5B parameters.
+
+Models: Ternary Bonsai 2 2B (Q2_0), Gemma 4 E2B and E4B (QAT Q4_0 GGUF). Everything ran on 4 CPU
+cores through llama.cpp. Intervals are 95%, from resampling whole prompts or tasks.
+
+## Two kinds of loop
+
+- **Inside one generation.** The model is asked for a long factual list and starts repeating
+  entries until the token limit. This is what the published edits target.
+- **Across agent turns.** The model reissues a tool call it already made, with the same result.
+  This is what the agent loop benchmark measures and what matters for agent use.
+
+## 1. The published E2B edit, on list prompts
+
+The claim (arXiv 2606.13705): scaling two MLP neurons of Gemma 4 E2B, layer 10 neuron 3513 by
+-0.8 and layer 12 neuron 3838 by 3.0, takes looping generations on long list prompts from 6 or
+7 of 64 to 0 of 64.
+
+Our test: 8 list prompts of the same kind (constellations, episode lists, Pokémon, elements,
+plays, counties) x 8 seeds, reasoning off, 2,048 new tokens, temperature 0.7, top-p 0.95,
+top-k 64, no repetition penalty. Two controls apply the same two factors to random neurons of
+the same layers. A generation counts as looping if it hits the token limit while repeating, ends
+in a short periodic tail, or has 20 consecutive list entries with at most 5 distinct ones.
+
+| E2B, 64 generations | loops (any definition) | difference from unedited |
+|---|---|---|
+| unedited | 12 | |
+| published edit | 11 | -2 points (-9 to +6) |
+| random edit 1 | 17 | +8 points (0 to +17) |
+| random edit 2 | 10 | -3 points (-12 to +8) |
+
+The published edit is indistinguishable from the unedited model and from one of the two random
+edits. Under the strictest single definition (periodic tail) it goes from 4 to 1, and so does
+random edit 2.
+
+## 2. The same question on the other models
+
+Unedited looping on the same 64 generations:
+
+| model | loops (any) | hit the token limit looping |
+|---|---|---|
+| Bonsai 2 2B | 40 | 27 |
+| Gemma 4 E2B | 12 | 7 |
+| Gemma 4 E4B | 12 | 2 |
+
+Bonsai loops on every prompt, so it is where an edit has the most room to help. E4B's loops are
+almost all on one prompt (8 of 12).
+
+**Bonsai edit search.** For each layer we took the residual shift between the looping part of
+a generation and the text before it, picked the three MLP neurons per layer whose output most
+aligns with that shift, and zeroed them in three bands of six layers (18 neurons per band). Each
+band has a control that zeroes 18 random neurons of the same layers. Four prompts were used to
+pick and compare (dev); the other four were held out.
+
+| Bonsai, dev prompts, 32 generations | loops (any) | guided minus random |
+|---|---|---|
+| unedited | 26 | |
+| layers 4-9: guided / random | 27 / 27 | 0 points (-19 to +19) |
+| layers 10-15: guided / random | 22 / 26 | -12 points (-22 to -3) |
+| layers 16-21: guided / random | 24 / 26 | -6 points (-38 to +19) |
+
+The middle band was the only candidate, so it went to the held-out prompts:
+
+| Bonsai, layers 10-15 | unedited | guided | random | guided minus random |
+|---|---|---|---|---|
+| held-out prompts (32) | 14 | 16 | 19 | -9 points (-22 to +6) |
+| all 8 prompts (64) | 40 | 38 | 45 | -11 points (-19 to -3) |
+
+The guided edit does not lower looping against the unedited model (38 against 40 of 64, -3
+points, -19 to +9). It only does less damage than removing random neurons. That is not a fix.
+
+## 3. Loops across agent turns
+
+Measured by replaying recorded agent sessions from this benchmark up to a step and sampling the
+next reply several times; a "futile" step is one where every available call has already been
+made with the same result. Unedited, E2B repeats an old call in 70% of replies on futile steps
+and 13% on the others.
+
+| test | result |
+|---|---|
+| Published two-neuron edit, E2B | repeats on futile steps 70% to 72% (-2 to +6 points) |
+| Zero 88 guided neurons, E2B | 67% against 71% for 88 random neurons, 70% unedited |
+| Zero 57 guided neurons, E4B | 58% against 59% random, 60% unedited |
+| Steer along the futile-step direction at run time, E4B | repeats fall as much as along a random direction (0 points, -19 to +32); the model stops calling tools instead of choosing a new action |
+| Read candidate neurons from the weights alone | no standout neurons in Bonsai, E2B or E4B |
+
+On the agent loop benchmark's MCP suite none of the three models looped at all (0 of 12 tasks
+each, one sample), so there was nothing for an edit to fix there; their failures are wrong
+answers.
+
+## What this does and does not show
+
+- In our setup the method did not work on any of the three models, including the one case
+  where a specific published edit could be tested directly.
+- A direction or a set of neurons that separates looping from non-looping states was readable
+  in every model. Editing along it did not change behaviour more than a random edit. Readable
+  is not the same as controllable.
+- Random controls matter. Without them, the Bonsai middle band (22 against 26) and the E2B
+  strict-definition result (4 to 1) would each have looked like a win.
+
+Limits, each of which could explain a failed reproduction:
+
+- The paper could not be fetched from this environment, so the list prompts are our own
+  paraphrases of the kinds it names, not its prompts.
+- Weights are the QAT Q4_0 GGUF, not necessarily the checkpoint the paper edited; neuron
+  indices may not carry over between them. We did not test the authors' released edited model.
+- The E4B edit from the same paper (three layer-18 neurons) was not tested: we did not have
+  the indices.
+- Base rates are low on E2B (12 of 64), so only a large effect would be visible. The paper's
+  claim (to zero) is large enough that we would expect to see it.
+- One seed set, 64 generations per condition, reasoning off only.
+- Nothing above E4B was run, so whether the method works on larger models is open.
+- Other published weight-space results (for example removing a direction from two layers of a
+  0.8B model to stop reasoning loops) were not tested.
+
+## Reproduce
+
+The edit scales columns of `blk.N.ffn_down.weight` in the GGUF (one column is one MLP neuron of
+layer N; factor 0 removes what it writes) and requantizes only the touched blocks. Generate
+with the settings in section 1 from the edited and the unedited file, with the same seeds, and
+compare against at least two random edits of the same shape. The scripts used here are not
+part of this package.
