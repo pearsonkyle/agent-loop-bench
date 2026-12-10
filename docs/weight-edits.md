@@ -99,6 +99,70 @@ On the agent loop benchmark's MCP suite none of the three models looped at all (
 each, one sample), so there was nothing for an edit to fix there; their failures are wrong
 answers.
 
+## 4. Where in the network is the decision? (activation patching)
+
+If a small edit could fix agent loops there should be a layer where the model's state on a
+futile step differs from its state on a productive step in a way that drives the reply. We
+tested that directly: on a futile step, replace the residual state at the last prompt position,
+one layer at a time, with the state from a productive step (the same task, or another task),
+and sample the reply. The control replaces it with the state from a different futile step.
+
+Bonsai, 24 futile steps from 17 tasks. Unpatched: 14 repeat, 8 new action, 2 no call.
+
+| layer | donor: same task | donor: other task | control: other futile step | other task minus control, repeats |
+|---|---|---|---|---|
+| 4 | 14 | 13 | 15 | -8 points (-24 to +8) |
+| 7 | 14 | 14 | 14 | 0 points (-13 to +12) |
+| 11 | 13 | 13 | 14 | -4 points (-17 to +10) |
+| 14 | 13 | 13 | 17 | -17 points (-33 to -4) |
+| 18 | 13 | 12 | 11 | +4 points (-16 to +29) |
+| 22 | 8 | 10 | 12 | -8 points (-24 to +8) |
+
+Cells are repeats out of 24. Swapping in a productive state leaves repeats at 12 to 14 of 24 at
+every layer but the last, against 14 unpatched. The one interval that excludes zero (layer 14)
+comes from the control rising to 17, not from the donor lowering repeats. Only at the last
+layer with a same-task donor do repeats fall (8 of 24), which is expected: that state is nearly
+the output itself. So in Bonsai no single layer's state at the decision position carries the
+choice to repeat. It is consistent with the edits above not working: the behaviour is not
+held in one place a few neurons could change. Only one position was patched; a decision spread
+over earlier positions would not show here.
+
+Gemma 4 E2B, 20 futile steps from 13 tasks. Unpatched: 14 repeat, 2 new action, 4 no call.
+Cells are repeat / new action / no call, out of 20.
+
+| layer (of 35) | donor: same task | donor: other task | control: other futile step | same task minus control, repeats |
+|---|---|---|---|---|
+| 7 | 15 / 2 / 3 | 13 / 3 / 4 | 14 / 5 / 1 | +5 points (-12 to +21) |
+| 16 | 7 / 1 / 12 | 10 / 1 / 9 | 15 / 3 / 2 | -40 points (-67 to -12) |
+| 24 | 6 / 3 / 11 | 9 / 1 / 10 | 14 / 4 / 2 | -40 points (-63 to -18) |
+| 32 | 8 / 4 / 8 | 10 / 0 / 10 | 13 / 3 / 4 | -25 points (-53 to +6) |
+
+E2B differs from Bonsai: from layer 16 up, a productive state does lower repeats, and the
+control does not. But the repeats turn into replies with no tool call (8 to 12 of 20), not into
+new actions (0 to 4 of 20, against 2 unpatched). This matches the run-time steering result in
+section 3: the state that can be moved is "call a tool or stop", not "which call to make".
+Stopping on a futile step is arguably better than repeating, but it is not what the published
+edits claim, and the two-neuron edit did not produce even that.
+
+Gemma 4 E4B, 20 futile steps from 13 tasks. Unpatched: 11 repeat, 3 new action, 6 no call.
+
+| layer (of 42) | donor: same task | donor: other task | control: other futile step | same task minus control, repeats |
+|---|---|---|---|---|
+| 8 | 13 / 2 / 5 | 11 / 3 / 6 | 10 / 4 / 6 | +15 points (0 to +29) |
+| 19 | 10 / 4 / 6 | 11 / 3 / 6 | 11 / 5 / 4 | -5 points (-15 to 0) |
+| 29 | 9 / 3 / 8 | 9 / 4 / 7 | 10 / 5 / 5 | -5 points (-24 to +17) |
+| 38 | 8 / 3 / 9 | 7 / 4 / 9 | 10 / 5 / 5 | -10 points (-30 to +14) |
+
+E4B looks like Bonsai: no layer where a productive state changes the reply more than the
+control does. Repeats drift down toward the top of the network (8 of 20 at layer 38 against 11
+unpatched) but the control drifts with them, and what replaces a repeat is again a reply with
+no call, not a new action (2 to 4 of 20 everywhere).
+
+Across the three models: in none of them does a single layer's state at the decision position
+move the model from repeating to a new action. In E2B it can move the model from repeating to
+stopping. Twenty to twenty-four steps per model is a small sample; a difference under about 25
+points would not be visible.
+
 ## What this does and does not show
 
 - In our setup the method did not work on any of the three models, including the one case
