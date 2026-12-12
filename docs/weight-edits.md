@@ -163,6 +163,80 @@ move the model from repeating to a new action. In E2B it can move the model from
 stopping. Twenty to twenty-four steps per model is a small sample; a difference under about 25
 points would not be visible.
 
+## 5. More than one layer, more than one position
+
+Section 4 patched one layer at one position. This follow-up asks whether patching more at once
+does better. On the same futile steps, with the same productive-step donor ("same task") and
+the same futile-step control, it overwrites:
+
+- two adjacent layers, or every captured layer, at the last prompt token;
+- one layer, two layers, or every captured layer, at each of the trailing tokens the two
+  prompts share (up to 8).
+
+Cells are repeat / new action / no call.
+
+### Gemma 4 E2B (20 steps; unpatched 14 / 2 / 4)
+
+| Patched | Productive state | Control | Change in repeats vs control |
+|---|---|---|---|
+| layers 16 + 24, last token | 6 / 3 / 11 | 14 / 4 / 2 | -40 points (-65 to -18) |
+| layers 24 + 32, last token | 8 / 4 / 8 | 13 / 3 / 4 | -25 points (-52 to +5) |
+| layers 7, 16, 24, 32, last token | 10 / 4 / 6 | 13 / 5 / 2 | -15 points (-43 to +14) |
+| layer 16, trailing tokens | 7 / 1 / 12 | 15 / 3 / 2 | -40 points (-67 to -14) |
+| layers 16 + 24, trailing tokens | 6 / 3 / 11 | 14 / 4 / 2 | -40 points (-63 to -18) |
+| layers 7, 16, 24, 32, trailing tokens | 9 / 6 / 5 | 12 / 5 / 3 | -15 points (-45 to +14) |
+
+Two layers do nothing one layer did not. Patching layers 16 and 24 gives the same verdict on
+all 20 steps as patching layer 24 alone, and layers 24 and 32 the same as layer 32 alone. That
+is expected: overwriting the state at a later layer replaces what the earlier layer wrote at
+that position. Adding layer 7 weakens the effect, in line with layer 7 alone doing nothing in
+section 4. New actions stay at 1 to 6 of 20 in every row and never differ from the control by
+more than the interval; the repeats that go away still become replies with no call.
+
+The trailing-token rows are a weak test. The two prompts usually differ right up to the last
+token, so the shared window is a single token on 13 of the 20 steps and those rows mostly
+repeat the last-token ones.
+
+### Bonsai 2 2B (24 steps; unpatched 14 / 8 / 2)
+
+| Patched | Productive state | Control | Change in repeats vs control | Change in new actions vs control |
+|---|---|---|---|---|
+| layers 11 + 14, last token | 12 / 11 / 1 | 13 / 9 / 2 | -4 points (-25 to +18) | +8 points (-15 to +31) |
+| layers 14 + 18, last token | 13 / 11 / 0 | 13 / 10 / 1 | 0 points (-19 to +20) | +4 points (-15 to +22) |
+| layers 4, 7, 11, 14, 18, 22, last token | 8 / 15 / 1 | 12 / 10 / 2 | -17 points (-44 to +14) | +21 points (-4 to +43) |
+| layer 14, trailing 8 tokens | 10 / 14 / 0 | 10 / 11 / 3 | 0 points (-29 to +29) | +12 points (-14 to +36) |
+| layers 11 + 14, trailing 8 tokens | 11 / 12 / 1 | 10 / 13 / 1 | +4 points (-14 to +23) | -4 points (-19 to +9) |
+| layers 4 to 22, trailing 8 tokens | 11 / 12 / 1 | 10 / 14 / 0 | +4 points (-14 to +22) | -8 points (-25 to +7) |
+
+No row separates from the control. The largest gap is all six layers at the last token: 15 new
+actions of 24 against 10 for the control. Its interval includes zero, and the stronger version
+of the same patch, all six layers across eight tokens, shows nothing (12 against 14), so we
+read it as noise. In Bonsai the two prompts always share the full eight trailing tokens, so
+the trailing-token rows are a real test here, and they are flat. Patching with another futile
+step's state moves replies about as much as patching with a productive one.
+
+### Gemma 4 E4B (20 steps; unpatched 11 / 3 / 6)
+
+| Patched | Productive state | Control | Change in repeats vs control | Change in new actions vs control |
+|---|---|---|---|---|
+| layers 19 + 29, last token | 10 / 4 / 6 | 11 / 5 / 4 | -5 points (-26 to +17) | -5 points (-28 to +16) |
+| layers 29 + 38, last token | 8 / 3 / 9 | 10 / 5 / 5 | -10 points (-30 to +15) | -10 points (-30 to +10) |
+| layers 8, 19, 29, 38, last token | 8 / 4 / 8 | 8 / 5 / 7 | 0 points (-19 to +19) | -5 points (-27 to +17) |
+| layer 29, trailing tokens | 9 / 3 / 8 | 10 / 5 / 5 | -5 points (-25 to +17) | -10 points (-29 to +9) |
+| layers 19 + 29, trailing tokens | 10 / 4 / 6 | 12 / 5 / 3 | -10 points (-26 to +10) | -5 points (-26 to +16) |
+| layers 8, 19, 29, 38, trailing tokens | 11 / 3 / 6 | 8 / 5 / 7 | +15 points (-9 to +40) | -10 points (-29 to +9) |
+
+Flat in every row. New actions with a productive state are 3 or 4 of 20 throughout, at or
+below the control's 5. As in E2B the shared window is short (one token on 7 of the 20 steps,
+eight on one), so the trailing-token rows are a weak test here too.
+
+Across the three models, patching more layers or more positions did not do what one layer
+could not. In none of them does it move the model from repeating to a new action. E2B keeps
+its one effect, from repeating to stopping, and two layers there reproduce the later layer
+alone. The limits of section 4 still apply: 20 to 24 steps per model, so a difference under
+about 25 points would not be visible, and in the two Gemma models the trailing-token test
+covers little more than the last token.
+
 ## What this does and does not show
 
 - In our setup the method did not work on any of the three models, including the one case
