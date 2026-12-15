@@ -206,6 +206,15 @@ def _flat_rate(prefix: str, m: dict | None) -> dict:
             f"{prefix}_lo": m.get("lo"), f"{prefix}_hi": m.get("hi")}
 
 
+def _flat_edit(edit: dict | None) -> dict:
+    """The dataset columns for a weight-edited model; all empty for an unedited one."""
+    if not edit:
+        return {"edited": False, "edit_method": None, "edit_layers": None, "edit_summary": None, "edit_report": None}
+    layers = "; ".join(f"{c['module']}: {', '.join(map(str, c['layers']))}" for c in edit["changes"])
+    return {"edited": True, "edit_method": edit["method"], "edit_layers": layers, "edit_summary": edit["summary"],
+            "edit_report": edit.get("report")}
+
+
 def leaderboard_rows(board: dict) -> list[dict]:
     rows = []
     for e in board["entries"]:
@@ -226,7 +235,7 @@ def leaderboard_rows(board: dict) -> list[dict]:
             "params_b": e["params_b"], "quant": e["quant"], "format": e["format"], "kind": e["kind"],
             "base_model": e["base_model"], "weights_repo": e["weights_repo"],
             "weights_file": e["weights_file"], "revision": e["revision"], "sha256": e["sha256"],
-            "notes": e["notes"], "edition": board["edition"].get("id"),
+            "notes": e["notes"], **_flat_edit(e.get("edit")), "edition": board["edition"].get("id"),
             "loopsbench_status": lb["status"],
             **{f"loopsbench_{k}": lb.get(k) for k in LOOPSBENCH_FIELDS}})
     return rows

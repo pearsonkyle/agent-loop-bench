@@ -5,6 +5,14 @@ window.I18N = {
   en: {
     _name: "English",
     nav_board: "Board", nav_method: "Method",
+    nav_edits: "Edits", edited: "weight-edited", d_edit: "Weight edit", d_edit_link: "Edited from {base}: what changed and why",
+    x_title: "Edited models",
+    x_lede: "Models whose weights were changed after release to make them loop less. Each one is run on the same tasks as every other model and ranked the same way; this page says which weights were changed, how, and why, next to the unedited model's results.",
+    x_none: "No weight-edited models have been submitted yet.",
+    x_base: "Edited from", x_method: "Method", x_why: "Why", x_data: "Data used for the edit", x_report: "Write-up", x_code: "Code",
+    x_changes: "Weights changed", x_module: "Module", x_layers: "Layers", x_change: "Change",
+    x_vs_base: "Against the unedited model", x_result: "Result",
+    x_no_base: "The unedited model is not on the board, so there is no side-by-side comparison.",
     lede: "Do small open models finish agent work, or do they loop and stall? Every model gets the same coding tasks and loop traps inside a real agent harness.",
     meta_models: "models", meta_updated: "updated",
     tile_models: "models ranked", tile_tasks: "tasks per model", tile_best: "best pass rate", tile_turns: "turn limit",
@@ -44,7 +52,7 @@ window.I18N = {
   },
   es: {
     _name: "Español",
-    nav_board: "Tabla", nav_method: "Método",
+    nav_board: "Tabla", nav_method: "Método", nav_edits: "Ediciones",
     lede: "¿Los modelos abiertos pequeños terminan el trabajo de agente, o entran en bucle y se atascan? Cada modelo recibe las mismas tareas de programación y trampas de bucle dentro de un agente real.",
     meta_models: "modelos", meta_updated: "actualizado",
     tile_models: "modelos clasificados", tile_tasks: "tareas por modelo", tile_best: "mejor tasa de éxito", tile_turns: "límite de turnos",
@@ -82,7 +90,7 @@ window.I18N = {
   },
   fr: {
     _name: "Français",
-    nav_board: "Classement", nav_method: "Méthode",
+    nav_board: "Classement", nav_method: "Méthode", nav_edits: "Modifications",
     lede: "Les petits modèles ouverts terminent-ils un travail d'agent, ou tournent-ils en boucle ? Chaque modèle reçoit les mêmes tâches de programmation et pièges à boucle dans un vrai agent.",
     meta_models: "modèles", meta_updated: "mis à jour",
     tile_models: "modèles classés", tile_tasks: "tâches par modèle", tile_best: "meilleur taux de réussite", tile_turns: "limite de tours",
@@ -120,7 +128,7 @@ window.I18N = {
   },
   de: {
     _name: "Deutsch",
-    nav_board: "Rangliste", nav_method: "Methode",
+    nav_board: "Rangliste", nav_method: "Methode", nav_edits: "Bearbeitungen",
     lede: "Bringen kleine offene Modelle Agentenarbeit zu Ende, oder drehen sie sich im Kreis? Jedes Modell bekommt dieselben Programmieraufgaben und Schleifenfallen in einem echten Agenten.",
     meta_models: "Modelle", meta_updated: "aktualisiert",
     tile_models: "Modelle in der Rangliste", tile_tasks: "Aufgaben pro Modell", tile_best: "beste Erfolgsquote", tile_turns: "Zuglimit",
@@ -158,7 +166,7 @@ window.I18N = {
   },
   zh: {
     _name: "中文",
-    nav_board: "榜单", nav_method: "方法",
+    nav_board: "榜单", nav_method: "方法", nav_edits: "权重编辑",
     lede: "小型开源模型能把智能体任务做完，还是会陷入循环、停滞不前？每个模型都在真实的智能体框架中完成相同的编程任务和循环陷阱。",
     meta_models: "个模型", meta_updated: "更新于",
     tile_models: "上榜模型", tile_tasks: "每个模型的任务数", tile_best: "最高通过率", tile_turns: "轮次上限",
@@ -196,7 +204,7 @@ window.I18N = {
   },
   ja: {
     _name: "日本語",
-    nav_board: "ランキング", nav_method: "測定方法",
+    nav_board: "ランキング", nav_method: "測定方法", nav_edits: "重み編集",
     lede: "小型のオープンモデルはエージェントの作業を最後までやり遂げるのか、それともループして止まってしまうのか。すべてのモデルに、実際のエージェント環境で同じコーディング課題とループの罠を与えます。",
     meta_models: "モデル", meta_updated: "更新",
     tile_models: "掲載モデル数", tile_tasks: "モデルあたりの課題数", tile_best: "最高の成功率", tile_turns: "ターン上限",

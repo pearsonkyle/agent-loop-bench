@@ -88,6 +88,7 @@ function chips(e) {
   const out = [e.organization, e.quant, e.format, e.params_b ? `${e.params_b}B` : null, e.harness]
     .filter(Boolean).map((x) => h("span", { class: "chip", translate: "no", text: x }));
   if (e.provisional) out.push(h("span", { class: "chip warn", text: t("provisional") }));
+  if (e.edit) out.push(h("span", { class: "chip edit", text: t("edited") }));
   return out;
 }
 
@@ -197,6 +198,7 @@ function detail(e, minSamples) {
       ? `${num(e.thinking_capped.k)} / ${num(e.thinking_capped.n)} (${num(e.thinking_capped.steps)})` : null],
     ["d_endings", Object.entries(e.endings || {}).map(([k, v]) => `${k} ${v}`).join(" · ")],
     ["d_notes", e.notes],
+    ["d_edit", e.edit ? h("a", { href: `edits.html#edit-${e.id}`, text: t("d_edit_link", { base: e.base_model }) }) : null],
   ].filter(([, v]) => v !== null && v !== undefined && v !== "");
   const dl = h("dl", {}, facts.flatMap(([k, v]) => [h("dt", { text: t(k) }), h("dd", {}, v)]));
   const warn = e.provisional ? h("p", { class: "note", text: t("prov_note", { n: minSamples }) }) : null;
@@ -284,13 +286,52 @@ function renderMethodology(data) {
   document.getElementById("caveats").replaceChildren(...(ed.caveats || []).map((c) => h("li", { text: c })));
 }
 
+// --- edited models -------------------------------------------------------------------------------
+const HTTPS = /^https:\/\/[A-Za-z0-9.-]+(\/[A-Za-z0-9._~%/+=&?#:@!-]*)?$/;
+const link = (url, text) => (HTTPS.test(url || "") ? h("a", { href: url, rel: "noopener", target: "_blank", text }) : null);
+
+function editCard(e, byId) {
+  const ed = e.edit;
+  const base = byId.get(e.base_model);
+  const baseName = base ? base.name : e.base_model;
+  const rows = [base, e].filter(Boolean).map((x) => [
+    h("span", { translate: "no" }, h("strong", { text: x.name }), x === e ? h("span", { class: "chip edit", text: t("edited") }) : null),
+    meter(x.pass), meter(x.stuck, true), meter(x.loop, true), meter(x.not_finished, true)]);
+  const facts = [
+    ["x_base", REPO.test(e.base_model || "") && !base
+      ? h("a", { href: `https://huggingface.co/${e.base_model}`, rel: "noopener", translate: "no", text: e.base_model })
+      : h("span", { translate: "no", text: baseName })],
+    ["x_method", ed.method], ["x_why", ed.summary], ["x_data", ed.data],
+    ["x_report", link(ed.report, ed.report)], ["x_code", link(ed.code, ed.code)],
+  ].filter(([, v]) => v !== null && v !== undefined && v !== "");
+  return h("section", { class: "panel pad edit-card", id: `edit-${e.id}` },
+    h("h2", {}, h("span", { translate: "no", text: e.name })), h("div", { class: "who" }, chips(e)),
+    h("dl", {}, facts.flatMap(([k, v]) => [h("dt", { text: t(k) }), h("dd", {}, v)])),
+    h("h3", { text: t("x_changes") }),
+    smallTable([t("x_module"), t("x_layers"), t("x_change")], ed.changes.map((c) => [
+      h("span", { translate: "no", text: c.module }), c.layers.map((n) => num(n)).join(", "), c.change])),
+    h("h3", { text: t(base ? "x_vs_base" : "x_result") }),
+    smallTable(["", t("c_pass"), t("c_stuck"), t("c_loop"), t("c_nf")], rows),
+    base ? null : h("p", { class: "note", text: t("x_no_base") }));
+}
+
+function renderEdits(data) {
+  const byId = new Map(data.entries.map((e) => [e.id, e]));
+  const edited = data.entries.filter((e) => e.edit).sort((a, b) => a.name.localeCompare(b.name));
+  document.getElementById("edits-empty").hidden = edited.length > 0;
+  document.getElementById("edits").replaceChildren(...edited.map((e) => editCard(e, byId)));
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+
+const PAGES = { methodology: renderMethodology, edits: renderEdits };
+
 fetch("data/index.json")
   .then((r) => { if (!r.ok) throw new Error(`data/index.json: HTTP ${r.status}`); return r.json(); })
   .then((data) => {
     const draw = () => {
       applyStaticText(data);
       setMeta(data);
-      (document.body.dataset.page === "methodology" ? renderMethodology : renderBoard)(data);
+      (PAGES[document.body.dataset.page] || renderBoard)(data);
     };
     languageMenu(draw);
     draw();

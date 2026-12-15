@@ -104,6 +104,33 @@ or a short name of your own for anything else (`t0.2-topk40`).
 
   Extra profiles do not rank, so they may use fewer samples.
 
+## Add a weight-edited model
+
+A model whose weights were changed after release (to make it loop less, for example) is a new
+`<model-id>`, run and submitted like any other and ranked the same way. Its `model.json` sets
+`base_model` to the unedited model (its id on the board, or its repository) and adds an `edit`
+block saying which weights changed, how and why:
+
+```json
+"base_model": "ternary-bonsai-2-2b-q2_0",
+"kind": "weight edit",
+"edit": {
+  "method": "rank-1 weight edit",
+  "summary": "Why the edit was made and what it is meant to change, in a paragraph.",
+  "changes": [
+    {"layers": [10, 12], "module": "mlp.down_proj", "change": "rank-1 update along a repeat-vs-new direction"}
+  ],
+  "data": "What the edit was computed from, e.g. 60 contrast pairs of repeated vs new tool calls",
+  "report": "https://github.com/<you>/<repo>/blob/main/edit-writeup.md",
+  "code": "https://github.com/<you>/<repo>/tree/main/scripts"
+}
+```
+
+`method`, `summary` and at least one entry in `changes` are required; `data`, `report` and `code`
+are optional, and links must be `https`. The Space lists every edited model on its **Edits** page
+with these details and, when the unedited model is also on the board, the two side by side. Submit
+the unedited model too where you can, under the same settings, so the comparison is like for like.
+
 ## Add tasks
 
 New tasks change scores, so they land in the next edition and are not added to the current one.

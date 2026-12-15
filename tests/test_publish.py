@@ -438,3 +438,61 @@ def test_opt_in_suites_reach_the_dataset_and_the_space(results: Path, tmp_path: 
     assert data["entries"] == board["entries"]
     js = (tmp_path / "out" / "space" / "app.js").read_text()
     assert "renderSuites" in js and 'id="suites-table"' in (tmp_path / "out" / "space" / "index.html").read_text()
+
+
+EDIT = {"method": "rank-1 weight edit", "summary": "Push the model away from repeating a tool call it already made.",
+        "changes": [{"layers": [10, 12], "module": "mlp.down_proj", "change": "rank-1 update along a loop direction"}],
+        "data": "60 contrast pairs of repeated vs new tool calls", "report": "https://github.com/org/repo/blob/main/edit.md",
+        "code": "https://github.com/org/repo/tree/main/scripts"}
+
+
+def _edited(**edit) -> dict:
+    return _model("strong-edit", base_model="strong", kind="weight edit", edit={**EDIT, **edit})
+
+
+def test_an_edited_model_is_validated_and_reaches_the_board(results: Path, tmp_path: Path) -> None:
+    _submit(tmp_path, results, "strong-edit", "none_think-off", 11, _edited())
+    assert submit.validate(results) == []
+    rows = {e["id"]: e for e in _board(results)["entries"]}
+    assert rows["strong-edit"]["edit"] == EDIT and rows["strong"]["edit"] is None
+    assert rows["strong-edit"]["base_model"] == "strong"
+    flat = {r["model_id"]: r for r in publish.leaderboard_rows(_board(results))}
+    assert flat["strong-edit"]["edited"] is True and flat["strong"]["edited"] is False
+    assert flat["strong-edit"]["edit_method"] == "rank-1 weight edit"
+    assert flat["strong-edit"]["edit_layers"] == "mlp.down_proj: 10, 12"
+    assert flat["strong-edit"]["edit_report"] == EDIT["report"] and flat["strong"]["edit_layers"] is None
+
+
+@pytest.mark.parametrize("bad", [
+    {"method": ""},                                                   # every edit names its method
+    {"summary": "x" * 1001},                                          # why, in a paragraph
+    {"changes": []},                                                  # and at least one change
+    {"changes": [{"layers": [-1], "module": "mlp", "change": "x"}]},  # layer indices are >= 0
+    {"changes": [{"layers": [1], "module": "mlp"}]},                  # each change says what was done
+    {"changes": [{"layers": [1], "module": "mlp", "change": "x", "extra": 1}]},
+    {"report": "javascript:alert(1)"},                                # links are https only
+    {"code": "http://example.com/x"},
+    {"surprise": "field"},
+])
+def test_a_bad_edit_is_refused(bad: dict) -> None:
+    edit = {**EDIT, **bad}
+    with pytest.raises(ValueError, match="edit"):
+        submit.check_model({**_edited(), "id": "strong-edit", "profile": "none_think-off", "edit": edit})
+
+
+def test_an_edit_needs_a_base_model() -> None:
+    card = {**_edited(), "id": "strong-edit", "profile": "none_think-off"}
+    for base in (None, "strong-edit"):
+        with pytest.raises(ValueError, match="base_model"):
+            submit.check_model({**card, "base_model": base})
+
+
+def test_the_space_has_an_edits_page(results: Path, tmp_path: Path) -> None:
+    _submit(tmp_path, results, "strong-edit", "none_think-off", 11, _edited())
+    out = publish.write_space(_board(results), tmp_path / "space")
+    page = (out / "edits.html").read_text()
+    assert 'data-page="edits"' in page and 'id="edits"' in page
+    for name in ("index.html", "methodology.html", "edits.html"):
+        assert 'href="edits.html"' in (out / name).read_text(), name
+    js = (out / "app.js").read_text()
+    assert "renderEdits" in js and "innerHTML" not in js
