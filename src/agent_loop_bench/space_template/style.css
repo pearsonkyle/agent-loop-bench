@@ -143,3 +143,7 @@ li { margin: 4px 0; }
   .deflist dd { margin-bottom: 10px; }
 }
 td .chip.warn { margin-left: 8px; }
+
+.chip.edit { background: var(--paper); border-color: var(--ink); margin-left: 6px; }
+.edit-card { margin-bottom: 16px; }
+.edit-card h2 { margin: 0 0 4px; }

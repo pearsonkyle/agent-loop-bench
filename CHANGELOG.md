@@ -3,6 +3,17 @@
 The package version follows semantic versioning. The *edition* (`results/edition.json`) is
 separate: it changes only when scores stop being comparable.
 
+## 0.8.0
+
+Edition 0.1: scores and ranks are unchanged.
+
+- Weight-edited models can be submitted: `model.json` takes an optional `edit` block (method,
+  why, which layers and modules changed and how, the data used, links to a write-up and code) and
+  must then name the unedited model in `base_model`. `alb validate` checks it.
+- The Space has a new **Edits** page listing each edited model's changes next to the unedited
+  model's results; edited models carry a "weight-edited" tag on the board. The dataset's
+  leaderboard table gains `edited`, `edit_method`, `edit_layers`, `edit_summary` and `edit_report`.
+
 ## 0.7.0
 
 Edition 0.1: scores and ranks are unchanged.

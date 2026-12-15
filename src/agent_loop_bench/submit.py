@@ -39,7 +39,12 @@ LOOPSBENCH_STATUSES = ("not_run", "partial", "complete")
 LOOPSBENCH_FIELDS = ("resolved", "tasks", "units_passed", "units", "subset", "commit", "bundle")
 REQUIRED_MODEL = ("id", "name", "organization", "profile")
 OPTIONAL_MODEL = ("weights_repo", "weights_file", "revision", "sha256", "quant", "format", "params_b",
-                  "base_model", "kind", "notes", "loopsbench")
+                  "base_model", "kind", "notes", "edit", "loopsbench")
+EDIT_TEXT = {"method": 80, "summary": 1000, "data": 600}  # field -> longest allowed text
+EDIT_LINKS = ("report", "code")
+CHANGE_TEXT = {"module": 120, "change": 400}
+MAX_CHANGES = 32
+_LINK = re.compile(r"https://[A-Za-z0-9.-]+(/[A-Za-z0-9._~%/+=&?#:@!-]*)?")
 _PATH = re.compile(r"(^|[\s\"'=:])(/(home|Users|root|tmp|var|mnt|data|workspace|opt)/|[A-Za-z]:\\)")
 
 
@@ -63,11 +68,53 @@ def check_model(model: dict) -> dict:
     unknown = set(model) - set(REQUIRED_MODEL) - set(OPTIONAL_MODEL)
     if unknown:
         raise ValueError(f"model {model['id']!r}: unknown fields {sorted(unknown)}")
+    if model.get("edit") is not None:
+        check_edit(model)
     lb = dict(model.get("loopsbench") or {"status": "not_run"})
     if lb.get("status") not in LOOPSBENCH_STATUSES or set(lb) - {"status", *LOOPSBENCH_FIELDS}:
         raise ValueError(f"model {model['id']!r}: loopsbench needs a status in {LOOPSBENCH_STATUSES} "
                          f"and only the fields {LOOPSBENCH_FIELDS}")
     return {**model, "loopsbench": lb}
+
+
+def _text(where: str, value: object, limit: int) -> None:
+    if not isinstance(value, str) or not value.strip() or len(value) > limit:
+        raise ValueError(f"{where} must be text of 1 to {limit} characters")
+
+
+def check_edit(model: dict) -> None:
+    """Validate ``model.json``'s ``edit``: which weights of ``base_model`` were changed, how and why.
+
+    It is shown on the Space's edits page, so every value is plain text or an https link.
+    """
+    mid, edit = model["id"], model["edit"]
+    where = f"model {mid!r}: edit"
+    if not model.get("base_model") or model["base_model"] == mid:
+        raise ValueError(f"{where} needs base_model: the id or repository of the unedited model")
+    if not isinstance(edit, dict):
+        raise ValueError(f"{where} must be an object")
+    unknown = set(edit) - {*EDIT_TEXT, *EDIT_LINKS, "changes"}
+    if unknown:
+        raise ValueError(f"{where} has unknown fields {sorted(unknown)}")
+    for key, limit in EDIT_TEXT.items():
+        if key in edit or key != "data":
+            _text(f"{where}.{key}", edit.get(key), limit)
+    for key in EDIT_LINKS:
+        if key in edit and not (isinstance(edit[key], str) and len(edit[key]) <= 400 and _LINK.fullmatch(edit[key])):
+            raise ValueError(f"{where}.{key} must be an https link")
+    changes = edit.get("changes")
+    if not isinstance(changes, list) or not 0 < len(changes) <= MAX_CHANGES:
+        raise ValueError(f"{where}.changes must list 1 to {MAX_CHANGES} changes")
+    for i, ch in enumerate(changes):
+        at = f"{where}.changes[{i}]"
+        if not isinstance(ch, dict) or set(ch) != {"layers", *CHANGE_TEXT}:
+            raise ValueError(f"{at} must have exactly layers, module and change")
+        layers = ch["layers"]
+        if not (isinstance(layers, list) and layers and all(
+                isinstance(n, int) and not isinstance(n, bool) and 0 <= n < 1000 for n in layers)):
+            raise ValueError(f"{at}.layers must list layer indices from 0")
+        for key, limit in CHANGE_TEXT.items():
+            _text(f"{at}.{key}", ch[key], limit)
 
 
 def public_attempt(rec: dict) -> dict:
