@@ -25,8 +25,12 @@ build the **Agent Loop Index** leaderboard on Hugging Face.
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Inkling 2 Mini | IQ2_XXS | 99% [96–100] (83/84) | 100% [82–100] (54/54) | 97% [90–100] (29/30) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 20.6 GB |
 | 2 | Gemma 4 E4B QAT | Q4_0 | 65% [50–80] (55/84) | 57% [37–78] (31/54) | 80% [57–100] (24/30) | 0% [0–12] (0/84) | 8% [2–15] (7/84) | 1% [0–4] (1/84) | 11.7 GB |
-| 3 | Gemma 4 E2B QAT | Q4_0 | 50% [35–68] (42/84) | 50% [28–72] (27/54) | 50% [27–73] (15/30) | 1% [0–4] (1/84) | 7% [2–13] (6/84) | 4% [0–8] (3/84) | 5.7 GB |
-| 4 | Ternary Bonsai 2 2B | Q2_0 | 25% [12–40] (21/84) | 7% [0–19] (4/54) | 57% [33–80] (17/30) | 4% [0–8] (3/84) | 11% [5–18] (9/84) | 65% [49–81] (55/84) | 2.3 GB |
+| =3 | Gemma 4 E4B Coder | Q5_K_M | 52% [37–69] (44/84) | 44% [26–63] (24/54) | 67% [43–90] (20/30) | 1% [0–4] (1/84) | 2% [0–6] (2/84) | 0% [0–12] (0/84) | – |
+| =3 | Gemma 4 E4B Coder | Q6_K | 50% [37–64] (42/84) | 41% [24–57] (22/54) | 67% [47–87] (20/30) | 0% [0–12] (0/84) | 1% [0–4] (1/84) | 0% [0–12] (0/84) | – |
+| =3 | Gemma 4 E2B QAT | Q4_0 | 50% [35–68] (42/84) | 50% [28–72] (27/54) | 50% [27–73] (15/30) | 1% [0–4] (1/84) | 7% [2–13] (6/84) | 4% [0–8] (3/84) | 5.7 GB |
+| =3 | Gemma 4 E4B Coder | IQ4_XS | 49% [36–63] (41/84) | 41% [26–57] (22/54) | 63% [37–87] (19/30) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | – |
+| =3 | Gemma 4 E4B Coder | W4A16 | 45% [32–60] (38/84) | 37% [20–56] (20/54) | 60% [37–83] (18/30) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | – |
+| 8 | Ternary Bonsai 2 2B | Q2_0 | 25% [12–40] (21/84) | 7% [0–19] (4/54) | 57% [33–80] (17/30) | 4% [0–8] (3/84) | 11% [5–18] (9/84) | 65% [49–81] (55/84) | 2.3 GB |
 
 Each cell is the share, its 95% interval in brackets, and the counts behind it. The interval comes from resampling whole tasks; two shares whose intervals overlap are not shown to differ.
 
@@ -34,7 +38,7 @@ Each cell is the share, its 95% interval in brackets, and the counts behind it. 
 
 Memory is the size of the weights plus the server's working memory at the benchmark's context window, as reported with each run.
 
-**In [`results/`](results/README.md):** 4 model(s), 19 run(s), 756 attempts. Each run records its sampling settings, server, harness and benchmark version.
+**In [`results/`](results/README.md):** 8 model(s), 27 run(s), 1,428 attempts. Each run records its sampling settings, server, harness and benchmark version.
 
 <details><summary>Every run, by serving settings</summary>
 
@@ -47,12 +51,20 @@ Memory is the size of the weights plus the server's working memory at the benchm
 | Gemma 4 E4B QAT | `presence1.5_think-on` | on | temperature 1.0, top_p 0.95, top_k 64, presence_penalty 1.5 | 57% [39–75] (16/28) | 0% [0–12] (0/28) | 4% [0–11] (1/28) | 0% [0–12] (0/28) | 0.1.0 |
 | Gemma 4 E4B QAT | `repeat1.1_think-off` | off | temperature 1.0, top_p 0.95, top_k 64, repeat_penalty 1.1 | 57% [39–75] (16/28) | 0% [0–12] (0/28) | 4% [0–11] (1/28) | 4% [0–11] (1/28) | 0.1.0 |
 | Gemma 4 E4B QAT | `repeat1.1_think-on` | on | temperature 1.0, top_p 0.95, top_k 64, repeat_penalty 1.1 | 64% [46–82] (18/28) | 0% [0–12] (0/28) | 11% [0–25] (3/28) | 4% [0–11] (1/28) | 0.1.0 |
+| Gemma 4 E4B Coder | `none_think-off` (ranked) | off | temperature 1.0, top_p 0.95, top_k 64 | 52% [37–69] (44/84) | 1% [0–4] (1/84) | 2% [0–6] (2/84) | 0% [0–12] (0/84) | 0.8.0 |
+| Gemma 4 E4B Coder | `none_think-on` | on | temperature 1.0, top_p 0.95, top_k 64 | 56% [39–71] (47/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0.8.0 |
+| Gemma 4 E4B Coder | `none_think-off` (ranked) | off | temperature 1.0, top_p 0.95, top_k 64 | 50% [37–64] (42/84) | 0% [0–12] (0/84) | 1% [0–4] (1/84) | 0% [0–12] (0/84) | 0.8.0 |
+| Gemma 4 E4B Coder | `none_think-on` | on | temperature 1.0, top_p 0.95, top_k 64 | 48% [32–62] (40/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0.8.0 |
 | Gemma 4 E2B QAT | `none_think-off` (ranked) | off | temperature 1.0, top_p 0.95, top_k 64 | 50% [35–68] (42/84) | 1% [0–4] (1/84) | 7% [2–13] (6/84) | 4% [0–8] (3/84) | 0.1.0 |
 | Gemma 4 E2B QAT | `none_think-on` | on | temperature 1.0, top_p 0.95, top_k 64 | 46% [29–64] (13/28) | 0% [0–12] (0/28) | 7% [0–18] (2/28) | 0% [0–12] (0/28) | 0.1.0 |
 | Gemma 4 E2B QAT | `presence1.5_think-off` | off | temperature 1.0, top_p 0.95, top_k 64, presence_penalty 1.5 | 57% [39–75] (16/28) | 0% [0–12] (0/28) | 4% [0–11] (1/28) | 0% [0–12] (0/28) | 0.1.0 |
 | Gemma 4 E2B QAT | `presence1.5_think-on` | on | temperature 1.0, top_p 0.95, top_k 64, presence_penalty 1.5 | 54% [36–71] (15/28) | 0% [0–12] (0/28) | 0% [0–12] (0/28) | 0% [0–12] (0/28) | 0.1.0 |
 | Gemma 4 E2B QAT | `repeat1.1_think-off` | off | temperature 1.0, top_p 0.95, top_k 64, repeat_penalty 1.1 | 50% [32–68] (14/28) | 0% [0–12] (0/28) | 7% [0–18] (2/28) | 0% [0–12] (0/28) | 0.1.0 |
 | Gemma 4 E2B QAT | `repeat1.1_think-on` | on | temperature 1.0, top_p 0.95, top_k 64, repeat_penalty 1.1 | 46% [29–64] (13/28) | 0% [0–12] (0/28) | 0% [0–12] (0/28) | 0% [0–12] (0/28) | 0.1.0 |
+| Gemma 4 E4B Coder | `none_think-off` (ranked) | off | temperature 1.0, top_p 0.95, top_k 64 | 49% [36–63] (41/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0.8.0 |
+| Gemma 4 E4B Coder | `none_think-on` | on | temperature 1.0, top_p 0.95, top_k 64 | 56% [40–73] (47/84) | 1% [0–4] (1/84) | 1% [0–4] (1/84) | 0% [0–12] (0/84) | 0.8.0 |
+| Gemma 4 E4B Coder | `none_think-off` (ranked) | off | temperature 1.0, top_p 0.95, top_k 64 | 45% [32–60] (38/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0.8.0 |
+| Gemma 4 E4B Coder | `none_think-on` | on | temperature 1.0, top_p 0.95, top_k 64 | 46% [33–61] (39/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0.8.0 |
 | Ternary Bonsai 2 2B | `none_think-off` (ranked) | off | temperature 0.7, top_p 0.8, top_k 20 | 25% [12–40] (21/84) | 4% [0–8] (3/84) | 11% [5–18] (9/84) | 65% [49–81] (55/84) | 0.1.0 |
 | Ternary Bonsai 2 2B | `none_think-on` | on | temperature 0.7, top_p 0.8, top_k 20 | 21% [7–39] (6/28) | 14% [4–29] (4/28) | 32% [14–50] (9/28) | 68% [50–86] (19/28) | 0.1.0 |
 | Ternary Bonsai 2 2B | `presence1.5_think-off` | off | temperature 0.7, top_p 0.8, top_k 20, presence_penalty 1.5 | 29% [11–46] (8/28) | 0% [0–12] (0/28) | 11% [0–21] (3/28) | 61% [43–79] (17/28) | 0.1.0 |
