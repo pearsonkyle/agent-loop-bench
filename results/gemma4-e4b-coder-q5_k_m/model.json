@@ -1,0 +1,14 @@
+{
+ "base_model": "pearsonkyle/gemma4-e4b-coder",
+ "format": "gguf",
+ "id": "gemma4-e4b-coder-q5_k_m",
+ "kind": "fine-tune",
+ "name": "Gemma 4 E4B Coder",
+ "notes": "Quantization of the v8 release of gemma4-e4b-coder, a fine-tune of Gemma 4 E4B.",
+ "organization": "pearsonkyle",
+ "profile": "none_think-off",
+ "quant": "Q5_K_M",
+ "sha256": "acafeb282533d7980804241fb664d48100bdbdc84c3d15f6339ac8427988f96d",
+ "weights_file": "gemma4-e4b-coder-Q5_K_M.gguf",
+ "weights_repo": "pearsonkyle/gemma4-e4b-coder-gguf"
+}
