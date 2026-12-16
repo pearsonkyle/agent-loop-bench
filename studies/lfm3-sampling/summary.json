@@ -1,0 +1,83 @@
+[
+ {
+  "setting": "temperature 0.1 (ranked; Liquid's card)",
+  "attempts": 84,
+  "pass": 42,
+  "loop": 36,
+  "stuck": 26,
+  "turn_cap": 55,
+  "dir": "t0.1"
+ },
+ {
+  "setting": "temperature 0.1 + repetition penalty 1.1",
+  "attempts": 28,
+  "pass": 39,
+  "loop": 21,
+  "stuck": 18,
+  "turn_cap": 57,
+  "dir": "t0.1-repeat1.1"
+ },
+ {
+  "setting": "temperature 0.1 + presence penalty 1.5",
+  "attempts": 28,
+  "pass": 39,
+  "loop": 21,
+  "stuck": 14,
+  "turn_cap": 57,
+  "dir": "t0.1-presence1.5"
+ },
+ {
+  "setting": "temperature 0.1 + DRY 0.8",
+  "attempts": 28,
+  "pass": 32,
+  "loop": 21,
+  "stuck": 18,
+  "turn_cap": 57,
+  "dir": "t0.1-dry0.8"
+ },
+ {
+  "setting": "temperature 0.1 + frequency penalty 0.5",
+  "attempts": 28,
+  "pass": 29,
+  "loop": 43,
+  "stuck": 29,
+  "turn_cap": 64,
+  "dir": "t0.1-frequency0.5"
+ },
+ {
+  "setting": "temperature 0.7",
+  "attempts": 28,
+  "pass": 39,
+  "loop": 18,
+  "stuck": 4,
+  "turn_cap": 46,
+  "dir": "t0.7"
+ },
+ {
+  "setting": "temperature 0.7 + repetition penalty 1.1",
+  "attempts": 28,
+  "pass": 46,
+  "loop": 18,
+  "stuck": 7,
+  "turn_cap": 43,
+  "dir": "t0.7-repeat1.1"
+ },
+ {
+  "setting": "temperature 0.7 + top_p 0.95 + min_p 0.05",
+  "attempts": 28,
+  "pass": 46,
+  "loop": 18,
+  "stuck": 0,
+  "turn_cap": 32,
+  "dir": "t0.7-minp"
+ },
+ {
+  "setting": "temperature 1.0",
+  "attempts": 28,
+  "pass": 46,
+  "loop": 14,
+  "stuck": 4,
+  "turn_cap": 39,
+  "dir": "t1.0"
+ }
+]

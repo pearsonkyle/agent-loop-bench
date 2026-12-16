@@ -1,0 +1,21 @@
+{
+ "setting": "temperature 0.1 (ranked; Liquid's card)",
+ "sampling": {
+  "temperature": 0.1,
+  "top_k": 50,
+  "presence_penalty": 0.0,
+  "frequency_penalty": 0.0,
+  "repeat_penalty": 1.0,
+  "dry_multiplier": 0.0,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  }
+ },
+ "attempt_timeout": 7200,
+ "max_turns": 40,
+ "max_tokens": 16384,
+ "context_window": 131072,
+ "harness": "pi 0.73.1",
+ "server": "llama.cpp 9c003a9",
+ "hardware": "4 CPU cores, no GPU"
+}
