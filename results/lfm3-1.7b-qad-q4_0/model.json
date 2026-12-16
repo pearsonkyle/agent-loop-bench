@@ -1,0 +1,14 @@
+{
+ "base_model": "LiquidAI/LFM3-1.7B",
+ "format": "gguf",
+ "id": "lfm3-1.7b-qad-q4_0",
+ "kind": "quantization-aware distillation",
+ "name": "LFM3-1.7B QAD",
+ "organization": "Liquid AI",
+ "params_b": 1.73,
+ "profile": "none_think-off",
+ "quant": "Q4_0",
+ "sha256": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
+ "weights_file": "LFM3-1.7B-QAD-Q4_0.gguf",
+ "weights_repo": "LiquidAI/LFM3-1.7B-GGUF"
+}
