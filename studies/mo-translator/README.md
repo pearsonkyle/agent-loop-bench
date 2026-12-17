@@ -71,3 +71,17 @@ These experiments use the [Quant-Tuner journal data](https://github.com/pearsonk
 Both LFM runs repeated the same failed operation in the database join, beginning at step two and running up to the 12-turn cap. The other eleven tasks terminated. The journal trial preserved the same six solutions and made one additional call. On the separate translator probes, numeric answers in the requested format improved from four to nine out of nine. The long translation still lost its subject at every length. This trial remains unsuitable for promotion.
 
 The comparison includes per-task and total looped steps when the source records contain those counters. A null aggregate means at least one counter was unavailable. Timings include concurrent training and should not be used to claim a speedup.
+
+## Journal and clause comparison
+
+The [clause experiment](https://github.com/pearsonkyle/Quant-Tuner/tree/6fcf77d/scripts/mo_sft) continues each supervised journal adapter on 574 sentence pairs. The separate Gemma preference trial starts from the original decoder. Each comparison file includes hashes, task outcomes, calls, timing and token counts for both sides.
+
+| Trial | Solved | Looped steps / total steps | Calls | Completion tokens | Translator MCP first action |
+|---|---:|---:|---:|---:|---:|
+| Gemma stock | 7/12 | 0/43 | 31 | 1,133 | 23/24 |
+| [Gemma journal preferences](gemma-context.json) | 7/12 | 0/42 | 30 | 1,089 | 23/24 |
+| [Gemma supervised journals](gemma-journal.json) | 7/12 | 0/41 | 29 | 1,065 | 22/24 |
+| [Gemma plus clauses](gemma-clauses.json) | 7/12 | 0/41 | 29 | 1,051 | 22/24 |
+| [LFM plus clauses](lfm-clauses.json) | 6/12 | 10/62 | 51 | 2,171 | 21/24 |
+
+Every trial retained all previously solved tasks. None added a solution. Gemma used fewer calls and tokens, but both supervised variants missed an additional first action in the translator test. All three Gemma trials omitted the deadline from a loan request. LFM still repeated a failed join and lost one exact speech transcription after the clause update. No trial qualified for website promotion.
