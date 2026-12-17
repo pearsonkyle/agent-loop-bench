@@ -181,3 +181,16 @@ The [paired results](comparison-208-212.json) compare each deployed IQ4_XS decod
 Both Gemma candidates completed the six app workflows and six in-process MCP workflows. Both lost the duplicate issue task in Loop Bench. They changed the resolution but left the status open. They also gave an incorrect tone explanation in one of the longer teaching exchanges. Both LFM candidates lost the two-hop document task. The preference round increased LFM loops and cost despite improved preference loss.
 
 The app's new [dictionary-assisted follow-ups](https://github.com/pearsonkyle/free-live-translator/tree/aa22115/eval/word-choice-v1) are a separate test. The scores here use the original tutor route and raw harness responses. The times are single observations during concurrent training. No checkpoint from this comparison qualified for deployment.
+
+### First differing token experiment
+
+The [training experiment](https://github.com/pearsonkyle/Quant-Tuner/tree/d10a4e8/scripts/mo_sft) compared two actions after the same prefix. Each model trained on 320 library and fieldwork pairs. The [development results](comparison-completion.json) cover 80 museum examples with separate vocabulary and related templates. They measure which of two next tokens the model prefers. They cannot establish whether the model can generate a complete answer.
+
+Gemma 212 stayed at 60/80. No round qualified for export. LFM 208 improved from 55 to 59 by recognizing four more already complete records. It still preferred retrying a locked edit in all ten cases. The selected LFM round used the same short calibration as the earlier diagnostic builds.
+
+| Decoder | Core | Transfer | First MCP action | Strict native 32K | Harness solved | Tasks with loops | Calls | Output tokens | Median seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| LFM deployed | 10/12 | 7/12 | 21/24 | 3/6 | 6/12 | 1 | 51 | 2236 | 17.45 |
+| [LFM 208, round 3](lfm-step-208-completion.json) | 11/12 | 8/12 | 19/24 | 3/6 | 5/12 | 1 | 64 | 2636 | 7.85 |
+
+Both decoders passed six app workflows and six in-process MCP workflows. In the separate harness, the candidate lost the two-hop document lookup and got stuck on the database join. It matched the supervised snapshot on both translation scores and tasks solved. Training ran concurrently, so the timing difference needs an isolated repeat. Neither model advanced to release.
