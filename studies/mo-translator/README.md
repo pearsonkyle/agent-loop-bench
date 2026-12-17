@@ -209,3 +209,18 @@ The [paired measurements](comparison-256.json) record the adapter window and dec
 Both models gained one core and one transfer translation but each lost a harness task. LFM got stuck on the schema and join tasks despite passing all 12 fixed recovery checks. Gemma missed the duplicate issue and passed 9/12 recovery checks. Both passed all six in-process MCP workflows. LFM passed all six app workflows. Gemma passed five. It saved the two requested cards but asked an unrelated question instead of confirming the save.
 
 At 32K, LFM matched the requested content on 5/6 and Gemma on 6/6. Gemma added commentary to a translation and restated the instructions around the requested quantity. The strict score counts those formatting errors. Timings reflect single runs under substantial concurrent load and cannot isolate the effect of training. Browser performance remains unverified at this context length. Neither checkpoint qualified for promotion.
+
+### Response to tool errors
+
+Replaying the saved 256-window trajectories with compare.py gives the following counts. Each run has twelve tasks. The retry control is counted separately because a temporary rate limit requires another attempt.
+
+| Decoder | Looped steps | Calls repeated after errors | Consecutive identical errors | Retry control solved |
+|---|---:|---:|---:|---:|
+| LFM deployed | 10 | 9 | 8 | Yes |
+| LFM 252 | 19 | 17 | 15 | Yes |
+| Gemma deployed | 0 | 0 | 0 | No |
+| Gemma 276 | 0 | 0 | 0 | No |
+
+The middle two columns exclude the retry control. The first counts identical calls immediately following a likely error. The second counts consecutive requests whose last tool response shows the same explicit error from the same tool, even when the model changes arguments. A final call at the turn limit may have no subsequent request showing its result. Missing trajectories yield unavailable counts. These diagnostics supplement the original loop and completion checks. A model can avoid repeats by giving up too early.
+
+LFM 252 repeated failed calls eight times on the schema task and nine times on the join task. The next training experiment uses separate science notebook and language-learning examples. No harness answers are included.

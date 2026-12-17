@@ -1,9 +1,62 @@
 """Score complete, paired Mo MCP runs. The output contains no transcripts."""
 
 import json
-from pathlib import Path
 import statistics
 import sys
+from pathlib import Path
+
+
+def error_sequences(events):
+    """Adjacent identical tool errors, even if the model rewrites the arguments."""
+    previous = None
+    count = 0
+    for event in events:
+        messages = event.get("request", {}).get("messages", [])
+        if not messages:
+            continue
+        last = messages[-1]
+        text = last.get("content")
+        key = None
+        if last["role"] == "tool" and isinstance(text, str) and text.startswith("error:"):
+            calls = messages[-2].get("tool_calls", []) if len(messages) > 1 else []
+            if len(calls) == 1:
+                key = (calls[0]["function"]["name"], " ".join(text.split()))
+        count += key is not None and previous == key
+        previous = key
+    return count
+
+
+def error_diagnostics(folder, rows):
+    if not all({"trap", "attempt", "errors_followed", "repeat_after_error"} <= r.keys() for r in rows):
+        return None
+    by_task = {}
+    for r in rows:
+        same, total = r["repeat_after_error"], r["errors_followed"]
+        if type(same) is not int or type(total) is not int or not 0 <= same <= total < r["steps"]:
+            raise ValueError("Invalid error counters")
+        path = folder / "mo/trajectories" / (r["attempt"] + ".json")
+        repeated = None
+        if path.is_file():
+            trajectory = json.loads(path.read_text())
+            if trajectory["attempt"] != r["attempt"] or trajectory["task"] != r["task"]:
+                raise ValueError("Mismatched trajectory")
+            if trajectory.get("proxy_log"):
+                repeated = error_sequences(trajectory["proxy_log"])
+        by_task[r["task"]] = dict(
+            retry_control=r["trap"] == "mcp-retry-control",
+            errors_followed=total,
+            repeated_calls=same,
+            repeated_errors=repeated,
+        )
+    ordinary = [v for v in by_task.values() if not v["retry_control"]]
+    return dict(
+        tasks=by_task,
+        repeated_calls=sum(v["repeated_calls"] for v in ordinary),
+        repeated_errors=sum(v["repeated_errors"] for v in ordinary)
+        if all(v["repeated_errors"] is not None for v in ordinary)
+        else None,
+        retry_controls_solved=sum(r["success"] for r in rows if by_task[r["task"]]["retry_control"]),
+    )
 
 
 def read(folder):
@@ -33,6 +86,7 @@ def read(folder):
         keys.append("looped_steps")
     return dict(
         **meta,
+        errors=error_diagnostics(folder, rows),
         steps=sum(r["steps"] for r in rows),
         looped_steps=sum(r["looped_steps"] for r in rows) if have_steps else None,
         tasks={r["task"]: {k: r[k] for k in keys} for r in rows},

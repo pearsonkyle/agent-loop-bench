@@ -1,6 +1,8 @@
 import runpy
 from pathlib import Path
+
 import pytest
+
 from agent_loop_bench.harnesses import kill_strays
 
 study = runpy.run_path(str(Path(__file__).parents[1] / "studies/mo-translator/compare.py"))
@@ -64,3 +66,36 @@ def test_model_errors_block_promotion_but_keep_the_run(tmp_path):
     assert not study["compare"](failed, failed)["cleared"]
     with pytest.raises(ValueError):
         score("infra_error")
+
+
+def test_repeated_error_even_after_changed_arguments(tmp_path):
+    def event(value, message):
+        call = dict(function=dict(name="fetch", arguments=value))
+        return dict(
+            request=dict(messages=[dict(role="assistant", tool_calls=[call]), dict(role="tool", content=message)])
+        )
+
+    events = [event("a", "error: unknown key"), event("b", "error:  unknown key"), event("b", "success")]
+    assert study["error_sequences"](events + events) == 2
+    assert study["error_sequences"]([event("1", "error: x"), event("1", "error: y")]) == 0
+    rows = [
+        dict(
+            task="retry",
+            attempt="a",
+            trap="mcp-retry-control",
+            steps=4,
+            errors_followed=2,
+            repeat_after_error=2,
+            success=True,
+        ),
+        dict(task="repair", attempt="b", trap=None, steps=3, errors_followed=1, repeat_after_error=1, success=False),
+    ]
+    diagnostics = study["error_diagnostics"]
+    assert diagnostics(tmp_path, [{}]) is None
+    result = diagnostics(tmp_path, rows)
+    assert result["repeated_calls"] == 1
+    assert result["retry_controls_solved"] == 1
+    assert result["repeated_errors"] is None
+    rows[1]["repeat_after_error"] = 2
+    with pytest.raises(ValueError, match="counter"):
+        diagnostics(tmp_path, rows)
