@@ -28,3 +28,28 @@ def test_mo_regression():
     assert not compare(run(), run(loop=True))["cleared"]
     with pytest.raises(ValueError):
         compare(run(), dict(run(), script="v2"))
+
+
+def test_model_errors_block_promotion_but_keep_the_run(tmp_path):
+    import json
+
+    keys = ("loop", "stuck", "malformed_calls", "calls", "completion_tokens", "seconds")
+    rows = [
+        dict.fromkeys(keys, 0)
+        | dict(task=str(i), suite="mcp", harness="mo-mcp", sample=0, steps=1, ended="finished", success=True)
+        for i in range(12)
+    ]
+    folder = tmp_path / "mo"
+    folder.mkdir()
+    (tmp_path / "study.json").write_text('{"options":[],"script":"x"}')
+
+    def score(ending):
+        rows[0].update(ended=ending, success=False)
+        (folder / "attempts.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        return study["read"](tmp_path)
+
+    failed = score("model_error")
+    assert failed["unfinished"] == 1
+    assert not study["compare"](failed, failed)["cleared"]
+    with pytest.raises(ValueError):
+        score("infra_error")

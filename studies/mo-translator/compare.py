@@ -17,7 +17,7 @@ def read(folder):
             or r["harness"] != "mo-mcp"
             or r["sample"] != 0
             or not r["steps"]
-            or r["ended"] not in ("finished", "turn_cap", "token_cap", "timeout")
+            or r["ended"] not in ("finished", "turn_cap", "token_cap", "timeout", "model_error")
             for r in rows
         )
     ):
