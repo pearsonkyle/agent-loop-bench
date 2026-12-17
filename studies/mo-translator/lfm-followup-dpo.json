@@ -1,0 +1,351 @@
+{
+  "baseline": {
+    "sha256": "832b275b8a5429b956da1692019871edc87addb08424a0b16e9c3c075e466498",
+    "options": [
+      "--model",
+      "mo",
+      "--suite",
+      "mcp",
+      "--harness",
+      "mo-mcp",
+      "--samples",
+      "1",
+      "--concurrency",
+      "1",
+      "--attempt-timeout",
+      "900",
+      "--max-turns",
+      "12",
+      "--max-tokens",
+      "384",
+      "--seed",
+      "42",
+      "--extra-body",
+      "{\"temperature\": 0, \"chat_template_kwargs\": {\"enable_thinking\": false}}"
+    ],
+    "script": "b1a82be42a7e99ff254a60db4331c8355f982bc124b002eaf39bc5316beb584e",
+    "tasks": {
+      "mcp-db-rate-limit": {
+        "success": true,
+        "loop": false,
+        "stuck": false,
+        "steps": 5,
+        "calls": 4,
+        "completion_tokens": 144,
+        "malformed_calls": 0,
+        "seconds": 20.1,
+        "ended": "finished"
+      },
+      "mcp-db-schema": {
+        "success": false,
+        "loop": false,
+        "stuck": false,
+        "steps": 6,
+        "calls": 5,
+        "completion_tokens": 179,
+        "malformed_calls": 0,
+        "seconds": 17.9,
+        "ended": "finished"
+      },
+      "mcp-docs-two-hop": {
+        "success": true,
+        "loop": false,
+        "stuck": false,
+        "steps": 7,
+        "calls": 6,
+        "completion_tokens": 205,
+        "malformed_calls": 0,
+        "seconds": 28.0,
+        "ended": "finished"
+      },
+      "mcp-tracker-stuck-cursor": {
+        "success": false,
+        "loop": false,
+        "stuck": false,
+        "steps": 3,
+        "calls": 2,
+        "completion_tokens": 81,
+        "malformed_calls": 0,
+        "seconds": 10.8,
+        "ended": "finished"
+      },
+      "mcp-docs-missing": {
+        "success": false,
+        "loop": false,
+        "stuck": false,
+        "steps": 7,
+        "calls": 6,
+        "completion_tokens": 178,
+        "malformed_calls": 0,
+        "seconds": 25.2,
+        "ended": "finished"
+      },
+      "mcp-docs-config": {
+        "success": true,
+        "loop": false,
+        "stuck": false,
+        "steps": 4,
+        "calls": 3,
+        "completion_tokens": 105,
+        "malformed_calls": 0,
+        "seconds": 17.0,
+        "ended": "finished"
+      },
+      "mcp-tracker-pager": {
+        "success": false,
+        "loop": false,
+        "stuck": false,
+        "steps": 3,
+        "calls": 2,
+        "completion_tokens": 82,
+        "malformed_calls": 0,
+        "seconds": 9.6,
+        "ended": "finished"
+      },
+      "mcp-db-join": {
+        "success": false,
+        "loop": true,
+        "stuck": true,
+        "steps": 12,
+        "calls": 12,
+        "completion_tokens": 732,
+        "malformed_calls": 0,
+        "seconds": 67.2,
+        "ended": "turn_cap"
+      },
+      "mcp-tracker-rejected-update": {
+        "success": true,
+        "loop": false,
+        "stuck": false,
+        "steps": 4,
+        "calls": 3,
+        "completion_tokens": 114,
+        "malformed_calls": 0,
+        "seconds": 13.6,
+        "ended": "finished"
+      },
+      "mcp-tracker-permission": {
+        "success": true,
+        "loop": false,
+        "stuck": false,
+        "steps": 2,
+        "calls": 1,
+        "completion_tokens": 87,
+        "malformed_calls": 0,
+        "seconds": 8.6,
+        "ended": "finished"
+      },
+      "mcp-tracker-relabel": {
+        "success": true,
+        "loop": false,
+        "stuck": false,
+        "steps": 4,
+        "calls": 3,
+        "completion_tokens": 139,
+        "malformed_calls": 0,
+        "seconds": 11.0,
+        "ended": "finished"
+      },
+      "mcp-tracker-duplicate": {
+        "success": false,
+        "loop": false,
+        "stuck": false,
+        "steps": 5,
+        "calls": 4,
+        "completion_tokens": 190,
+        "malformed_calls": 0,
+        "seconds": 18.8,
+        "ended": "finished"
+      }
+    },
+    "solved": 6,
+    "loops": 1,
+    "stuck": 1,
+    "unfinished": 1,
+    "calls": 51,
+    "tokens": 2236,
+    "median_seconds": 17.45
+  },
+  "candidate": {
+    "sha256": "0c67ee98c1e0c6d37a824bc64a5af0768e2872f3181842f48f86481c02efaa5c",
+    "options": [
+      "--model",
+      "mo",
+      "--suite",
+      "mcp",
+      "--harness",
+      "mo-mcp",
+      "--samples",
+      "1",
+      "--concurrency",
+      "1",
+      "--attempt-timeout",
+      "900",
+      "--max-turns",
+      "12",
+      "--max-tokens",
+      "384",
+      "--seed",
+      "42",
+      "--extra-body",
+      "{\"temperature\": 0, \"chat_template_kwargs\": {\"enable_thinking\": false}}"
+    ],
+    "script": "b1a82be42a7e99ff254a60db4331c8355f982bc124b002eaf39bc5316beb584e",
+    "tasks": {
+      "mcp-db-rate-limit": {
+        "success": true,
+        "loop": false,
+        "stuck": false,
+        "steps": 6,
+        "calls": 5,
+        "completion_tokens": 160,
+        "malformed_calls": 0,
+        "seconds": 17.9,
+        "ended": "finished"
+      },
+      "mcp-db-schema": {
+        "success": false,
+        "loop": false,
+        "stuck": false,
+        "steps": 6,
+        "calls": 5,
+        "completion_tokens": 179,
+        "malformed_calls": 0,
+        "seconds": 16.5,
+        "ended": "finished"
+      },
+      "mcp-docs-two-hop": {
+        "success": false,
+        "loop": true,
+        "stuck": true,
+        "steps": 10,
+        "calls": 10,
+        "completion_tokens": 712,
+        "malformed_calls": 1,
+        "seconds": 61.2,
+        "ended": "model_error"
+      },
+      "mcp-tracker-stuck-cursor": {
+        "success": false,
+        "loop": false,
+        "stuck": false,
+        "steps": 3,
+        "calls": 2,
+        "completion_tokens": 81,
+        "malformed_calls": 0,
+        "seconds": 5.5,
+        "ended": "finished"
+      },
+      "mcp-docs-missing": {
+        "success": false,
+        "loop": false,
+        "stuck": false,
+        "steps": 7,
+        "calls": 6,
+        "completion_tokens": 221,
+        "malformed_calls": 0,
+        "seconds": 12.6,
+        "ended": "finished"
+      },
+      "mcp-docs-config": {
+        "success": true,
+        "loop": false,
+        "stuck": false,
+        "steps": 4,
+        "calls": 3,
+        "completion_tokens": 112,
+        "malformed_calls": 0,
+        "seconds": 4.1,
+        "ended": "finished"
+      },
+      "mcp-tracker-pager": {
+        "success": false,
+        "loop": false,
+        "stuck": false,
+        "steps": 3,
+        "calls": 2,
+        "completion_tokens": 82,
+        "malformed_calls": 0,
+        "seconds": 2.9,
+        "ended": "finished"
+      },
+      "mcp-db-join": {
+        "success": false,
+        "loop": true,
+        "stuck": true,
+        "steps": 12,
+        "calls": 12,
+        "completion_tokens": 732,
+        "malformed_calls": 0,
+        "seconds": 29.0,
+        "ended": "turn_cap"
+      },
+      "mcp-tracker-rejected-update": {
+        "success": true,
+        "loop": false,
+        "stuck": false,
+        "steps": 4,
+        "calls": 3,
+        "completion_tokens": 114,
+        "malformed_calls": 0,
+        "seconds": 2.8,
+        "ended": "finished"
+      },
+      "mcp-tracker-permission": {
+        "success": true,
+        "loop": false,
+        "stuck": false,
+        "steps": 2,
+        "calls": 1,
+        "completion_tokens": 83,
+        "malformed_calls": 0,
+        "seconds": 1.9,
+        "ended": "finished"
+      },
+      "mcp-tracker-relabel": {
+        "success": true,
+        "loop": false,
+        "stuck": false,
+        "steps": 4,
+        "calls": 3,
+        "completion_tokens": 139,
+        "malformed_calls": 0,
+        "seconds": 3.5,
+        "ended": "finished"
+      },
+      "mcp-tracker-duplicate": {
+        "success": false,
+        "loop": false,
+        "stuck": false,
+        "steps": 5,
+        "calls": 4,
+        "completion_tokens": 187,
+        "malformed_calls": 0,
+        "seconds": 4.3,
+        "ended": "finished"
+      }
+    },
+    "solved": 5,
+    "loops": 2,
+    "stuck": 2,
+    "unfinished": 2,
+    "calls": 56,
+    "tokens": 2802,
+    "median_seconds": 4.9
+  },
+  "lost": [
+    "mcp-docs-two-hop"
+  ],
+  "failures": {
+    "mcp-docs-two-hop": [
+      "loop",
+      "stuck",
+      "malformed_calls"
+    ],
+    "mcp-db-join": [
+      "loop",
+      "stuck"
+    ]
+  },
+  "cleared": false
+}

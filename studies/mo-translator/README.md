@@ -34,3 +34,14 @@ The first trial used partial supervised checkpoints (48/1,526 LFM windows and 52
 | [Gemma trial](gemma-early-dpo.json) | 7/12 | 0 | 0 | 32 vs 31 | 1,180 vs 1,133 |
 
 Both retained every previously solved task. LFM still looped on the join. Gemma cleared the loop comparison but lost an action in the separate translator MCP test. Both consumed more calls and tokens. Later comparison files prefixed with the model name and sft-dpo contain the final checkpoint link, paired counts and deployment gate status once a fully calibrated research checkpoint is available.
+
+## Follow-up behavior
+
+The expanded trial used 556 preference pairs, including 200 follow-up examples after lookups, saves, missing results and other classroom turns. It used partial checkpoints at 56 LFM windows and 52 Gemma windows. The two LFM trials start from different supervised checkpoints, so their differences cannot be attributed to the additional examples alone.
+
+| Trial | Solved | Looped | Unfinished | Calls | Completion tokens |
+|---|---:|---:|---:|---:|---:|
+| [LFM with follow-ups](lfm-followup-dpo.json) | 5/12 | 2 | 2 | 56 | 2,802 |
+| [Gemma with follow-ups](gemma-followup-dpo.json) | 7/12 | 0 | 0 | 31 | 1,122 |
+
+LFM lost the two-hop documentation task after a malformed tool call and remained stuck on the join. Gemma retained the same seven solutions and used eleven fewer completion tokens than stock. That small difference does not establish a speed improvement. No trial has qualified for the website.
