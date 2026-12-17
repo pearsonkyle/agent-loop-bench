@@ -111,3 +111,15 @@ The next comparison uses the same checkpoint weights as the starting point and u
 | [Gemma 112 + DPO](gemma-step-112-dpo.json) | 7/12 | 0/42 | 30 | 1,141 | 3.35 |
 
 LFM retained both loops. On the separate tutor checks, its score recovered from 12 to 14 of 14. Gemma recovered the three missing retrievals at 8K but added extra text to each. Gemma's tutor score fell from 13 to 12 of 14, and its first-action MCP score fell from 23 to 22 of 24. Both models kept their post-supervision translation scores. These are small single-run diagnostics under varying load. Neither trial cleared the release requirements.
+
+### Classroom catalog trials at window 112
+
+Each [catalog trial](https://github.com/pearsonkyle/Quant-Tuner/tree/c02302f/scripts/mo_sft) starts from the supervised snapshot. The 360 training pairs cover nine decisions, including how to follow a reference, report an empty search and recognize a circular reference. Development uses 90 pairs with a different catalog. Standard preference training selected round three for Gemma. No LFM round improved the development preference count. The other arm adds chosen-answer supervision, emphasizes the first differing token and raises the learning rate.
+
+| Snapshot | Solved | Looped steps / total steps | Calls | Completion tokens | Median seconds |
+|---|---:|---:|---:|---:|---:|
+| [Gemma standard](gemma-step-112-classroom.json) | 7/12 | 0/42 | 30 | 1,106 | 6.35 |
+| [LFM extra supervision](lfm-step-112-contrastive.json) | 3/12 | 26/69 | 60 | 2,638 | 11.00 |
+| [Gemma extra supervision](gemma-step-112-contrastive.json) | 4/12 | 0/34 | 22 | 1,528 | 7.05 |
+
+Standard Gemma retained all seven deployed solutions. Its separate translator checks still missed two workflow confirmations and two of 24 first actions. With extra supervision, both models improved their catalog development scores but lost three previously solved harness tasks each. LFM repeated calls on three tasks. Gemma avoided loops but lost two database tasks and a configuration lookup while producing more tokens. Check solved tasks and completion costs alongside repetition. None of these checkpoints was promoted.
