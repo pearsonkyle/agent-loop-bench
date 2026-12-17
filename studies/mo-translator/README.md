@@ -245,3 +245,16 @@ LFM gained two transfer translations (7 to 9 of 12). Core translation stayed at 
 The `empty_search_repeats` counter measures a second failure mode. After a tool returns an empty results array with no next cursor, does the model immediately repeat the same search? The comparison ignores whitespace and changes to the result limit. A different tool, query, page, or filter counts as a different request. The diagnostic is limited to single calls with an explicit query field. It supplements the standard loop detector and does not change the task score.
 
 Replaying the retry DPO comparison above found 11 such repeats on LFM's two-hop task and none on the deployed control. The two runs had identical counts of repeated calls after explicit errors.
+
+### Query reformulation at the 256-window checkpoint
+
+The [search experiment](comparison-search-256.json) used 960 training and 120 development pairs per model. Both started from the retained SFT checkpoint. LFM increased preferred next decisions from 87 to 108. Gemma remained at 108 and missed all ten timeout decisions, so it did not advance to generation. The following numbers come from sequential runs of the deployed and intermediate IQ4_XS decoders using the short calibration.
+
+| Decoder | Solved | Loops | Looped steps | Unchanged empty searches | Calls | Output tokens | Median seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| LFM deployed | 6/12 | 1 | 10 | 0 | 51 | 2236 | 3.90 |
+| LFM 252 + search DPO | 3/12 | 3 | 23 | 1 | 68 | 3035 | 3.25 |
+
+Changing the query reduced identical searches relative to the earlier retry trial. The model still exhausted its turn budget while reformulating searches. The missing-document task triggered a near-repeat loop. The schema and join tasks both looped. The candidate solved the rate-limit control.
+
+Core translation stayed at 10/12 and transfer rose from 7 to 9 of 12. Strict native 32K stayed at 3/6. First MCP actions fell from 21 to 17 of 24. Both app and MCP workflows passed 6/6 on each decoder, but candidate median times increased from 1089 to 1354 ms and 1180 to 1256 ms respectively. We rejected this candidate. These single-run times only describe the paired run.
