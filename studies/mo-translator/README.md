@@ -194,3 +194,18 @@ Gemma 212 stayed at 60/80. No round qualified for export. LFM 208 improved from 
 | [LFM 208, round 3](lfm-step-208-completion.json) | 11/12 | 8/12 | 19/24 | 3/6 | 5/12 | 1 | 64 | 2636 | 7.85 |
 
 Both decoders passed six app workflows and six in-process MCP workflows. In the separate harness, the candidate lost the two-hop document lookup and got stuck on the database join. It matched the supervised snapshot on both translation scores and tasks solved. Training ran concurrently, so the timing difference needs an isolated repeat. Neither model advanced to release.
+
+### Scheduled comparison at the 256-window threshold
+
+The [paired measurements](comparison-256.json) record the adapter window and decoder digest. The monitor evaluated LFM first. Gemma continued training while it waited. The saved adapters came from windows 252 and 276 respectively. Both use the short diagnostic calibration. LFM's interrupted run was discarded and all checks were repeated against the same decoder digest.
+
+| Decoder | Core | Transfer | First MCP action | Strict native 32K | Harness solved | Tasks with loops | Calls | Output tokens | Median seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| LFM deployed | 10/12 | 7/12 | 21/24 | 3/6 | 6/12 | 1 | 51 | 2236 | 17.45 |
+| [LFM 252](lfm-step-256.json) | 11/12 | 8/12 | 18/24 | 3/6 | 5/12 | 2 | 67 | 2986 | 72.85 |
+| Gemma deployed | 11/12 | 10/12 | 23/24 | 4/6 | 7/12 | 0 | 31 | 1133 | 9.95 |
+| [Gemma 276](gemma-step-256.json) | 12/12 | 11/12 | 23/24 | 4/6 | 6/12 | 0 | 30 | 1162 | 23.95 |
+
+Both models gained one core and one transfer translation but each lost a harness task. LFM got stuck on the schema and join tasks despite passing all 12 fixed recovery checks. Gemma missed the duplicate issue and passed 9/12 recovery checks. Both passed all six in-process MCP workflows. LFM passed all six app workflows. Gemma passed five. It saved the two requested cards but asked an unrelated question instead of confirming the save.
+
+At 32K, LFM matched the requested content on 5/6 and Gemma on 6/6. Gemma added commentary to a translation and restated the instructions around the requested quantity. The strict score counts those formatting errors. Timings reflect single runs under substantial concurrent load and cannot isolate the effect of training. Browser performance remains unverified at this context length. Neither checkpoint qualified for promotion.
