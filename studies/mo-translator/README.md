@@ -138,3 +138,16 @@ The [conversation results](conversation-112.json) cover the same six IQ4_XS deco
 | LFM 112 + DPO | 4/12 | 0/4 | 1,075.5 | 15 | 0/7 |
 
 Gemma added an English gloss when asked to return only a character and its reading. Both trained Gemma versions also combined two age expressions in one question on the earlier practice set. LFM echoed instructions and relied on the app dictionary for all seven Mandarin readings. The written check uses a limited vocabulary and does not measure spoken pronunciation. Times are single samples collected during training. Shorter times alone do not establish an improvement. No trial cleared the combined requirements.
+
+### Repetition during conversation practice
+
+The [LFM coaching comparison](lfm-step-112-coaching-rate.json) uses the same window-112 decoder and calibration as the earlier diagnostic experiments. The [training examples](https://github.com/pearsonkyle/Quant-Tuner/blob/786e671/scripts/mo_sft/coaching.py) target quantity corrections, Mandarin readings and short Cantonese conversations. There were 270 training preferences and 90 development preferences. The original learning rates produced no eligible adapter for either model. At a higher rate, LFM improved from 61 to 65 preferred answers in round two. Round three exceeded the general development loss limit. Gemma remained at 88 with both rates.
+
+| LFM decoder | Solved | Tasks with loops | Unfinished | Calls | Completion tokens | Median seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| Deployed | 6/12 | 1 | 1 | 51 | 2,236 | 17.45 |
+| Coaching trial | 6/12 | 1 | 2 | 60 | 2,618 | 9.80 |
+
+The coaching trial lost four first actions on the separate 24-case MCP suite. It matched six of twelve conversation turns, up from four, but three replies repeated the same phrase until the output limit. The slowest turn took 61.1 seconds compared with 5.3 seconds for the deployed model. Three of six 32K native checks passed. The candidate was rejected.
+
+The [website guard](https://github.com/pearsonkyle/free-live-translator/commit/857209c) subsequently detected the three repetitive replies in a replay of 566 stored tutor turns. These scores use raw outputs before that intervention. The MCP harness has no access to the website guard.
