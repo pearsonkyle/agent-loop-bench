@@ -23,3 +23,14 @@ python3 "$study/compare.py" out/base out/new > out/paired.json
 ```
 
 The comparison rejects mismatched harnesses and incomplete results. A candidate must retain each solved task, finish all tasks, avoid malformed calls and show no detected loops. Review the remaining wrong answers, token use and latency before deployment. No task transcripts enter the preference data.
+
+## Early preference trials
+
+The first trial used partial supervised checkpoints (48/1,526 LFM windows and 52/1,526 Gemma windows), then one epoch on 356 synthetic preference pairs. These are exploratory IQ4_XS decoders with the original short calibration. They are excluded from the production catalog.
+
+| Trial | Solved | Any loop | Stuck | Calls vs stock | Completion tokens vs stock |
+|---|---:|---:|---:|---:|---:|
+| [LFM trial](lfm-early-dpo.json) | 6/12 | 1 | 1 | 53 vs 51 | 2,319 vs 2,236 |
+| [Gemma trial](gemma-early-dpo.json) | 7/12 | 0 | 0 | 32 vs 31 | 1,180 vs 1,133 |
+
+Both retained every previously solved task. LFM still looped on the join. Gemma cleared the loop comparison but lost an action in the separate translator MCP test. Both consumed more calls and tokens. Later comparison files prefixed with the model name and sft-dpo contain the final checkpoint link, paired counts and deployment gate status once a fully calibrated research checkpoint is available.
