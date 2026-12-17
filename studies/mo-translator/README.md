@@ -58,3 +58,16 @@ To isolate the effect of the preference update, we quantized the exact pre-DPO w
 | [Gemma plus DPO](gemma-followup-dpo.json) | 7/12 | 0 | 31 | 1,122 | 22/24 |
 
 The extra LFM loop was already present before DPO. Neither preference update changed the number of multi-step solutions. LFM recovered the English sentence-checking case on the [translator's distinct MCP suite](https://github.com/pearsonkyle/free-live-translator/tree/main/eval/mcp-v1). Both trials still scored below stock there. Latency was measured on a shared machine and varied with concurrent jobs.
+
+## Long-document training trials
+
+These experiments use the [Quant-Tuner journal data](https://github.com/pearsonkyle/Quant-Tuner/tree/6dd9862/scripts/mo_sft). Each trial starts with a frozen base decoder and learns a rank-32 projection update on school journals at 4K, 8K and 32K. Native testing used IQ4_XS and the original 128-chunk calibration. The final release run uses a separate calibration. These comparisons use the same single-sample 12-task MCP harness as stock. The training prompts exclude benchmark trajectories.
+
+| Trial | Solved | Looped steps / total steps | Calls | Completion tokens |
+|---|---:|---:|---:|---:|
+| LFM stock | 6/12 | 10/62 | 51 | 2,236 |
+| [LFM supervised journals](lfm-journal.json) | 6/12 | 10/63 | 52 | 2,213 |
+
+Both LFM runs repeated the same failed operation in the database join, beginning at step two and running up to the 12-turn cap. The other eleven tasks terminated. The journal trial preserved the same six solutions and made one additional call. On the separate translator probes, numeric answers in the requested format improved from four to nine out of nine. The long translation still lost its subject at every length. This trial remains unsuitable for promotion.
+
+The comparison includes per-task and total looped steps when the source records contain those counters. A null aggregate means at least one counter was unavailable. Timings include concurrent training and should not be used to claim a speedup.

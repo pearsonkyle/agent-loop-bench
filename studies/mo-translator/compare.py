@@ -23,8 +23,18 @@ def read(folder):
     ):
         raise ValueError("Incomplete or invalid MCP run")
     keys = ["success", "loop", "stuck", "steps", "calls", "completion_tokens", "malformed_calls", "seconds", "ended"]
+    # Early exports may omit loop counters. Never report missing values as zero.
+    have_steps = all("looped_steps" in row for row in rows)
+    if have_steps:
+        for row in rows:
+            n = row["looped_steps"]
+            if type(n) is not int or not 0 <= n <= row["steps"]:
+                raise ValueError("Invalid count of looped steps")
+        keys.append("looped_steps")
     return dict(
         **meta,
+        steps=sum(r["steps"] for r in rows),
+        looped_steps=sum(r["looped_steps"] for r in rows) if have_steps else None,
         tasks={r["task"]: {k: r[k] for k in keys} for r in rows},
         solved=sum(r["success"] for r in rows),
         loops=sum(r["loop"] for r in rows),

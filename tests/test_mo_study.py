@@ -50,6 +50,17 @@ def test_model_errors_block_promotion_but_keep_the_run(tmp_path):
 
     failed = score("model_error")
     assert failed["unfinished"] == 1
+    assert failed["looped_steps"] is None
+    for row in rows:
+        row.update(looped_steps=0)
+    rows[0].update(loop=True, steps=12, looped_steps=10)
+    stuck = score("turn_cap")
+    assert stuck["looped_steps"] == 10
+    assert stuck["steps"] == 23
+    assert stuck["tasks"]["0"]["looped_steps"] == 10
+    rows[0].update(looped_steps=13)
+    with pytest.raises(ValueError, match="looped steps"):
+        score("turn_cap")
     assert not study["compare"](failed, failed)["cleared"]
     with pytest.raises(ValueError):
         score("infra_error")
