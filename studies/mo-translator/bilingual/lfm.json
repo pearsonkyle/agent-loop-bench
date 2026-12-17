@@ -1,0 +1,141 @@
+{
+  "n": 12,
+  "totals": {
+    "en": {
+      "success": 6,
+      "loop": 1,
+      "stuck": 1,
+      "calls": 51,
+      "steps": 62,
+      "seconds": 54.6,
+      "completion_tokens": 2236,
+      "malformed_calls": 0,
+      "repeated_clause": 0,
+      "rejected_calls": 0,
+      "unfinished": 1,
+      "median_seconds": 3.4
+    },
+    "zh-Hans": {
+      "success": 3,
+      "loop": 2,
+      "stuck": 2,
+      "calls": 49,
+      "steps": 59,
+      "seconds": 56.0,
+      "completion_tokens": 2405,
+      "malformed_calls": 1,
+      "repeated_clause": 0,
+      "rejected_calls": 1,
+      "unfinished": 2,
+      "median_seconds": 2.7
+    }
+  },
+  "both": 3,
+  "en_only": 3,
+  "zh_only": 0,
+  "pairs": [
+    {
+      "task": "mcp-db-join",
+      "harness": "mo-mcp",
+      "sample": 0,
+      "seed": 17010652,
+      "en": false,
+      "zh-Hans": false
+    },
+    {
+      "task": "mcp-db-rate-limit",
+      "harness": "mo-mcp",
+      "sample": 0,
+      "seed": 86916162,
+      "en": true,
+      "zh-Hans": false
+    },
+    {
+      "task": "mcp-db-schema",
+      "harness": "mo-mcp",
+      "sample": 0,
+      "seed": 301584481,
+      "en": false,
+      "zh-Hans": false
+    },
+    {
+      "task": "mcp-docs-config",
+      "harness": "mo-mcp",
+      "sample": 0,
+      "seed": 193539208,
+      "en": true,
+      "zh-Hans": true
+    },
+    {
+      "task": "mcp-docs-missing",
+      "harness": "mo-mcp",
+      "sample": 0,
+      "seed": 758964575,
+      "en": false,
+      "zh-Hans": false
+    },
+    {
+      "task": "mcp-docs-two-hop",
+      "harness": "mo-mcp",
+      "sample": 0,
+      "seed": 453249443,
+      "en": true,
+      "zh-Hans": false
+    },
+    {
+      "task": "mcp-tracker-duplicate",
+      "harness": "mo-mcp",
+      "sample": 0,
+      "seed": 2146987911,
+      "en": false,
+      "zh-Hans": false
+    },
+    {
+      "task": "mcp-tracker-pager",
+      "harness": "mo-mcp",
+      "sample": 0,
+      "seed": 579593679,
+      "en": false,
+      "zh-Hans": false
+    },
+    {
+      "task": "mcp-tracker-permission",
+      "harness": "mo-mcp",
+      "sample": 0,
+      "seed": 615420193,
+      "en": true,
+      "zh-Hans": true
+    },
+    {
+      "task": "mcp-tracker-rejected-update",
+      "harness": "mo-mcp",
+      "sample": 0,
+      "seed": 1044198205,
+      "en": true,
+      "zh-Hans": true
+    },
+    {
+      "task": "mcp-tracker-relabel",
+      "harness": "mo-mcp",
+      "sample": 0,
+      "seed": 1643951718,
+      "en": true,
+      "zh-Hans": false
+    },
+    {
+      "task": "mcp-tracker-stuck-cursor",
+      "harness": "mo-mcp",
+      "sample": 0,
+      "seed": 453175372,
+      "en": false,
+      "zh-Hans": false
+    }
+  ],
+  "protocol": "81823e9c08dfee1dcef2e5161f85fb04d26450154764f48ae072e1e88bdacf4e",
+  "identity": {
+    "binary": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+    "model": "832b275b8a5429b956da1692019871edc87addb08424a0b16e9c3c075e466498",
+    "repeat_penalty": 1.0,
+    "ngl": 99
+  }
+}

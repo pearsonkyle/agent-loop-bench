@@ -87,3 +87,5 @@ the attempt counts as a failure in **Rejected**. The server can omit the final r
 and its token usage. Treat reported tokens and calls as lower bounds in those rows.
 The normal loop detector cannot inspect missing output. Other server or harness errors
 prevent comparison until investigated.
+
+See the [paired translator pilot](../studies/mo-translator/bilingual/README.md) for per-task results and limitations.
