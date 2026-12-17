@@ -1,0 +1,143 @@
+{
+  "translator": "286809b",
+  "rows": [
+    {
+      "model": "gemma",
+      "variant": "stock",
+      "sha256": "24b8afc69e20ef4a98ca4291c8756e56689fa0082473772a9ef599d3b8414958",
+      "paired_eval": "gemma-step-112.json",
+      "role": "baseline",
+      "dialogues": {
+        "turns": 11,
+        "echoes": 0,
+        "horse_extra": true,
+        "complete": 3,
+        "median_ms": 2690.5,
+        "rounds": 13
+      },
+      "readings": {
+        "verified": 7,
+        "unnatural": 0,
+        "followups": 6,
+        "dictionary_lines": 0,
+        "marked_lines": 7,
+        "repeated": 0
+      }
+    },
+    {
+      "model": "gemma",
+      "variant": "step-112",
+      "sha256": "1574d93568a378aa6a66f628d0405275746456b25937d3f6e7e9349ababd4fd7",
+      "paired_eval": "gemma-step-112.json",
+      "role": "candidate",
+      "dialogues": {
+        "turns": 11,
+        "echoes": 0,
+        "horse_extra": true,
+        "complete": 3,
+        "median_ms": 2606.0,
+        "rounds": 13
+      },
+      "readings": {
+        "verified": 6,
+        "unnatural": 1,
+        "followups": 6,
+        "dictionary_lines": 0,
+        "marked_lines": 7,
+        "repeated": 0
+      }
+    },
+    {
+      "model": "gemma",
+      "variant": "step-112-dpo",
+      "sha256": "792ebd7a987be9bea1bc477d483e0633608b676b9b4b9f4b41e032c5bf3bb4e6",
+      "paired_eval": "gemma-step-112-dpo.json",
+      "role": "candidate",
+      "dialogues": {
+        "turns": 10,
+        "echoes": 0,
+        "horse_extra": true,
+        "complete": 3,
+        "median_ms": 1853.5,
+        "rounds": 13
+      },
+      "readings": {
+        "verified": 6,
+        "unnatural": 1,
+        "followups": 6,
+        "dictionary_lines": 0,
+        "marked_lines": 7,
+        "repeated": 0
+      }
+    },
+    {
+      "model": "lfm",
+      "variant": "stock",
+      "sha256": "832b275b8a5429b956da1692019871edc87addb08424a0b16e9c3c075e466498",
+      "paired_eval": "lfm-step-112.json",
+      "role": "baseline",
+      "dialogues": {
+        "turns": 4,
+        "echoes": 4,
+        "horse_extra": false,
+        "complete": 0,
+        "median_ms": 1582.0,
+        "rounds": 15
+      },
+      "readings": {
+        "verified": 0,
+        "unnatural": 0,
+        "followups": 6,
+        "dictionary_lines": 7,
+        "marked_lines": 0,
+        "repeated": 0
+      }
+    },
+    {
+      "model": "lfm",
+      "variant": "step-112",
+      "sha256": "cb50510140e6f6ee5daa4e0a64772e97502d101ffd84b66840fe48b5c0956204",
+      "paired_eval": "lfm-step-112.json",
+      "role": "candidate",
+      "dialogues": {
+        "turns": 4,
+        "echoes": 4,
+        "horse_extra": false,
+        "complete": 0,
+        "median_ms": 1417.0,
+        "rounds": 15
+      },
+      "readings": {
+        "verified": 0,
+        "unnatural": 0,
+        "followups": 5,
+        "dictionary_lines": 7,
+        "marked_lines": 0,
+        "repeated": 1
+      }
+    },
+    {
+      "model": "lfm",
+      "variant": "step-112-dpo",
+      "sha256": "514c02a45b30177c50a9b42a8269e38d28bb755eb7ff61092d17daa6a9f33ff4",
+      "paired_eval": "lfm-step-112-dpo.json",
+      "role": "candidate",
+      "dialogues": {
+        "turns": 4,
+        "echoes": 4,
+        "horse_extra": false,
+        "complete": 0,
+        "median_ms": 1075.5,
+        "rounds": 15
+      },
+      "readings": {
+        "verified": 0,
+        "unnatural": 0,
+        "followups": 6,
+        "dictionary_lines": 7,
+        "marked_lines": 0,
+        "repeated": 2
+      }
+    }
+  ]
+}

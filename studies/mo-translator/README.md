@@ -123,3 +123,18 @@ Each [catalog trial](https://github.com/pearsonkyle/Quant-Tuner/tree/c02302f/scr
 | [Gemma extra supervision](gemma-step-112-contrastive.json) | 4/12 | 0/34 | 22 | 1,528 | 7.05 |
 
 Standard Gemma retained all seven deployed solutions. Its separate translator checks still missed two workflow confirmations and two of 24 first actions. With extra supervision, both models improved their catalog development scores but lost three previously solved harness tasks each. LFM repeated calls on three tasks. Gemma avoided loops but lost two database tasks and a configuration lookup while producing more tokens. Check solved tasks and completion costs alongside repetition. None of these checkpoints was promoted.
+
+### Three-turn conversations at window 112
+
+The [conversation results](conversation-112.json) cover the same six IQ4_XS decoders as the paired MCP trials, verified by SHA-256. These are separate [website tutor probes](https://github.com/pearsonkyle/free-live-translator/blob/286809b/tests/ai/tutor.live.test.ts) using the app conversation code against a local native server with an 8K context. Each dialogue starts with an empty history. All three replies have to match, avoid apparent instruction echoes and use at most two model rounds per reply. A dictionary lookup is allowed.
+
+| Decoder | Turns matched | Complete dialogues | Median ms per turn | Model rounds | Written pinyin on earlier practice set |
+|---|---:|---:|---:|---:|---:|
+| Gemma deployed | 11/12 | 3/4 | 2,690.5 | 13 | 7/7 |
+| Gemma 112 | 11/12 | 3/4 | 2,606 | 13 | 6/7 |
+| Gemma 112 + DPO | 10/12 | 3/4 | 1,853.5 | 13 | 6/7 |
+| LFM deployed | 4/12 | 0/4 | 1,582 | 15 | 0/7 |
+| LFM 112 | 4/12 | 0/4 | 1,417 | 15 | 0/7 |
+| LFM 112 + DPO | 4/12 | 0/4 | 1,075.5 | 15 | 0/7 |
+
+Gemma added an English gloss when asked to return only a character and its reading. Both trained Gemma versions also combined two age expressions in one question on the earlier practice set. LFM echoed instructions and relied on the app dictionary for all seven Mandarin readings. The written check uses a limited vocabulary and does not measure spoken pronunciation. Times are single samples collected during training. Shorter times alone do not establish an improvement. No trial cleared the combined requirements.
