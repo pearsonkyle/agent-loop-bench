@@ -239,3 +239,9 @@ The [serial comparison](comparison-retry-256.json) uses a fresh deployed control
 The first epoch improved LFM's preference decisions from 108 to 139 of 156 on a separate development split. Later epochs lost every valid retry in that split. Gemma started at 147, tied it in epoch one, then regressed. No Gemma epoch qualified for a downstream run.
 
 LFM gained two transfer translations (7 to 9 of 12). Core translation stayed at 10/12, strict native 32K stayed at 3/6, and first MCP actions fell from 21 to 18 of 24. App workflows fell from six to five of six. We rejected this adapter. Fewer explicit errors alone would miss the new loop on empty results.
+
+### Empty results
+
+The `empty_search_repeats` counter measures a second failure mode. After a tool returns an empty results array with no next cursor, does the model immediately repeat the same search? The comparison ignores whitespace and changes to the result limit. A different tool, query, page, or filter counts as a different request. The diagnostic is limited to single calls with an explicit query field. It supplements the standard loop detector and does not change the task score.
+
+Replaying the retry DPO comparison above found 11 such repeats on LFM's two-hop task and none on the deployed control. The two runs had identical counts of repeated calls after explicit errors.

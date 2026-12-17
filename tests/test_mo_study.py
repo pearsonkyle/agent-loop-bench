@@ -99,3 +99,26 @@ def test_repeated_error_even_after_changed_arguments(tmp_path):
     rows[1]["repeat_after_error"] = 2
     with pytest.raises(ValueError, match="counter"):
         diagnostics(tmp_path, rows)
+
+
+def test_empty_search_repeats_respect_changed_queries_and_pagination():
+    import json
+
+    count = study["empty_search_repeats"]
+
+    def call(query, **extra):
+        return dict(tool_calls=[dict(function=dict(name="catalog", arguments=json.dumps(dict(query=query, **extra))))])
+
+    def event(next_call, **result):
+        return dict(
+            request=dict(messages=[call("rain cloud", limit=3), dict(role="tool", content=json.dumps(result))]),
+            response=next_call,
+        )
+
+    same = call("rain  cloud", limit=12)
+    assert count([event(same, results=[]), event(call("rain cloud"), results=[])]) == 2
+    assert count([event(same, results=[1]), event(same, results=[], next_cursor="next")]) == 0
+    assert (
+        count([event(call("rain"), results=[]), event(call("rain cloud", page=2), results=[]), event({}, results=[])])
+        == 0
+    )
