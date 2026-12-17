@@ -101,6 +101,8 @@ def kill_strays(ws: Path) -> int:
     It then competes with the model server for the rest of the run. Processes are found by their
     working directory, so this reaches them whatever session or group they are in.
     """
+    if not Path("/proc/self/cwd").is_symlink():  # macOS and systems without procfs
+        return 0
     root, me, killed = str(ws.resolve()), os.getpid(), 0
     for _ in range(3):  # a killed parent can have spawned a child in the meantime
         found = 0
