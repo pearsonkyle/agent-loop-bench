@@ -100,3 +100,14 @@ These IQ4_XS snapshots use the deployed calibration matrix to isolate early supe
 LFM kept the database join loop and lost a previously solved document lookup to a new repeated action. Gemma retained all seven solutions without looping, using one more call and seven more completion tokens. Training was running concurrently. Single-run medians are sensitive to load.
 
 On the separate translation checks, LFM fell from 11 to 10 of 12 after reviewing meaning and rose from 7 to 8 of 12 on transfer. Gemma improved from 11 to 12 of 12 on meaning and retained 11 of 12 on transfer. It lost all three 8K fact retrievals to dictionary calls even with prompt caching disabled. Neither snapshot qualified for website deployment.
+
+### Preference tuning on the same snapshots
+
+The next comparison uses the same checkpoint weights as the starting point and unchanged calibration. Both trials selected round three of direct preference optimization on 556 training pairs with 147 separate development pairs. No benchmark attempts were included.
+
+| Snapshot | Solved | Looped steps / total steps | Calls | Completion tokens | Median seconds |
+|---|---:|---:|---:|---:|---:|
+| [LFM 112 + DPO](lfm-step-112-dpo.json) | 5/12 | 20/71 | 61 | 2,647 | 9.75 |
+| [Gemma 112 + DPO](gemma-step-112-dpo.json) | 7/12 | 0/42 | 30 | 1,141 | 3.35 |
+
+LFM retained both loops. On the separate tutor checks, its score recovered from 12 to 14 of 14. Gemma recovered the three missing retrievals at 8K but added extra text to each. Gemma's tutor score fell from 13 to 12 of 14, and its first-action MCP score fell from 23 to 22 of 24. Both models kept their post-supervision translation scores. These are small single-run diagnostics under varying load. Neither trial cleared the release requirements.
