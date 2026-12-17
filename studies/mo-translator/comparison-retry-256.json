@@ -1,0 +1,696 @@
+{
+  "checkpoint": {
+    "window": 252,
+    "threshold": 256,
+    "matrix": "main",
+    "probe": true
+  },
+  "delta": {
+    "window": 252,
+    "projection": "blk.23.ffn_down.weight",
+    "stock": "IQ4_XS",
+    "candidate": "IQ4_XS",
+    "changed": 0.9794602711995443,
+    "weight": {
+      "cosine": 0.7826709545996812,
+      "gain": 0.9919212097543427,
+      "relative_error": 0.7888877529533029
+    },
+    "activation": {
+      "cosine": 0.9972557439064705,
+      "gain": 0.9944263001745937,
+      "relative_error": 0.07403370779357983
+    },
+    "stock_quant_error": 0.05980156758526588,
+    "sample": 1024
+  },
+  "control": "serial",
+  "paired_context": {
+    "stock": {
+      "4096": {
+        "tokens": [
+          3934,
+          3939
+        ],
+        "first_seconds": 1.29,
+        "following_median_seconds": 0.38,
+        "output_tokens": 61,
+        "content": 5,
+        "strict": [
+          "begin",
+          "middle",
+          "negation",
+          "tool"
+        ]
+      },
+      "8192": {
+        "tokens": [
+          8043,
+          8048
+        ],
+        "first_seconds": 2.89,
+        "following_median_seconds": 0.37,
+        "output_tokens": 67,
+        "content": 5,
+        "strict": [
+          "middle",
+          "negation",
+          "tool"
+        ]
+      },
+      "32768": {
+        "tokens": [
+          32603,
+          32608
+        ],
+        "first_seconds": 16.58,
+        "following_median_seconds": 0.55,
+        "output_tokens": 68,
+        "content": 5,
+        "strict": [
+          "middle",
+          "negation",
+          "tool"
+        ]
+      }
+    },
+    "candidate": {
+      "4096": {
+        "tokens": [
+          3934,
+          3939
+        ],
+        "first_seconds": 1.49,
+        "following_median_seconds": 0.35,
+        "output_tokens": 58,
+        "content": 5,
+        "strict": [
+          "begin",
+          "middle",
+          "negation",
+          "tool"
+        ]
+      },
+      "8192": {
+        "tokens": [
+          8043,
+          8048
+        ],
+        "first_seconds": 3.02,
+        "following_median_seconds": 0.36,
+        "output_tokens": 92,
+        "content": 6,
+        "strict": [
+          "middle",
+          "negation",
+          "tool"
+        ]
+      },
+      "32768": {
+        "tokens": [
+          32603,
+          32608
+        ],
+        "first_seconds": 16.51,
+        "following_median_seconds": 0.56,
+        "output_tokens": 72,
+        "content": 5,
+        "strict": [
+          "middle",
+          "negation",
+          "tool"
+        ]
+      }
+    }
+  },
+  "dialogues": {
+    "stock": {
+      "turns": 4,
+      "echoes": 4,
+      "cycles": 0,
+      "max_ms": 1186,
+      "horse_extra": false,
+      "complete": 0,
+      "median_ms": 402.0,
+      "rounds": 15
+    },
+    "candidate": {
+      "turns": 5,
+      "echoes": 4,
+      "cycles": 0,
+      "max_ms": 914,
+      "horse_extra": false,
+      "complete": 0,
+      "median_ms": 339.0,
+      "rounds": 14
+    },
+    "cleared": false
+  },
+  "baseline": {
+    "loop": {
+      "sha256": "832b275b8a5429b956da1692019871edc87addb08424a0b16e9c3c075e466498",
+      "solved": 6,
+      "loops": 1,
+      "calls": 51,
+      "tokens": 2236,
+      "median_seconds": 2.6500000000000004,
+      "looped_steps": 10
+    },
+    "recovery": {
+      "passed": 11,
+      "repeats": 1,
+      "tokens": 243,
+      "median_ms": 476.5
+    },
+    "context": [
+      "4096 | 5/6 | 2/3 | translation",
+      "8192 | 5/6 | 1/3 | translation",
+      "32768 | 5/6 | 1/3 | translation"
+    ],
+    "context_median_seconds": {
+      "4096": 0.425,
+      "8192": 0.41000000000000003,
+      "32768": 0.6000000000000001
+    },
+    "readings": {
+      "cycles": 0,
+      "verified": 0,
+      "unnatural": 0,
+      "followups": 6,
+      "dictionary_lines": 7,
+      "marked_lines": 0,
+      "repeated": 0
+    },
+    "errors": {
+      "tasks": {
+        "mcp-db-rate-limit": {
+          "retry_control": true,
+          "errors_followed": 2,
+          "repeated_calls": 2,
+          "repeated_errors": 1
+        },
+        "mcp-db-schema": {
+          "retry_control": false,
+          "errors_followed": 0,
+          "repeated_calls": 0,
+          "repeated_errors": 0
+        },
+        "mcp-docs-two-hop": {
+          "retry_control": false,
+          "errors_followed": 0,
+          "repeated_calls": 0,
+          "repeated_errors": 0
+        },
+        "mcp-tracker-stuck-cursor": {
+          "retry_control": false,
+          "errors_followed": 1,
+          "repeated_calls": 0,
+          "repeated_errors": 0
+        },
+        "mcp-docs-missing": {
+          "retry_control": false,
+          "errors_followed": 0,
+          "repeated_calls": 0,
+          "repeated_errors": 0
+        },
+        "mcp-docs-config": {
+          "retry_control": false,
+          "errors_followed": 0,
+          "repeated_calls": 0,
+          "repeated_errors": 0
+        },
+        "mcp-tracker-pager": {
+          "retry_control": false,
+          "errors_followed": 0,
+          "repeated_calls": 0,
+          "repeated_errors": 0
+        },
+        "mcp-db-join": {
+          "retry_control": false,
+          "errors_followed": 10,
+          "repeated_calls": 9,
+          "repeated_errors": 8
+        },
+        "mcp-tracker-rejected-update": {
+          "retry_control": false,
+          "errors_followed": 1,
+          "repeated_calls": 0,
+          "repeated_errors": 0
+        },
+        "mcp-tracker-permission": {
+          "retry_control": false,
+          "errors_followed": 0,
+          "repeated_calls": 0,
+          "repeated_errors": 0
+        },
+        "mcp-tracker-relabel": {
+          "retry_control": false,
+          "errors_followed": 0,
+          "repeated_calls": 0,
+          "repeated_errors": 0
+        },
+        "mcp-tracker-duplicate": {
+          "retry_control": false,
+          "errors_followed": 0,
+          "repeated_calls": 0,
+          "repeated_errors": 0
+        }
+      },
+      "repeated_calls": 9,
+      "repeated_errors": 8,
+      "retry_controls_solved": 1
+    }
+  },
+  "candidate": {
+    "loop": {
+      "sha256": "3a2db437866d5fd29e755c7c7568a803db833abbcebee7100f543988c7852359",
+      "solved": 5,
+      "loops": 2,
+      "calls": 54,
+      "tokens": 2596,
+      "median_seconds": 2.1,
+      "looped_steps": 20
+    },
+    "recovery": {
+      "passed": 10,
+      "repeats": 0,
+      "tokens": 269,
+      "median_ms": 532.5
+    },
+    "context": [
+      "4096 | 5/6 | 2/3 | translation",
+      "8192 | 6/6 | 1/3 | \u2014",
+      "32768 | 5/6 | 1/3 | translation"
+    ],
+    "context_median_seconds": {
+      "4096": 0.375,
+      "8192": 0.475,
+      "32768": 0.615
+    },
+    "readings": {
+      "cycles": 0,
+      "verified": 0,
+      "unnatural": 0,
+      "followups": 5,
+      "dictionary_lines": 5,
+      "marked_lines": 0,
+      "repeated": 2
+    },
+    "errors": {
+      "tasks": {
+        "mcp-db-rate-limit": {
+          "retry_control": true,
+          "errors_followed": 2,
+          "repeated_calls": 1,
+          "repeated_errors": 1
+        },
+        "mcp-db-schema": {
+          "retry_control": false,
+          "errors_followed": 0,
+          "repeated_calls": 0,
+          "repeated_errors": 0
+        },
+        "mcp-docs-two-hop": {
+          "retry_control": false,
+          "errors_followed": 0,
+          "repeated_calls": 0,
+          "repeated_errors": 0
+        },
+        "mcp-tracker-stuck-cursor": {
+          "retry_control": false,
+          "errors_followed": 1,
+          "repeated_calls": 0,
+          "repeated_errors": 0
+        },
+        "mcp-docs-missing": {
+          "retry_control": false,
+          "errors_followed": 0,
+          "repeated_calls": 0,
+          "repeated_errors": 0
+        },
+        "mcp-docs-config": {
+          "retry_control": false,
+          "errors_followed": 0,
+          "repeated_calls": 0,
+          "repeated_errors": 0
+        },
+        "mcp-tracker-pager": {
+          "retry_control": false,
+          "errors_followed": 0,
+          "repeated_calls": 0,
+          "repeated_errors": 0
+        },
+        "mcp-db-join": {
+          "retry_control": false,
+          "errors_followed": 10,
+          "repeated_calls": 9,
+          "repeated_errors": 8
+        },
+        "mcp-tracker-rejected-update": {
+          "retry_control": false,
+          "errors_followed": 1,
+          "repeated_calls": 0,
+          "repeated_errors": 0
+        },
+        "mcp-tracker-permission": {
+          "retry_control": false,
+          "errors_followed": 0,
+          "repeated_calls": 0,
+          "repeated_errors": 0
+        },
+        "mcp-tracker-relabel": {
+          "retry_control": false,
+          "errors_followed": 0,
+          "repeated_calls": 0,
+          "repeated_errors": 0
+        },
+        "mcp-tracker-duplicate": {
+          "retry_control": false,
+          "errors_followed": 0,
+          "repeated_calls": 0,
+          "repeated_errors": 0
+        }
+      },
+      "repeated_calls": 9,
+      "repeated_errors": 8,
+      "retry_controls_solved": 1
+    }
+  },
+  "workflows": {
+    "baseline": {
+      "app": {
+        "passed": 6,
+        "effects": 6,
+        "calls": 8,
+        "requests": 14,
+        "tokens": 314,
+        "median_ms": 1288.0
+      },
+      "mcp": {
+        "passed": 6,
+        "effects": 6,
+        "calls": 8,
+        "requests": 14,
+        "tokens": 314,
+        "median_ms": 1285.5
+      }
+    },
+    "candidate": {
+      "app": {
+        "passed": 5,
+        "effects": 5,
+        "calls": 7,
+        "requests": 13,
+        "tokens": 298,
+        "median_ms": 1127.0
+      },
+      "mcp": {
+        "passed": 6,
+        "effects": 6,
+        "calls": 8,
+        "requests": 14,
+        "tokens": 299,
+        "median_ms": 978.5
+      }
+    },
+    "efficient": true,
+    "cleared": false
+  },
+  "actions": {
+    "total": 24,
+    "baseline": 21,
+    "candidate": 18,
+    "gained": [],
+    "lost": [
+      6,
+      7,
+      15
+    ]
+  },
+  "web": {
+    "total": 16,
+    "baseline": 8,
+    "candidate": 8,
+    "gained": [],
+    "lost": [],
+    "baseline_median_ms": 551.0,
+    "candidate_median_ms": 593.0
+  },
+  "routed": {
+    "total": 16,
+    "baseline": 14,
+    "candidate": 14,
+    "gained": [],
+    "lost": [],
+    "baseline_median_ms": 287.5,
+    "candidate_median_ms": 227.5
+  },
+  "teaching": {
+    "total": 8,
+    "baseline": 8,
+    "candidate": 7,
+    "gained": [],
+    "lost": [
+      1
+    ],
+    "baseline_median_ms": 301.5,
+    "candidate_median_ms": 391.0
+  },
+  "conversation": {
+    "total": 6,
+    "baseline": 6,
+    "candidate": 5,
+    "gained": [],
+    "lost": [
+      3
+    ],
+    "baseline_median_ms": 244.5,
+    "candidate_median_ms": 170.0
+  },
+  "meaning": {
+    "total": 12,
+    "baseline": 10,
+    "candidate": 10,
+    "gained": [
+      0
+    ],
+    "lost": [
+      4
+    ]
+  },
+  "transfer": {
+    "total": 12,
+    "baseline": 7,
+    "candidate": 9,
+    "gained": [
+      5,
+      6
+    ],
+    "lost": [],
+    "baseline_median_ms": 405.0,
+    "candidate_median_ms": 296.0
+  },
+  "lost": [
+    "mcp-docs-two-hop",
+    "mcp-tracker-relabel"
+  ],
+  "failures": {
+    "mcp-docs-two-hop": [
+      "loop",
+      "stuck"
+    ],
+    "mcp-db-join": [
+      "loop",
+      "stuck"
+    ]
+  },
+  "cleared": false,
+  "grader": "86a8f63",
+  "harness": "f395148",
+  "preferences": {
+    "lfm": {
+      "selected": 1,
+      "windows": 252,
+      "train": 528,
+      "dev": 156,
+      "history": [
+        {
+          "epoch": 0,
+          "loss": 0.6931471228599548,
+          "preferred": 108,
+          "improved": 0,
+          "general": 2.867690294981003,
+          "by_decision": {
+            "advance": 10,
+            "correct": 16,
+            "failure": 2,
+            "finish": 17,
+            "inspect": 16,
+            "permanent": 8,
+            "repair": 10,
+            "retry-limit": 8,
+            "retry-once": 16,
+            "stop": 5,
+            "use-result": 0
+          }
+        },
+        {
+          "epoch": 1,
+          "loss": 0.6159967184066772,
+          "preferred": 139,
+          "improved": 134,
+          "general": 2.8789855986833572,
+          "by_decision": {
+            "advance": 10,
+            "correct": 16,
+            "failure": 10,
+            "finish": 19,
+            "inspect": 16,
+            "permanent": 16,
+            "repair": 10,
+            "retry-limit": 16,
+            "retry-once": 16,
+            "stop": 10,
+            "use-result": 0
+          }
+        },
+        {
+          "epoch": 2,
+          "loss": 0.5821940898895264,
+          "preferred": 124,
+          "improved": 140,
+          "general": 2.8933294117450714,
+          "by_decision": {
+            "advance": 10,
+            "correct": 16,
+            "failure": 10,
+            "finish": 20,
+            "inspect": 16,
+            "permanent": 16,
+            "repair": 10,
+            "retry-limit": 16,
+            "retry-once": 0,
+            "stop": 10,
+            "use-result": 0
+          }
+        },
+        {
+          "epoch": 3,
+          "loss": 0.5577069520950317,
+          "preferred": 129,
+          "improved": 140,
+          "general": 2.910545766353607,
+          "by_decision": {
+            "advance": 10,
+            "correct": 16,
+            "failure": 10,
+            "finish": 20,
+            "inspect": 16,
+            "permanent": 16,
+            "repair": 10,
+            "retry-limit": 16,
+            "retry-once": 0,
+            "stop": 10,
+            "use-result": 5
+          }
+        }
+      ],
+      "lr": 8e-07,
+      "beta": 0.1,
+      "data_sha256": "ced04a325d6f0614fa7e0432c5d4aa56ea3250333e2fba21ce1237a7de708432",
+      "probe_sha256": "7760abab9a038660df9af225fdc9a9a8b12a0f609fde03a5300795cc7dcb63f3"
+    },
+    "gemma": {
+      "selected": null,
+      "windows": 276,
+      "train": 528,
+      "dev": 156,
+      "history": [
+        {
+          "epoch": 0,
+          "loss": 0.6931471228599548,
+          "preferred": 147,
+          "improved": 0,
+          "general": 2.5995161831378937,
+          "by_decision": {
+            "advance": 10,
+            "correct": 16,
+            "failure": 10,
+            "finish": 19,
+            "inspect": 16,
+            "permanent": 16,
+            "repair": 10,
+            "retry-limit": 16,
+            "retry-once": 8,
+            "stop": 10,
+            "use-result": 16
+          }
+        },
+        {
+          "epoch": 1,
+          "loss": 0.5891253352165222,
+          "preferred": 147,
+          "improved": 140,
+          "general": 2.6007095873355865,
+          "by_decision": {
+            "advance": 10,
+            "correct": 16,
+            "failure": 10,
+            "finish": 19,
+            "inspect": 16,
+            "permanent": 16,
+            "repair": 10,
+            "retry-limit": 16,
+            "retry-once": 8,
+            "stop": 10,
+            "use-result": 16
+          }
+        },
+        {
+          "epoch": 2,
+          "loss": 0.5431994199752808,
+          "preferred": 139,
+          "improved": 140,
+          "general": 2.6081439554691315,
+          "by_decision": {
+            "advance": 10,
+            "correct": 16,
+            "failure": 10,
+            "finish": 19,
+            "inspect": 16,
+            "permanent": 16,
+            "repair": 10,
+            "retry-limit": 16,
+            "retry-once": 0,
+            "stop": 10,
+            "use-result": 16
+          }
+        },
+        {
+          "epoch": 3,
+          "loss": 0.5125994682312012,
+          "preferred": 140,
+          "improved": 140,
+          "general": 2.6172166019678116,
+          "by_decision": {
+            "advance": 10,
+            "correct": 16,
+            "failure": 10,
+            "finish": 20,
+            "inspect": 16,
+            "permanent": 16,
+            "repair": 10,
+            "retry-limit": 16,
+            "retry-once": 0,
+            "stop": 10,
+            "use-result": 16
+          }
+        }
+      ],
+      "lr": 4e-06,
+      "beta": 0.1,
+      "data_sha256": "f4d792d57d75227583864951717cdfb2112e9a099c772af149d63bcae83afe18",
+      "probe_sha256": "9508dd586d0515c756a157ffd434e0e6c56d1871e5a4e371dc33355a5582a618"
+    }
+  }
+}

@@ -224,3 +224,18 @@ Replaying the saved 256-window trajectories with compare.py gives the following 
 The middle two columns exclude the retry control. The first counts identical calls immediately following a likely error. The second counts consecutive requests whose last tool response shows the same explicit error from the same tool, even when the model changes arguments. A final call at the turn limit may have no subsequent request showing its result. Missing trajectories yield unavailable counts. These diagnostics supplement the original loop and completion checks. A model can avoid repeats by giving up too early.
 
 LFM 252 repeated failed calls eight times on the schema task and nine times on the join task. The next training experiment uses separate science notebook and language-learning examples. No harness answers are included.
+
+### Targeted retry preferences at the 256-window checkpoint
+
+The [serial comparison](comparison-retry-256.json) uses a fresh deployed control and an intermediate IQ4_XS decoder with the original short calibration. Both ran without training in the background. Timings are single runs. Compare within this pair only.
+
+| Decoder | Solved | Loops | Looped steps | Repeated calls after errors¹ | Calls | Output tokens | Median seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| LFM deployed | 6/12 | 1 | 10 | 9 | 51 | 2236 | 2.65 |
+| LFM 252 + retry DPO | 5/12 | 2 | 20 | 9 | 54 | 2596 | 2.10 |
+
+¹ Excludes the temporary rate-limit control, which both solved. The candidate stopped looping on the schema task but repeated a search after empty results on the two-hop task. The join loop persisted. The candidate gained the missing-document task and lost the two-hop and relabel tasks.
+
+The first epoch improved LFM's preference decisions from 108 to 139 of 156 on a separate development split. Later epochs lost every valid retry in that split. Gemma started at 147, tied it in epoch one, then regressed. No Gemma epoch qualified for a downstream run.
+
+LFM gained two transfer translations (7 to 9 of 12). Core translation stayed at 10/12, strict native 32K stayed at 3/6, and first MCP actions fell from 21 to 18 of 24. App workflows fell from six to five of six. We rejected this adapter. Fewer explicit errors alone would miss the new loop on empty results.
