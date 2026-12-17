@@ -45,3 +45,16 @@ The expanded trial used 556 preference pairs, including 200 follow-up examples a
 | [Gemma with follow-ups](gemma-followup-dpo.json) | 7/12 | 0 | 0 | 31 | 1,122 |
 
 LFM lost the two-hop documentation task after a malformed tool call and remained stuck on the join. Gemma retained the same seven solutions and used eleven fewer completion tokens than stock. That small difference does not establish a speed improvement. No trial has qualified for the website.
+
+## Matched supervised controls
+
+To isolate the effect of the preference update, we quantized the exact pre-DPO weights of the expanded trials. Both sides used the same 128-chunk calibration, turn budget and deterministic sampling. These controls compare partial supervised checkpoints with and without one follow-up DPO epoch.
+
+| Decoder | Multi-step solved | Stuck | Calls | Completion tokens | Translator MCP first action |
+|---|---:|---:|---:|---:|---:|
+| [LFM SFT at 56 windows](lfm-sft-control.json) | 5/12 | 2 | 55 | 2,768 | 19/24 |
+| [LFM plus DPO](lfm-followup-dpo.json) | 5/12 | 2 | 56 | 2,802 | 20/24 |
+| [Gemma SFT at 52 windows](gemma-sft-control.json) | 7/12 | 0 | 32 | 1,178 | 22/24 |
+| [Gemma plus DPO](gemma-followup-dpo.json) | 7/12 | 0 | 31 | 1,122 | 22/24 |
+
+The extra LFM loop was already present before DPO. Neither preference update changed the number of multi-step solutions. LFM recovered the English sentence-checking case on the [translator's distinct MCP suite](https://github.com/pearsonkyle/free-live-translator/tree/main/eval/mcp-v1). Both trials still scored below stock there. Latency was measured on a shared machine and varied with concurrent jobs.
