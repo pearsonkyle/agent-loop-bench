@@ -164,3 +164,20 @@ The [verbatim trial](https://github.com/pearsonkyle/Quant-Tuner/blob/c4ccaa0/scr
 LFM preferred 76 of 96 development answers, up from 69. It recovered two grammar actions, matching the deployed first-action score of 21/24. It solved one fewer harness task than the deployed model and looped on two more. Gemma preferred 68 answers, up from 64, and kept its deployed harness score and call count. Its first-action score remained 23/24. A request for a word breakdown generated a note call. Both trials were rejected.
 
 On separate translation checks Gemma matched 12/12 core meanings and 11/12 transfer examples. It omitted an age distinction in a sibling comparison and lost conversational context on a character question. LFM matched 9/12 core meanings and 8/12 transfer examples. The [strict native context checks](https://github.com/pearsonkyle/Quant-Tuner/blob/15dcb92/scripts/mo_sft/metrics.py) gave Gemma 4/6 and LFM 3/6 at 32K. Timing measurements include other local training work and do not establish a speedup.
+
+### LFM window 208 and Gemma window 212
+
+The [paired results](comparison-208-212.json) compare each deployed IQ4_XS decoder with a retained supervised snapshot and its third preference round. Each candidate used the existing short calibration for a diagnostic run. The [translation grader](https://github.com/pearsonkyle/Quant-Tuner/blob/4dae43b/scripts/mo_sft/meaning.py) was reapplied to both sides. It accepts the short Mandarin departure verb 开 with the requested morning and time while flagging canceled departures or an incomplete destination. Scores on the two 12-case translation sets are shown separately. The context column requires both correct content and the requested format.
+
+| Decoder | Core | Transfer | First MCP action | Strict 32K | Harness solved | Tasks with loops | Calls | Output tokens | Median seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| LFM deployed | 10 | 7 | 21/24 | 3/6 | 6/12 | 1 | 51 | 2236 | 17.45 |
+| [LFM 208](lfm-step-208.json) | 11 | 8 | 19/24 | 3/6 | 5/12 | 1 | 64 | 2627 | 11.60 |
+| [LFM 208 + DPO](lfm-step-208-dpo.json) | 10 | 8 | 19/24 | 3/6 | 5/12 | 2 | 64 | 2712 | 9.60 |
+| Gemma deployed | 11 | 10 | 23/24 | 4/6 | 7/12 | 0 | 31 | 1133 | 9.95 |
+| [Gemma 212](gemma-step-212.json) | 12 | 11 | 23/24 | 4/6 | 6/12 | 0 | 30 | 1155 | 5.05 |
+| [Gemma 212 + DPO](gemma-step-212-dpo.json) | 12 | 11 | 22/24 | 4/6 | 6/12 | 0 | 29 | 1157 | 6.15 |
+
+Both Gemma candidates completed the six app workflows and six in-process MCP workflows. Both lost the duplicate issue task in Loop Bench. They changed the resolution but left the status open. They also gave an incorrect tone explanation in one of the longer teaching exchanges. Both LFM candidates lost the two-hop document task. The preference round increased LFM loops and cost despite improved preference loss.
+
+The app's new [dictionary-assisted follow-ups](https://github.com/pearsonkyle/free-live-translator/tree/aa22115/eval/word-choice-v1) are a separate test. The scores here use the original tutor route and raw harness responses. The times are single observations during concurrent training. No checkpoint from this comparison qualified for deployment.

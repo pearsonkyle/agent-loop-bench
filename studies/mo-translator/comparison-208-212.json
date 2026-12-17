@@ -1,0 +1,661 @@
+{
+  "grader": "4dae43b",
+  "runs": [
+    {
+      "model": "lfm",
+      "mode": "lfm-main",
+      "loop": {
+        "sha256": "832b275b8a5429b956da1692019871edc87addb08424a0b16e9c3c075e466498",
+        "solved": 6,
+        "loops": 1,
+        "calls": 51,
+        "tokens": 2236,
+        "median_seconds": 17.45
+      },
+      "contexts": {
+        "4096": {
+          "tokens": [
+            3934,
+            3939
+          ],
+          "first_seconds": 2.03,
+          "following_median_seconds": 1.08,
+          "output_tokens": 61,
+          "content": 5,
+          "strict": [
+            "begin",
+            "middle",
+            "negation",
+            "tool"
+          ]
+        },
+        "8192": {
+          "tokens": [
+            8043,
+            8048
+          ],
+          "first_seconds": 4.05,
+          "following_median_seconds": 0.93,
+          "output_tokens": 67,
+          "content": 5,
+          "strict": [
+            "middle",
+            "negation",
+            "tool"
+          ]
+        },
+        "32768": {
+          "tokens": [
+            32603,
+            32608
+          ],
+          "first_seconds": 19.69,
+          "following_median_seconds": 1.14,
+          "output_tokens": 68,
+          "content": 5,
+          "strict": [
+            "middle",
+            "negation",
+            "tool"
+          ]
+        }
+      },
+      "readings": {
+        "cycles": 0,
+        "verified": 0,
+        "unnatural": 0,
+        "followups": 6,
+        "dictionary_lines": 7,
+        "marked_lines": 0,
+        "repeated": 0
+      },
+      "recovery": {
+        "passed": 11,
+        "repeats": 1,
+        "tokens": 243,
+        "median_ms": 3899.5
+      },
+      "workflows": {
+        "app": {
+          "passed": 6,
+          "effects": 6,
+          "calls": 8,
+          "requests": 14,
+          "tokens": 310,
+          "median_ms": 7864.0
+        },
+        "mcp": {
+          "passed": 6,
+          "effects": 6,
+          "calls": 8,
+          "requests": 14,
+          "tokens": 314,
+          "median_ms": 2942.5
+        }
+      },
+      "dialogues": {
+        "turns": 4,
+        "echoes": 4,
+        "cycles": 0,
+        "max_ms": 5278,
+        "horse_extra": false,
+        "complete": 0,
+        "median_ms": 1582.0,
+        "rounds": 15
+      },
+      "meaning": 10,
+      "transfer": 7,
+      "actions": 21,
+      "web": 8,
+      "routed": 14,
+      "teaching": 8,
+      "conversation": 6
+    },
+    {
+      "model": "lfm",
+      "mode": "lfm-step-208",
+      "loop": {
+        "sha256": "2bb8857e93691a1a8e990682d1c6da7b2a86698f36d72245f09590a040adfe7e",
+        "solved": 5,
+        "loops": 1,
+        "calls": 64,
+        "tokens": 2627,
+        "median_seconds": 11.6
+      },
+      "contexts": {
+        "4096": {
+          "tokens": [
+            3934,
+            3939
+          ],
+          "first_seconds": 3.04,
+          "following_median_seconds": 1.21,
+          "output_tokens": 59,
+          "content": 5,
+          "strict": [
+            "begin",
+            "middle",
+            "negation",
+            "tool"
+          ]
+        },
+        "8192": {
+          "tokens": [
+            8043,
+            8048
+          ],
+          "first_seconds": 6.19,
+          "following_median_seconds": 1.33,
+          "output_tokens": 74,
+          "content": 6,
+          "strict": [
+            "middle",
+            "negation",
+            "tool"
+          ]
+        },
+        "32768": {
+          "tokens": [
+            32603,
+            32608
+          ],
+          "first_seconds": 32.92,
+          "following_median_seconds": 1.44,
+          "output_tokens": 71,
+          "content": 5,
+          "strict": [
+            "middle",
+            "negation",
+            "tool"
+          ]
+        }
+      },
+      "readings": {
+        "cycles": 0,
+        "verified": 0,
+        "unnatural": 0,
+        "followups": 5,
+        "dictionary_lines": 7,
+        "marked_lines": 0,
+        "repeated": 0
+      },
+      "recovery": {
+        "passed": 12,
+        "repeats": 0,
+        "tokens": 236,
+        "median_ms": 1891.0
+      },
+      "workflows": {
+        "app": {
+          "passed": 6,
+          "effects": 6,
+          "calls": 8,
+          "requests": 14,
+          "tokens": 298,
+          "median_ms": 3816.5
+        },
+        "mcp": {
+          "passed": 6,
+          "effects": 6,
+          "calls": 8,
+          "requests": 14,
+          "tokens": 297,
+          "median_ms": 3660.0
+        }
+      },
+      "dialogues": {
+        "turns": 5,
+        "echoes": 4,
+        "cycles": 0,
+        "max_ms": 2251,
+        "horse_extra": false,
+        "complete": 0,
+        "median_ms": 840.5,
+        "rounds": 15
+      },
+      "meaning": 11,
+      "transfer": 8,
+      "actions": 19,
+      "web": 8,
+      "routed": 14,
+      "teaching": 8,
+      "conversation": 5
+    },
+    {
+      "model": "lfm",
+      "mode": "lfm-step-208-dpo",
+      "loop": {
+        "sha256": "b841b354d98f680d90d58e0886006774343ea332c49a5b6bb98e125405e66d40",
+        "solved": 5,
+        "loops": 2,
+        "calls": 64,
+        "tokens": 2712,
+        "median_seconds": 9.600000000000001
+      },
+      "contexts": {
+        "4096": {
+          "tokens": [
+            3934,
+            3939
+          ],
+          "first_seconds": 3.61,
+          "following_median_seconds": 1.51,
+          "output_tokens": 59,
+          "content": 5,
+          "strict": [
+            "begin",
+            "middle",
+            "negation",
+            "tool"
+          ]
+        },
+        "8192": {
+          "tokens": [
+            8043,
+            8048
+          ],
+          "first_seconds": 7.19,
+          "following_median_seconds": 1.44,
+          "output_tokens": 74,
+          "content": 6,
+          "strict": [
+            "middle",
+            "negation",
+            "tool"
+          ]
+        },
+        "32768": {
+          "tokens": [
+            32603,
+            32608
+          ],
+          "first_seconds": 39.34,
+          "following_median_seconds": 1.82,
+          "output_tokens": 72,
+          "content": 5,
+          "strict": [
+            "middle",
+            "negation",
+            "tool"
+          ]
+        }
+      },
+      "readings": {
+        "cycles": 0,
+        "verified": 0,
+        "unnatural": 0,
+        "followups": 5,
+        "dictionary_lines": 7,
+        "marked_lines": 0,
+        "repeated": 1
+      },
+      "recovery": {
+        "passed": 12,
+        "repeats": 0,
+        "tokens": 236,
+        "median_ms": 1237.5
+      },
+      "workflows": {
+        "app": {
+          "passed": 6,
+          "effects": 6,
+          "calls": 8,
+          "requests": 14,
+          "tokens": 298,
+          "median_ms": 2387.0
+        },
+        "mcp": {
+          "passed": 6,
+          "effects": 6,
+          "calls": 8,
+          "requests": 14,
+          "tokens": 297,
+          "median_ms": 2336.5
+        }
+      },
+      "dialogues": {
+        "turns": 5,
+        "echoes": 4,
+        "cycles": 0,
+        "max_ms": 4129,
+        "horse_extra": false,
+        "complete": 0,
+        "median_ms": 1782.5,
+        "rounds": 15
+      },
+      "meaning": 10,
+      "transfer": 8,
+      "actions": 19,
+      "web": 8,
+      "routed": 14,
+      "teaching": 8,
+      "conversation": 5
+    },
+    {
+      "model": "gemma",
+      "mode": "gemma-main",
+      "loop": {
+        "sha256": "24b8afc69e20ef4a98ca4291c8756e56689fa0082473772a9ef599d3b8414958",
+        "solved": 7,
+        "loops": 0,
+        "calls": 31,
+        "tokens": 1133,
+        "median_seconds": 9.95
+      },
+      "contexts": {
+        "4096": {
+          "tokens": [
+            3936,
+            3943
+          ],
+          "first_seconds": 2.88,
+          "following_median_seconds": 2.64,
+          "output_tokens": 89,
+          "content": 4,
+          "strict": [
+            "begin",
+            "end",
+            "tool"
+          ]
+        },
+        "8192": {
+          "tokens": [
+            8026,
+            8033
+          ],
+          "first_seconds": 4.06,
+          "following_median_seconds": 1.28,
+          "output_tokens": 104,
+          "content": 4,
+          "strict": [
+            "tool"
+          ]
+        },
+        "32768": {
+          "tokens": [
+            32608,
+            32615
+          ],
+          "first_seconds": 20.72,
+          "following_median_seconds": 1.9,
+          "output_tokens": 115,
+          "content": 6,
+          "strict": [
+            "begin",
+            "middle",
+            "end",
+            "tool"
+          ]
+        }
+      },
+      "readings": {
+        "cycles": 0,
+        "verified": 7,
+        "unnatural": 0,
+        "followups": 6,
+        "dictionary_lines": 0,
+        "marked_lines": 7,
+        "repeated": 0
+      },
+      "recovery": {
+        "passed": 11,
+        "repeats": 0,
+        "tokens": 329,
+        "median_ms": 5936.5
+      },
+      "workflows": {
+        "app": {
+          "passed": 6,
+          "effects": 6,
+          "calls": 8,
+          "requests": 14,
+          "tokens": 382,
+          "median_ms": 2311.0
+        },
+        "mcp": {
+          "passed": 6,
+          "effects": 6,
+          "calls": 8,
+          "requests": 13,
+          "tokens": 312,
+          "median_ms": 1648.5
+        }
+      },
+      "dialogues": {
+        "turns": 11,
+        "echoes": 0,
+        "cycles": 0,
+        "max_ms": 5133,
+        "horse_extra": true,
+        "complete": 3,
+        "median_ms": 2690.5,
+        "rounds": 13
+      },
+      "meaning": 11,
+      "transfer": 10,
+      "actions": 23,
+      "web": 15,
+      "routed": 16,
+      "teaching": 8,
+      "conversation": 6
+    },
+    {
+      "model": "gemma",
+      "mode": "gemma-step-212",
+      "loop": {
+        "sha256": "5404b245af9c23e9e4f69b521753c991caae0d2a2316e74e8fef859b9aee5908",
+        "solved": 6,
+        "loops": 0,
+        "calls": 30,
+        "tokens": 1155,
+        "median_seconds": 5.050000000000001
+      },
+      "contexts": {
+        "4096": {
+          "tokens": [
+            3936,
+            3943
+          ],
+          "first_seconds": 2.31,
+          "following_median_seconds": 2.09,
+          "output_tokens": 89,
+          "content": 4,
+          "strict": [
+            "begin",
+            "middle",
+            "end",
+            "tool"
+          ]
+        },
+        "8192": {
+          "tokens": [
+            8026,
+            8033
+          ],
+          "first_seconds": 5.46,
+          "following_median_seconds": 2.22,
+          "output_tokens": 108,
+          "content": 4,
+          "strict": [
+            "tool"
+          ]
+        },
+        "32768": {
+          "tokens": [
+            32608,
+            32615
+          ],
+          "first_seconds": 14.8,
+          "following_median_seconds": 1.19,
+          "output_tokens": 114,
+          "content": 6,
+          "strict": [
+            "begin",
+            "middle",
+            "end",
+            "tool"
+          ]
+        }
+      },
+      "readings": {
+        "cycles": 0,
+        "verified": 7,
+        "unnatural": 0,
+        "followups": 6,
+        "dictionary_lines": 0,
+        "marked_lines": 7,
+        "repeated": 0
+      },
+      "recovery": {
+        "passed": 9,
+        "repeats": 0,
+        "tokens": 371,
+        "median_ms": 2162.0
+      },
+      "workflows": {
+        "app": {
+          "passed": 6,
+          "effects": 6,
+          "calls": 8,
+          "requests": 14,
+          "tokens": 391,
+          "median_ms": 7215.0
+        },
+        "mcp": {
+          "passed": 6,
+          "effects": 6,
+          "calls": 8,
+          "requests": 13,
+          "tokens": 315,
+          "median_ms": 7181.0
+        }
+      },
+      "dialogues": {
+        "turns": 10,
+        "echoes": 0,
+        "cycles": 0,
+        "max_ms": 5386,
+        "horse_extra": true,
+        "complete": 3,
+        "median_ms": 1786.5,
+        "rounds": 13
+      },
+      "meaning": 12,
+      "transfer": 11,
+      "actions": 23,
+      "web": 15,
+      "routed": 16,
+      "teaching": 8,
+      "conversation": 6
+    },
+    {
+      "model": "gemma",
+      "mode": "gemma-step-212-dpo",
+      "loop": {
+        "sha256": "7e301b3094c91dcbbe3930109a79a925fbf6e818177c69cb72e42360433b4b8e",
+        "solved": 6,
+        "loops": 0,
+        "calls": 29,
+        "tokens": 1157,
+        "median_seconds": 6.15
+      },
+      "contexts": {
+        "4096": {
+          "tokens": [
+            3936,
+            3943
+          ],
+          "first_seconds": 1.45,
+          "following_median_seconds": 0.87,
+          "output_tokens": 108,
+          "content": 4,
+          "strict": [
+            "begin",
+            "middle",
+            "end",
+            "tool"
+          ]
+        },
+        "8192": {
+          "tokens": [
+            8026,
+            8033
+          ],
+          "first_seconds": 2.81,
+          "following_median_seconds": 0.97,
+          "output_tokens": 136,
+          "content": 5,
+          "strict": [
+            "tool"
+          ]
+        },
+        "32768": {
+          "tokens": [
+            32608,
+            32615
+          ],
+          "first_seconds": 13.23,
+          "following_median_seconds": 0.85,
+          "output_tokens": 114,
+          "content": 6,
+          "strict": [
+            "begin",
+            "middle",
+            "end",
+            "tool"
+          ]
+        }
+      },
+      "readings": {
+        "cycles": 0,
+        "verified": 7,
+        "unnatural": 0,
+        "followups": 6,
+        "dictionary_lines": 0,
+        "marked_lines": 7,
+        "repeated": 0
+      },
+      "recovery": {
+        "passed": 8,
+        "repeats": 0,
+        "tokens": 338,
+        "median_ms": 1618.0
+      },
+      "workflows": {
+        "app": {
+          "passed": 6,
+          "effects": 6,
+          "calls": 8,
+          "requests": 14,
+          "tokens": 389,
+          "median_ms": 6132.5
+        },
+        "mcp": {
+          "passed": 6,
+          "effects": 6,
+          "calls": 8,
+          "requests": 13,
+          "tokens": 314,
+          "median_ms": 5800.0
+        }
+      },
+      "dialogues": {
+        "turns": 10,
+        "echoes": 0,
+        "cycles": 0,
+        "max_ms": 6549,
+        "horse_extra": true,
+        "complete": 3,
+        "median_ms": 1440.5,
+        "rounds": 13
+      },
+      "meaning": 12,
+      "transfer": 11,
+      "actions": 22,
+      "web": 15,
+      "routed": 16,
+      "teaching": 8,
+      "conversation": 6
+    }
+  ]
+}
