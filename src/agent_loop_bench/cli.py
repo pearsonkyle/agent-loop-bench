@@ -32,12 +32,13 @@ import argparse
 import contextlib
 import json
 import os
+import shutil
 import sys
 import tempfile
 import urllib.request
 from pathlib import Path
 
-from agent_loop_bench import monitor, policies, profiles, report, runner, serve, version
+from agent_loop_bench import bilingual, monitor, policies, profiles, report, runner, serve, version
 from agent_loop_bench.fresh import (
     DEFAULT_LANGS,
     FRESH_SUITE,
@@ -154,6 +155,10 @@ def cmd_run(a: argparse.Namespace) -> int:
     label = a.label or (Path(a.gguf).stem if a.gguf else "")
     out = Path(a.out) / label if label else Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    if a.paired_zh:
+        if a.tasks_dir or (out / "attempts.jsonl").exists():
+            sys.exit("Use built-in tasks and a separate output directory for --paired-zh")
+        a.concurrency = 1
     tasks = _tasks(a, out)
     with contextlib.ExitStack() as stack:
         base_url = a.base_url
@@ -163,7 +168,13 @@ def cmd_run(a: argparse.Namespace) -> int:
                 log_path=out / "llama-server.log", repeat_penalty=a.repeat_penalty))
         model = a.model or _served_model(base_url, _api_key(a))
         a.label = label or model
-        summary = runner.run(_run_config(a, base_url, model, out, tasks))
+        cfg = _run_config(a, base_url, model, out, tasks)
+        if a.paired_zh:
+            identity = bilingual.digest(Path(a.gguf)) if a.gguf else model
+            binary = bilingual.digest(Path(shutil.which(serve.server_binary()) or serve.server_binary())) if a.gguf else None
+            bilingual.run(cfg, {"binary": binary, "model": identity, "repeat_penalty": a.repeat_penalty, "ngl": a.ngl})
+            return 0
+        summary = runner.run(cfg)
     print("\n" + report.markdown(summary))
     print(f"wrote {out}/report.md, summary.json, attempts.jsonl, trajectories/")
     return 0
@@ -410,8 +421,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--temperature", type=float, help="filled in when the harness sends none (default: server's)")
     p.add_argument("--top-p", type=float)
     p.add_argument("--extra-body", help="JSON forced into every request, e.g. '{\"repetition_penalty\": 1.05}'")
+    p.add_argument("--paired-zh", action="store_true",
+                   help="run matched English and Simplified Chinese user prompts serially (built-in suites)")
     _add_run_args(p)
     p.set_defaults(fn=cmd_run)
+
+    p = sub.add_parser("compare-paired", help="compare complete English and Chinese runs with identical settings")
+    p.add_argument("folders", nargs="+", type=Path)
+    p.set_defaults(fn=lambda a: bilingual.compare(a.folders))
 
     p = sub.add_parser("matrix", help="run the same tasks under every penalty x reasoning profile")
     p.add_argument("--base-url", help="OpenAI-compatible endpoint ending in /v1")

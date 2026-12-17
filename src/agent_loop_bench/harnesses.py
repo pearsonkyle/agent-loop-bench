@@ -29,6 +29,7 @@ import os
 import shutil
 import signal
 import subprocess
+import sys
 import tempfile
 import time
 import urllib.error
@@ -93,6 +94,30 @@ def run_shell(command: str, cwd: Path | str, timeout: int) -> tuple[str, int | N
             return out.decode("utf-8", "replace"), None
 
 
+def _working_directories():
+    if sys.platform == "darwin":
+        # NUL terminators keep spaces and newlines in workspace paths unambiguous.
+        try:
+            listing = subprocess.run(
+                ["/usr/sbin/lsof", "-nP", "-a", "-u", str(os.getuid()), "-d", "cwd", "-F0pn"],
+                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=5,
+            )
+        except (OSError, subprocess.TimeoutExpired):
+            return
+        pid = None
+        for field in listing.stdout.split(b"\0"):
+            field = field.lstrip(b"\n")
+            if field.startswith(b"p"):
+                pid = int(field[1:]) if field[1:].isdigit() else None
+            elif field.startswith(b"n") and pid:
+                yield pid, os.fsdecode(field[1:])
+    elif Path("/proc/self/cwd").is_symlink():
+        for entry in Path("/proc").iterdir():
+            if entry.name.isdigit():
+                with contextlib.suppress(OSError):
+                    yield int(entry.name), os.readlink(entry / "cwd")
+
+
 def kill_strays(ws: Path) -> int:
     """Kill every process still working inside the workspace ``ws``; returns how many.
 
@@ -101,21 +126,15 @@ def kill_strays(ws: Path) -> int:
     It then competes with the model server for the rest of the run. Processes are found by their
     working directory, so this reaches them whatever session or group they are in.
     """
-    if not Path("/proc/self/cwd").is_symlink():  # macOS and systems without procfs
+    if ws.is_symlink() or not ws.is_dir():
         return 0
     root, me, killed = str(ws.resolve()), os.getpid(), 0
     for _ in range(3):  # a killed parent can have spawned a child in the meantime
         found = 0
-        for entry in Path("/proc").iterdir():
-            if not entry.name.isdigit() or int(entry.name) == me:
-                continue
-            try:
-                cwd = os.readlink(entry / "cwd")
-            except OSError:
-                continue  # gone already, or not ours to look at
-            if cwd == root or cwd.startswith(root + "/"):
+        for pid, cwd in _working_directories():
+            if pid != me and (cwd == root or cwd.startswith(root + "/")):
                 with contextlib.suppress(ProcessLookupError, PermissionError):
-                    os.kill(int(entry.name), signal.SIGKILL)
+                    os.kill(pid, signal.SIGKILL)
                     found += 1
         killed += found
         if not found:

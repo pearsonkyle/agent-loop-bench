@@ -20,7 +20,7 @@ save() {  # save <run-root> <repo-dir>
   local src=$1 dst=$2 f rel
   [ -d "$src" ] || { echo "no run directory at $src"; return 1; }
   mkdir -p "$dst"
-  (cd "$src" && find . -type f \( -name attempts.jsonl -o -name config.json -o -name summary.json \
+  (cd "$src" && find . -type f \( -name attempts.jsonl -o -name config.json -o -name paired-config.json -o -name paired.json -o -name summary.json \
       -o -name report.md -o -name matrix.md \) -not -path '*/_work/*' -not -path '*/_tasks/*') | while read -r rel; do
     mkdir -p "$dst/$(dirname "$rel")"
     cmp -s "$src/$rel" "$dst/$rel" 2>/dev/null || cp "$src/$rel" "$dst/$rel"

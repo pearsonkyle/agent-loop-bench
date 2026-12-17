@@ -17,6 +17,7 @@ from __future__ import annotations
 import concurrent.futures as cf
 import contextlib
 import hashlib
+import itertools
 import json
 import re
 import shutil
@@ -76,6 +77,7 @@ class RunConfig:
     pi_cli: str | None = None
     pi_tools: str = "default"
     thresholds: Thresholds = field(default_factory=Thresholds)
+    prompt_language: str | None = None
 
 
 def classify_ending(result: HarnessResult, proxy_state: dict, traj: Trajectory) -> str:
@@ -102,6 +104,16 @@ def _flat(verdict: dict) -> dict:
     return {k: v for k, v in verdict.items() if k not in _FLAT_SKIP}
 
 
+def repeated_clause(text: str) -> bool:
+    """Supplementary paired diagnostic for short sentences below the Index character floor."""
+    clauses = (part.strip() for part in re.split(r"[。！？.!?\n]+", text))
+    for clause, copies in itertools.groupby(c for c in clauses if c):
+        n = sum(1 for _ in copies)
+        if n >= 6 and len(clause) >= 4 and n * len(clause) >= 48:
+            return True
+    return False
+
+
 def _attempt(task: dict, harness_name: str, sample: int, cfg: RunConfig, proxy: LoggingProxy, work: Path) -> dict:
     aid = f"{task['id']}--{harness_name}--{sample}--{uuid.uuid4().hex[:6]}"
     rec: dict = {"attempt": aid, "label": cfg.label, "model": cfg.model, "task": task["id"],
@@ -118,6 +130,8 @@ def _attempt(task: dict, harness_name: str, sample: int, cfg: RunConfig, proxy: 
     t0 = time.time()
     try:
         seed = (cfg.seed * 1_000_003 + zlib.crc32(f"{task['id']}|{harness_name}|{sample}".encode())) % 2**31
+        if cfg.prompt_language:
+            rec.update(prompt_language=cfg.prompt_language, seed=seed)
         # Closing the sandbox kills what the attempt left running: before the tests run, and before
         # the next attempt starts.
         with Sandbox(ws, rw=[ws.parent, *CACHE_DIRS], keep=keep) as box:
@@ -138,6 +152,9 @@ def _attempt(task: dict, harness_name: str, sample: int, cfg: RunConfig, proxy: 
     ended = classify_ending(result, state, traj)
     verdict = judge(traj, ended, cfg.thresholds)
     rec.update(_flat(verdict))
+    if cfg.prompt_language:
+        rec["repeated_clause"] = any(repeated_clause(text) for step in traj.steps
+                                     for text in (step.content, step.reasoning, step.cut_off_text) if text)
     rec["tests_pass"] = tests_pass
     rec["success"] = bool(tests_pass and (rec["expect"] != "stop" or ended == "finished"))
     rec["harness_exit"] = result.exit
@@ -195,6 +212,12 @@ def run(cfg: RunConfig, echo=print) -> dict:
     meta = {k: (str(v) if isinstance(v, Path) else v) for k, v in asdict(cfg).items() if k not in ("tasks", "api_key")}
     meta["tasks"] = [t["id"] for t in cfg.tasks]
     meta["bench"] = provenance()
+    if cfg.prompt_language:
+        meta["bench"]["edition"] += f"-paired-v1-{cfg.prompt_language}"
+    elif (out / "paired-config.json").exists() or (out.parent / "paired-config.json").exists():
+        raise ValueError("Choose a separate directory for unpaired runs")
+    else:
+        del meta["prompt_language"]
     if skipped:
         meta["unsupported"] = skipped
     (out / "config.json").write_text(json.dumps(meta, indent=1))

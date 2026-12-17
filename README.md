@@ -15,6 +15,8 @@ build the **Agent Loop Index** leaderboard on Hugging Face.
 **Leaderboard:** https://huggingface.co/spaces/pearsonkyle/agent-loop-index
 (scores as a dataset: https://huggingface.co/datasets/pearsonkyle/agent-loop-index)
 
+[Run the same tasks in English and Simplified Chinese](docs/bilingual.md) with `alb run --paired-zh`.
+
 ## Current results
 
 <!-- board:start -->
