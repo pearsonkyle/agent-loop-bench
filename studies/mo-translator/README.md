@@ -151,3 +151,16 @@ The [LFM coaching comparison](lfm-step-112-coaching-rate.json) uses the same win
 The coaching trial lost four first actions on the separate 24-case MCP suite. It matched six of twelve conversation turns, up from four, but three replies repeated the same phrase until the output limit. The slowest turn took 61.1 seconds compared with 5.3 seconds for the deployed model. Three of six 32K native checks passed. The candidate was rejected.
 
 The [website guard](https://github.com/pearsonkyle/free-live-translator/commit/857209c) subsequently detected the three repetitive replies in a replay of 566 stored tutor turns. These scores use raw outputs before that intervention. The MCP harness has no access to the website guard.
+
+### Keeping the learner's original wording
+
+The [verbatim trial](https://github.com/pearsonkyle/Quant-Tuner/blob/c4ccaa0/scripts/mo_sft/verbatim.py) uses 24 training passages and eight separate development passages. Each appears in six tasks on both tool interfaces. It compares copying the source punctuation against dropping it, contrasts grammar checking with explaining a sentence, and distinguishes direct translation from a tool call or a copy of the original. Each run starts from the retained window-112 adapter.
+
+| Candidate | Solved | Tasks with loops | Calls | Completion tokens | Median seconds |
+|---|---:|---:|---:|---:|---:|
+| [LFM](lfm-step-112-verbatim.json) | 5/12 | 3 | 64 | 3,062 | 14.80 |
+| [Gemma](gemma-step-112-verbatim.json) | 7/12 | 0 | 31 | 1,112 | 8.30 |
+
+LFM preferred 76 of 96 development answers, up from 69. It recovered two grammar actions, matching the deployed first-action score of 21/24. It solved one fewer harness task than the deployed model and looped on two more. Gemma preferred 68 answers, up from 64, and kept its deployed harness score and call count. Its first-action score remained 23/24. A request for a word breakdown generated a note call. Both trials were rejected.
+
+On separate translation checks Gemma matched 12/12 core meanings and 11/12 transfer examples. It omitted an age distinction in a sibling comparison and lost conversational context on a character question. LFM matched 9/12 core meanings and 8/12 transfer examples. The [strict native context checks](https://github.com/pearsonkyle/Quant-Tuner/blob/15dcb92/scripts/mo_sft/metrics.py) gave Gemma 4/6 and LFM 3/6 at 32K. Timing measurements include other local training work and do not establish a speedup.
