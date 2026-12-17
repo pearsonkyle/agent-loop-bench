@@ -85,3 +85,18 @@ The [clause experiment](https://github.com/pearsonkyle/Quant-Tuner/tree/6fcf77d/
 | [LFM plus clauses](lfm-clauses.json) | 6/12 | 10/62 | 51 | 2,171 | 21/24 |
 
 Every trial retained all previously solved tasks. None added a solution. Gemma used fewer calls and tokens, but both supervised variants missed an additional first action in the translator test. All three Gemma trials omitted the deadline from a loan request. LFM still repeated a failed join and lost one exact speech transcription after the clause update. No trial qualified for website promotion.
+
+### Supervised checkpoint at 112 windows
+
+These IQ4_XS snapshots use the deployed calibration matrix to isolate early supervised updates. The LFM and Gemma snapshots saw 1,207,931 and 1,252,581 supervised tokens respectively. Both were taken after 112 of the planned 1,526 packed windows, before preference training. The [checkpoint runner](https://github.com/pearsonkyle/Quant-Tuner/tree/7218ac3/scripts/mo_sft) also measures independent translator tasks. Benchmark trajectories were excluded from training.
+
+| Snapshot | Solved | Looped steps / total steps | Calls | Completion tokens | Median seconds |
+|---|---:|---:|---:|---:|---:|
+| LFM deployed | 6/12 | 10/62 | 51 | 2,236 | 17.45 |
+| [LFM 112](lfm-step-112.json) | 5/12 | 20/72 | 62 | 2,689 | 14.20 |
+| Gemma deployed | 7/12 | 0/43 | 31 | 1,133 | 9.95 |
+| [Gemma 112](gemma-step-112.json) | 7/12 | 0/44 | 32 | 1,140 | 8.95 |
+
+LFM kept the database join loop and lost a previously solved document lookup to a new repeated action. Gemma retained all seven solutions without looping, using one more call and seven more completion tokens. Training was running concurrently. Single-run medians are sensitive to load.
+
+On the separate translation checks, LFM fell from 11 to 10 of 12 after reviewing meaning and rose from 7 to 8 of 12 on transfer. Gemma improved from 11 to 12 of 12 on meaning and retained 11 of 12 on transfer. It lost all three 8K fact retrievals to dictionary calls even with prompt caching disabled. Neither snapshot qualified for website deployment.
