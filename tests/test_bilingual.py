@@ -99,3 +99,23 @@ def test_repeated_clause_without_spaces():
     assert runner.repeated_clause("Let me check again. " * 6)
     assert not runner.repeated_clause("我再检查一下配置。" * 5 + "操作完成。" + "我再检查一下配置。")
     assert not runner.repeated_clause("好的。" * 6)
+
+
+def test_generation_error_is_a_failed_attempt(tmp_path):
+    key = ("a", "bare", 0)
+    log = tmp_path / "attempts.jsonl"
+    row = dict(
+        task="a",
+        harness="bare",
+        sample=0,
+        prompt_language="zh-Hans",
+        ended="model_error",
+        steps=0,
+        success=True,
+        harness_detail="HTTP 500: Failed to parse tool call arguments as JSON",
+    )
+    log.write_text(json.dumps(row))
+    assert bilingual.collect(tmp_path, {key}, "zh-Hans")[key]["success"] is False
+    log.write_text(json.dumps(dict(row, harness_detail="HTTP 500: server overloaded")))
+    with pytest.raises(ValueError, match="Unusable"):
+        bilingual.collect(tmp_path, {key}, "zh-Hans")

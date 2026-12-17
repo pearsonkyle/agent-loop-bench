@@ -79,7 +79,14 @@ def collect(folder, expected, language):
         if key not in expected or key in rows or row.get("prompt_language") != language:
             raise ValueError(f"Unexpected or duplicated {language} attempt {key}")
         if row["ended"] != "infra":
-            if row["steps"] <= 0 or row["ended"] in ("model_error", "harness_error"):
+            # llama-server rejects a malformed generated tool call before returning usage.
+            # Dropping or retrying the attempt would hide a model failure.
+            malformed = row["ended"] == "model_error" and "Failed to parse tool call arguments as JSON" in row.get(
+                "harness_detail", ""
+            )
+            if malformed:
+                row["success"] = False
+            elif row["steps"] <= 0 or row["ended"] in ("model_error", "harness_error"):
                 raise ValueError(f"Unusable {language} attempt {key} ({row['ended']})")
             rows[key] = row
     if set(rows) != expected:
@@ -121,6 +128,7 @@ def score(en, zh):
                 "repeated_clause",
             )
         }
+        totals[language]["rejected_calls"] = sum(r["ended"] == "model_error" for r in rows.values())
         totals[language]["unfinished"] = sum(r["ended"] != "finished" for r in rows.values())
         totals[language]["median_seconds"] = statistics.median(r["seconds"] for r in rows.values())
     return {
@@ -210,8 +218,8 @@ def read(folder):
 def compare(folders):
     reference = None
     lines = [
-        "| Model | Language | Passed | Loops | Stuck | Repeated clause | Calls | Output tokens | Seconds | Both languages |",
-        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Model | Language | Passed | Loops | Stuck | Repeated clause | Rejected | Calls | Output tokens | Seconds | Both languages |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for folder in folders:
         label, scores, conditions = read(folder)
@@ -222,7 +230,7 @@ def compare(folders):
         for lang, s in scores["totals"].items():
             lines.append(
                 f"| {label} | {lang} | {s['success']}/{scores['n']} | {s['loop']} | {s['stuck']} | "
-                f"{s['repeated_clause']} | {s['calls']} | {s['completion_tokens']} | {s['seconds']} | {scores['both']}/{scores['n']} |"
+                f"{s['repeated_clause']} | {s['rejected_calls']} | {s['calls']} | {s['completion_tokens']} | {s['seconds']} | {scores['both']}/{scores['n']} |"
             )
     print("\n".join(lines))
     return 0

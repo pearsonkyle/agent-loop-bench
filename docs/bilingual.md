@@ -81,3 +81,9 @@ six consecutive copies of the same sentence or line within one reply or reasonin
 with at least four characters per copy and 48 in total. The rule is identical in both languages.
 Inspect flagged replies for intentional repetition. This diagnostic leaves the existing loop
 and stuck definitions unchanged.
+
+When llama-server rejects a generated tool call because its arguments are invalid JSON,
+the attempt counts as a failure in **Rejected**. The server can omit the final response
+and its token usage. Treat reported tokens and calls as lower bounds in those rows.
+The normal loop detector cannot inspect missing output. Other server or harness errors
+prevent comparison until investigated.
