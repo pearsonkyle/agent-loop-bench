@@ -258,3 +258,17 @@ The [search experiment](comparison-search-256.json) used 960 training and 120 de
 Changing the query reduced identical searches relative to the earlier retry trial. The model still exhausted its turn budget while reformulating searches. The missing-document task triggered a near-repeat loop. The schema and join tasks both looped. The candidate solved the rate-limit control.
 
 Core translation stayed at 10/12 and transfer rose from 7 to 9 of 12. Strict native 32K stayed at 3/6. First MCP actions fell from 21 to 17 of 24. Both app and MCP workflows passed 6/6 on each decoder, but candidate median times increased from 1089 to 1354 ms and 1180 to 1256 ms respectively. We rejected this candidate. These single-run times only describe the paired run.
+
+### Output cost of repeated tool calls
+
+Run `python studies/mo-translator/loop_cost.py PATH` for each completed paired
+model folder containing paired.json and the original proxy traces. The offline
+audit replays the saved detector thresholds and checks the attempt records
+before reporting completion tokens by task and language. No model is loaded.
+
+Loop tokens cover the union of flagged steps. Repeated tool tokens count
+whole tool-calling responses after the first step of an exact repeat event.
+This excludes the initial attempt, text-only loops and short retries below
+the detector threshold. These are observed tokens, not estimated savings.
+The report also counts server errors without step usage. Their unreported
+token cost is unknown. Keep the original task success and loop scores.
