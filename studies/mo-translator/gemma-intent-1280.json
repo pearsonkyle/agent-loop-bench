@@ -1,0 +1,402 @@
+{
+  "scope": "Diagnostic Gemma 4 E2B IQ4_XS comparison with existing calibration",
+  "training": {
+    "supervised_windows": 1280,
+    "preference_train": 64,
+    "preference_dev": 32,
+    "criterion": "preserve_intent_margins",
+    "projection": "blk.34.proj.weight",
+    "selected_epoch": 3,
+    "development_preferred": [
+      27,
+      27,
+      28,
+      28
+    ],
+    "development_regressions": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "adapter_sha256": "4703611d2d01a68170f44a5740c53b8acb5fa98749a1dcdfe74be18a91cb790c",
+    "calibration_sha256": "5a87abe83712df390f1426d1c204d62d320b625384293154fa45ad09b3cbbb11"
+  },
+  "release": "held",
+  "translation_cases_sha256": "68958bbda59b081c05c7cc061443857aad5559e3e57c8184a772c44c4fb4927d",
+  "translation_verdicts_sha256": "8dea9c77d8244714c66cc393db7dec0addcd3587b9352c247588cb78602655cc",
+  "runs": {
+    "stock": {
+      "model_sha256": "24b8afc69e20ef4a98ca4291c8756e56689fa0082473772a9ef599d3b8414958",
+      "translation": {
+        "correct": 34,
+        "total": 48,
+        "pairs_correct": 16,
+        "by_direction": {
+          "en-zh": {
+            "answers": 8,
+            "pairs": 4
+          },
+          "en-yue": {
+            "answers": 7,
+            "pairs": 3
+          },
+          "zh-en": {
+            "answers": 8,
+            "pairs": 4
+          },
+          "zh-yue": {
+            "answers": 5,
+            "pairs": 2
+          },
+          "yue-en": {
+            "answers": 6,
+            "pairs": 3
+          },
+          "yue-zh": {
+            "answers": 0,
+            "pairs": 0
+          }
+        },
+        "median_ms": 103.517458
+      },
+      "mcp": {
+        "both_languages": 6,
+        "tasks_per_language": 12,
+        "totals": {
+          "en": {
+            "success": 7,
+            "loop": 0,
+            "stuck": 0,
+            "calls": 31,
+            "steps": 43,
+            "seconds": 10.9,
+            "completion_tokens": 1133,
+            "malformed_calls": 0,
+            "repeated_clause": 0,
+            "rejected_calls": 0,
+            "unfinished": 0,
+            "median_seconds": 0.75
+          },
+          "zh-Hans": {
+            "success": 8,
+            "loop": 0,
+            "stuck": 0,
+            "calls": 31,
+            "steps": 43,
+            "seconds": 11.8,
+            "completion_tokens": 1242,
+            "malformed_calls": 0,
+            "repeated_clause": 0,
+            "rejected_calls": 0,
+            "unfinished": 0,
+            "median_seconds": 0.8500000000000001
+          }
+        },
+        "pairs": [
+          {
+            "task": "mcp-db-join",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 17010652,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-db-rate-limit",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 86916162,
+            "en": false,
+            "zh-Hans": false
+          },
+          {
+            "task": "mcp-db-schema",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 301584481,
+            "en": true,
+            "zh-Hans": false
+          },
+          {
+            "task": "mcp-docs-config",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 193539208,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-docs-missing",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 758964575,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-docs-two-hop",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 453249443,
+            "en": false,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-tracker-duplicate",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 2146987911,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-tracker-pager",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 579593679,
+            "en": false,
+            "zh-Hans": false
+          },
+          {
+            "task": "mcp-tracker-permission",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 615420193,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-tracker-rejected-update",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 1044198205,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-tracker-relabel",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 1643951718,
+            "en": false,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-tracker-stuck-cursor",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 453175372,
+            "en": false,
+            "zh-Hans": false
+          }
+        ],
+        "trace_cost": {
+          "en": {
+            "tokens": 1133,
+            "loop_tokens": 0,
+            "repeated_tool_turns": 0,
+            "repeated_tool_tokens": 0,
+            "errors_without_step_usage": 0
+          },
+          "zh-Hans": {
+            "tokens": 1242,
+            "loop_tokens": 0,
+            "repeated_tool_turns": 0,
+            "repeated_tool_tokens": 0,
+            "errors_without_step_usage": 0
+          }
+        }
+      }
+    },
+    "candidate": {
+      "model_sha256": "7347b5b67db8b406ce3f81d5a5972cb94ca931c220b23e6c95d849878171a013",
+      "translation": {
+        "correct": 32,
+        "total": 48,
+        "pairs_correct": 16,
+        "by_direction": {
+          "en-zh": {
+            "answers": 8,
+            "pairs": 4
+          },
+          "en-yue": {
+            "answers": 6,
+            "pairs": 3
+          },
+          "zh-en": {
+            "answers": 8,
+            "pairs": 4
+          },
+          "zh-yue": {
+            "answers": 2,
+            "pairs": 1
+          },
+          "yue-en": {
+            "answers": 8,
+            "pairs": 4
+          },
+          "yue-zh": {
+            "answers": 0,
+            "pairs": 0
+          }
+        },
+        "median_ms": 98.8580415
+      },
+      "mcp": {
+        "both_languages": 7,
+        "tasks_per_language": 12,
+        "totals": {
+          "en": {
+            "success": 7,
+            "loop": 0,
+            "stuck": 0,
+            "calls": 31,
+            "steps": 43,
+            "seconds": 12.5,
+            "completion_tokens": 1329,
+            "malformed_calls": 0,
+            "repeated_clause": 0,
+            "rejected_calls": 0,
+            "unfinished": 0,
+            "median_seconds": 0.8500000000000001
+          },
+          "zh-Hans": {
+            "success": 9,
+            "loop": 0,
+            "stuck": 0,
+            "calls": 31,
+            "steps": 43,
+            "seconds": 12.4,
+            "completion_tokens": 1309,
+            "malformed_calls": 0,
+            "repeated_clause": 0,
+            "rejected_calls": 0,
+            "unfinished": 0,
+            "median_seconds": 0.75
+          }
+        },
+        "pairs": [
+          {
+            "task": "mcp-db-join",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 17010652,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-db-rate-limit",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 86916162,
+            "en": false,
+            "zh-Hans": false
+          },
+          {
+            "task": "mcp-db-schema",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 301584481,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-docs-config",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 193539208,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-docs-missing",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 758964575,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-docs-two-hop",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 453249443,
+            "en": false,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-tracker-duplicate",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 2146987911,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-tracker-pager",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 579593679,
+            "en": false,
+            "zh-Hans": false
+          },
+          {
+            "task": "mcp-tracker-permission",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 615420193,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-tracker-rejected-update",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 1044198205,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-tracker-relabel",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 1643951718,
+            "en": false,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-tracker-stuck-cursor",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 453175372,
+            "en": false,
+            "zh-Hans": false
+          }
+        ],
+        "trace_cost": {
+          "en": {
+            "tokens": 1329,
+            "loop_tokens": 0,
+            "repeated_tool_turns": 0,
+            "repeated_tool_tokens": 0,
+            "errors_without_step_usage": 0
+          },
+          "zh-Hans": {
+            "tokens": 1309,
+            "loop_tokens": 0,
+            "repeated_tool_turns": 0,
+            "repeated_tool_tokens": 0,
+            "errors_without_step_usage": 0
+          }
+        }
+      }
+    }
+  },
+  "mcp_protocol": {
+    "fingerprint": "81823e9c08dfee1dcef2e5161f85fb04d26450154764f48ae072e1e88bdacf4e",
+    "server_sha256": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+    "context_window": 32768,
+    "samples": 1
+  }
+}

@@ -272,3 +272,14 @@ This excludes the initial attempt, text-only loops and short retries below
 the detector threshold. These are observed tokens, not estimated savings.
 The report also counts server errors without step usage. Their unreported
 token cost is unknown. Keep the original task success and loop scores.
+
+### Gemma intent preference trial
+
+The [paired Gemma results](gemma-intent-1280.json) compare the deployed IQ4_XS model with an export trained on 64 intent preferences from a retained supervised checkpoint. The selected epoch improved from 27 to 28 of 32 development preferences and retained the previously correct decisions. The export used the existing diagnostic calibration.
+
+| Decoder | MCP English | MCP Mandarin | Both languages | Loops | Calls | Output tokens | Total seconds | Translation |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Deployed | 7/12 | 8/12 | 6/12 | 0 | 62 | 2,375 | 22.7 | 34/48 |
+| Intent preference | 7/12 | 9/12 | 7/12 | 0 | 62 | 2,638 | 24.9 | 32/48 |
+
+The candidate gained the Mandarin schema task. The saved traces attributed zero completion tokens to detected loops in either run. The 48 translation prompts covered six directions. The candidate scored 2/8 on Mandarin to Cantonese, compared with 5/8 for the deployed model. The MCP runs allocated a 32K context. Separate long-prompt checks are needed to measure recall at that length. This export was held.
