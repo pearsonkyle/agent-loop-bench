@@ -105,12 +105,12 @@ def _working_directories():
         except (OSError, subprocess.TimeoutExpired):
             return
         pid = None
-        for field in listing.stdout.split(b"\0"):
-            field = field.lstrip(b"\n")
-            if field.startswith(b"p"):
-                pid = int(field[1:]) if field[1:].isdigit() else None
-            elif field.startswith(b"n") and pid:
-                yield pid, os.fsdecode(field[1:])
+        for raw in listing.stdout.split(b"\0"):
+            entry = raw.lstrip(b"\n")
+            if entry.startswith(b"p"):
+                pid = int(entry[1:]) if entry[1:].isdigit() else None
+            elif entry.startswith(b"n") and pid:
+                yield pid, os.fsdecode(entry[1:])
     elif Path("/proc/self/cwd").is_symlink():
         for entry in Path("/proc").iterdir():
             if entry.name.isdigit():
