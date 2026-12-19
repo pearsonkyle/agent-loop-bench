@@ -41,7 +41,7 @@ Each cell is the share, its 95% interval in brackets, and the counts behind it. 
 
 Memory is the size of the weights plus the server's working memory at the benchmark's context window, as reported with each run.
 
-**In [`results/`](results/README.md):** 9 model(s), 31 run(s), 1,484 attempts. Each run records its sampling settings, server, harness and benchmark version.
+**In [`results/`](results/README.md):** 9 model(s), 36 run(s), 1,624 attempts. Each run records its sampling settings, server, harness and benchmark version.
 
 <details><summary>Every run, by serving settings</summary>
 
@@ -78,6 +78,11 @@ Memory is the size of the weights plus the server's working memory at the benchm
 | Ternary Bonsai 2 2B | `repeat1.1_think-off` | off | temperature 0.7, top_p 0.8, top_k 20, repeat_penalty 1.1 | 29% [14–46] (8/28) | 0% [0–12] (0/28) | 4% [0–11] (1/28) | 64% [46–82] (18/28) | 0.1.0 |
 | Ternary Bonsai 2 2B | `repeat1.1_think-on` | on | temperature 0.7, top_p 0.8, top_k 20, repeat_penalty 1.1 | 29% [14–46] (8/28) | 4% [0–11] (1/28) | 14% [4–29] (4/28) | 68% [50–86] (19/28) | 0.1.0 |
 | LFM3-Omni-2B | `none_think-off` (ranked) | off | temperature 0.1, top_k 50 | 12% [1–24] (10/84) | 77% [62–90] (65/84) | 77% [62–90] (65/84) | 69% [54–83] (58/84) | 0.8.0 |
+| LFM3-Omni-2B | `none_think-on` | on | temperature 0.1, top_k 50 | 14% [4–29] (4/28) | 75% [57–89] (21/28) | 75% [57–89] (21/28) | 64% [46–82] (18/28) | 0.8.0 |
+| LFM3-Omni-2B | `presence1.5_think-off` | off | temperature 0.1, top_k 50, presence_penalty 1.5 | 18% [7–32] (5/28) | 75% [57–89] (21/28) | 75% [57–89] (21/28) | 75% [57–89] (21/28) | 0.8.0 |
+| LFM3-Omni-2B | `presence1.5_think-on` | on | temperature 0.1, top_k 50, presence_penalty 1.5 | 21% [7–39] (6/28) | 75% [57–89] (21/28) | 75% [57–89] (21/28) | 75% [57–89] (21/28) | 0.8.0 |
+| LFM3-Omni-2B | `repeat1.1_think-off` | off | temperature 0.1, top_k 50, repeat_penalty 1.1 | 21% [7–39] (6/28) | 71% [54–86] (20/28) | 71% [54–86] (20/28) | 68% [50–86] (19/28) | 0.8.0 |
+| LFM3-Omni-2B | `repeat1.1_think-on` | on | temperature 0.1, top_k 50, repeat_penalty 1.1 | 7% [0–18] (2/28) | 79% [61–93] (22/28) | 79% [61–93] (22/28) | 75% [57–89] (21/28) | 0.8.0 |
 
 </details>
 
@@ -88,8 +93,9 @@ The figure and tables above are generated from [`results/`](results/README.md) b
 ## Findings so far
 
 - **LFM3-Omni-2B loops most.** At Liquid's temperature 0.1, text only, it is stuck in a loop in
-  65 of 84 ranked attempts (77%) and solves 10 (12%). Only its ranked run is in so far; its
-  other settings and suites are still running.
+  65 of 84 ranked attempts (77%) and solves 10 (12%). Neither penalty nor reasoning helps: every
+  other setting is stuck in 20 to 22 of 28 attempts and solves 2 to 6. On the opt-in suites it
+  solves 5 of 12 MCP tasks and none of 8 repository tasks, stuck in 5 of those 8.
 - **LFM3-1.7B also loops often, and temperature helps more than penalties.** At Liquid's temperature
   0.1 it loops in 36% of ranked attempts and stays stuck in 26%. Temperature 0.7–1.0 cuts
   looping to 14–18% at the same pass rate; repetition, presence, frequency and DRY penalties at
