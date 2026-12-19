@@ -237,6 +237,22 @@ alone. The limits of section 4 still apply: 20 to 24 steps per model, so a diffe
 about 25 points would not be visible, and in the two Gemma models the trailing-token test
 covers little more than the last token.
 
+## 6. The published edit on the full benchmark
+
+The edited Gemma 4 E2B was run through the ranked setting of edition 0.1 (28 tasks, 3 samples, the
+same sampling as the unedited entry: temperature 1.0, top_p 0.95, top_k 64, no penalty, reasoning
+off). Intervals are 95% bootstrap intervals over tasks, paired by task.
+
+| | Solved | Any loop | Stuck in a loop |
+|---|---|---|---|
+| Unedited E2B | 50% (42/84) | 7% (6/84) | 1% (1/84) |
+| Published two-neuron edit | 46% (39/84) | 15% (13/84) | 1% (1/84) |
+| Difference | -4 points (-12 to +4) | +8 points (+1 to +15) | 0 |
+
+The edit does not help in agent tasks. It solves about as many tasks, and it loops more often,
+though it recovers from those loops as often as the unedited model. The entry is on the board as
+`gemma-4-e2b-qat-q4_0-published-edit` and on the Space's Edits page.
+
 ## What this does and does not show
 
 - In our setup the method did not work on any of the three models, including the one case

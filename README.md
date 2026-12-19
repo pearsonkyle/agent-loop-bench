@@ -29,10 +29,11 @@ build the **Agent Loop Index** leaderboard on Hugging Face.
 | 2 | Gemma 4 E4B QAT | Q4_0 | 65% [50–80] (55/84) | 57% [37–78] (31/54) | 80% [57–100] (24/30) | 0% [0–12] (0/84) | 8% [2–15] (7/84) | 1% [0–4] (1/84) | 11.7 GB |
 | =3 | Gemma 4 E2B QAT | Q4_0 | 50% [35–68] (42/84) | 50% [28–72] (27/54) | 50% [27–73] (15/30) | 1% [0–4] (1/84) | 7% [2–13] (6/84) | 4% [0–8] (3/84) | 5.7 GB |
 | =3 | Gemma 4 E4B Coder | IQ4_XS | 49% [36–63] (41/84) | 41% [26–57] (22/54) | 63% [37–87] (19/30) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | – |
+| =3 | Gemma 4 E2B QAT, published two-neuron edit | Q4_0 | 46% [32–62] (39/84) | 39% [20–59] (21/54) | 60% [40–83] (18/30) | 1% [0–4] (1/84) | 15% [8–23] (13/84) | 4% [0–8] (3/84) | – |
 | =3 | Gemma 4 E4B Coder | W4A16 | 45% [32–60] (38/84) | 37% [20–56] (20/54) | 60% [37–83] (18/30) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | – |
 | =3 | LFM3-1.7B QAD | Q4_0 | 42% [26–58] (35/84) | 30% [13–48] (16/54) | 63% [33–90] (19/30) | 26% [15–37] (22/84) | 36% [24–49] (30/84) | 55% [38–71] (46/84) | – |
-| =7 | Ternary Bonsai 2 2B | Q2_0 | 25% [12–40] (21/84) | 7% [0–19] (4/54) | 57% [33–80] (17/30) | 4% [0–8] (3/84) | 11% [5–18] (9/84) | 65% [49–81] (55/84) | 2.3 GB |
-| =7 | LFM3-Omni-2B | Q4_0 | 12% [1–24] (10/84) | 0% [0–18] (0/54) | 33% [10–63] (10/30) | 77% [62–90] (65/84) | 77% [62–90] (65/84) | 69% [54–83] (58/84) | – |
+| =8 | Ternary Bonsai 2 2B | Q2_0 | 25% [12–40] (21/84) | 7% [0–19] (4/54) | 57% [33–80] (17/30) | 4% [0–8] (3/84) | 11% [5–18] (9/84) | 65% [49–81] (55/84) | 2.3 GB |
+| =8 | LFM3-Omni-2B | Q4_0 | 12% [1–24] (10/84) | 0% [0–18] (0/54) | 33% [10–63] (10/30) | 77% [62–90] (65/84) | 77% [62–90] (65/84) | 69% [54–83] (58/84) | – |
 
 Each cell is the share, its 95% interval in brackets, and the counts behind it. The interval comes from resampling whole tasks; two shares whose intervals overlap are not shown to differ.
 
@@ -40,7 +41,7 @@ Each cell is the share, its 95% interval in brackets, and the counts behind it. 
 
 Memory is the size of the weights plus the server's working memory at the benchmark's context window, as reported with each run.
 
-**In [`results/`](results/README.md):** 8 model(s), 30 run(s), 1,400 attempts. Each run records its sampling settings, server, harness and benchmark version.
+**In [`results/`](results/README.md):** 9 model(s), 31 run(s), 1,484 attempts. Each run records its sampling settings, server, harness and benchmark version.
 
 <details><summary>Every run, by serving settings</summary>
 
@@ -61,6 +62,7 @@ Memory is the size of the weights plus the server's working memory at the benchm
 | Gemma 4 E2B QAT | `repeat1.1_think-on` | on | temperature 1.0, top_p 0.95, top_k 64, repeat_penalty 1.1 | 46% [29–64] (13/28) | 0% [0–12] (0/28) | 0% [0–12] (0/28) | 0% [0–12] (0/28) | 0.1.0 |
 | Gemma 4 E4B Coder | `none_think-off` (ranked) | off | temperature 1.0, top_p 0.95, top_k 64 | 49% [36–63] (41/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0.8.0 |
 | Gemma 4 E4B Coder | `none_think-on` | on | temperature 1.0, top_p 0.95, top_k 64 | 56% [40–73] (47/84) | 1% [0–4] (1/84) | 1% [0–4] (1/84) | 0% [0–12] (0/84) | 0.8.0 |
+| Gemma 4 E2B QAT, published two-neuron edit | `none_think-off` (ranked) | off | temperature 1.0, top_p 0.95, top_k 64 | 46% [32–62] (39/84) | 1% [0–4] (1/84) | 15% [8–23] (13/84) | 4% [0–8] (3/84) | 0.8.0 |
 | Gemma 4 E4B Coder | `none_think-off` (ranked) | off | temperature 1.0, top_p 0.95, top_k 64 | 45% [32–60] (38/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0.8.0 |
 | Gemma 4 E4B Coder | `none_think-on` | on | temperature 1.0, top_p 0.95, top_k 64 | 46% [33–61] (39/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0.8.0 |
 | LFM3-1.7B QAD | `none_think-off` (ranked) | off | temperature 0.1, top_k 50 | 42% [26–58] (35/84) | 26% [15–37] (22/84) | 36% [24–49] (30/84) | 55% [38–71] (46/84) | 0.8.0 |
@@ -103,7 +105,9 @@ The figure and tables above are generated from [`results/`](results/README.md) b
   random edits of the same shape. A guided search on Bonsai, which loops in 40 of 64, found an
   edit that beats random edits but not the unedited model (38 of 64). Guided edits and run-time
   steering against loops across agent turns were nulls on E2B and E4B as well. Nothing larger
-  than E4B was tested. Method, tables and limits: [docs/weight-edits.md](docs/weight-edits.md).
+  than E4B was tested. On the full benchmark the edited E2B solves 46% (39/84) against 50% for
+  the unedited model (-4 points, -12 to +4) and loops more often, 15% (13/84) against 7% (+8
+  points, +1 to +15), with 1 stuck attempt each. Method, tables and limits: [docs/weight-edits.md](docs/weight-edits.md).
 
 ## Install
 
