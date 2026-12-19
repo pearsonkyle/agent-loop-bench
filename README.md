@@ -31,7 +31,8 @@ build the **Agent Loop Index** leaderboard on Hugging Face.
 | =3 | Gemma 4 E4B Coder | IQ4_XS | 49% [36–63] (41/84) | 41% [26–57] (22/54) | 63% [37–87] (19/30) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | – |
 | =3 | Gemma 4 E4B Coder | W4A16 | 45% [32–60] (38/84) | 37% [20–56] (20/54) | 60% [37–83] (18/30) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | – |
 | =3 | LFM3-1.7B QAD | Q4_0 | 42% [26–58] (35/84) | 30% [13–48] (16/54) | 63% [33–90] (19/30) | 26% [15–37] (22/84) | 36% [24–49] (30/84) | 55% [38–71] (46/84) | – |
-| 7 | Ternary Bonsai 2 2B | Q2_0 | 25% [12–40] (21/84) | 7% [0–19] (4/54) | 57% [33–80] (17/30) | 4% [0–8] (3/84) | 11% [5–18] (9/84) | 65% [49–81] (55/84) | 2.3 GB |
+| =7 | Ternary Bonsai 2 2B | Q2_0 | 25% [12–40] (21/84) | 7% [0–19] (4/54) | 57% [33–80] (17/30) | 4% [0–8] (3/84) | 11% [5–18] (9/84) | 65% [49–81] (55/84) | 2.3 GB |
+| =7 | LFM3-Omni-2B | Q4_0 | 12% [1–24] (10/84) | 0% [0–18] (0/54) | 33% [10–63] (10/30) | 77% [62–90] (65/84) | 77% [62–90] (65/84) | 69% [54–83] (58/84) | – |
 
 Each cell is the share, its 95% interval in brackets, and the counts behind it. The interval comes from resampling whole tasks; two shares whose intervals overlap are not shown to differ.
 
@@ -39,7 +40,7 @@ Each cell is the share, its 95% interval in brackets, and the counts behind it. 
 
 Memory is the size of the weights plus the server's working memory at the benchmark's context window, as reported with each run.
 
-**In [`results/`](results/README.md):** 7 model(s), 29 run(s), 1,316 attempts. Each run records its sampling settings, server, harness and benchmark version.
+**In [`results/`](results/README.md):** 8 model(s), 30 run(s), 1,400 attempts. Each run records its sampling settings, server, harness and benchmark version.
 
 <details><summary>Every run, by serving settings</summary>
 
@@ -74,6 +75,7 @@ Memory is the size of the weights plus the server's working memory at the benchm
 | Ternary Bonsai 2 2B | `presence1.5_think-on` | on | temperature 0.7, top_p 0.8, top_k 20, presence_penalty 1.5 | 39% [21–57] (11/28) | 7% [0–18] (2/28) | 14% [4–29] (4/28) | 46% [29–64] (13/28) | 0.1.0 |
 | Ternary Bonsai 2 2B | `repeat1.1_think-off` | off | temperature 0.7, top_p 0.8, top_k 20, repeat_penalty 1.1 | 29% [14–46] (8/28) | 0% [0–12] (0/28) | 4% [0–11] (1/28) | 64% [46–82] (18/28) | 0.1.0 |
 | Ternary Bonsai 2 2B | `repeat1.1_think-on` | on | temperature 0.7, top_p 0.8, top_k 20, repeat_penalty 1.1 | 29% [14–46] (8/28) | 4% [0–11] (1/28) | 14% [4–29] (4/28) | 68% [50–86] (19/28) | 0.1.0 |
+| LFM3-Omni-2B | `none_think-off` (ranked) | off | temperature 0.1, top_k 50 | 12% [1–24] (10/84) | 77% [62–90] (65/84) | 77% [62–90] (65/84) | 69% [54–83] (58/84) | 0.8.0 |
 
 </details>
 
@@ -83,7 +85,10 @@ The figure and tables above are generated from [`results/`](results/README.md) b
 
 ## Findings so far
 
-- **LFM3-1.7B loops most, and temperature helps more than penalties.** At Liquid's temperature
+- **LFM3-Omni-2B loops most.** At Liquid's temperature 0.1, text only, it is stuck in a loop in
+  65 of 84 ranked attempts (77%) and solves 10 (12%). Only its ranked run is in so far; its
+  other settings and suites are still running.
+- **LFM3-1.7B also loops often, and temperature helps more than penalties.** At Liquid's temperature
   0.1 it loops in 36% of ranked attempts and stays stuck in 26%. Temperature 0.7–1.0 cuts
   looping to 14–18% at the same pass rate; repetition, presence, frequency and DRY penalties at
   0.1 do not help. Turning reasoning on raises its pass rate to 64–71%. One sample per setting
