@@ -1,0 +1,33 @@
+{
+ "base_model": "gemma-4-e2b-qat-q4_0",
+ "edit": {
+  "changes": [
+   {
+    "change": "output column of neuron 3513 scaled by -0.8",
+    "layers": [
+     10
+    ],
+    "module": "ffn_down"
+   },
+   {
+    "change": "output column of neuron 3838 scaled by 3.0",
+    "layers": [
+     12
+    ],
+    "module": "ffn_down"
+   }
+  ],
+  "data": "The two neurons and factors published in arXiv 2606.13705, applied unchanged; nothing was fitted here.",
+  "method": "two-neuron MLP scaling (published edit, arXiv 2606.13705)",
+  "report": "https://github.com/pearsonkyle/agent-loop-bench/blob/main/docs/weight-edits.md",
+  "summary": "arXiv 2606.13705 reports that scaling these two MLP neurons stops Gemma 4 E2B from looping on long list prompts. This entry tests whether the published edit also reduces looping in agent tasks. The edit was applied in place to Google's QAT Q4_0 file by rewriting the Q4_0 blocks of the two weight columns; the rest of the file is unchanged."
+ },
+ "format": "gguf",
+ "id": "gemma-4-e2b-qat-q4_0-published-edit",
+ "kind": "weight edit",
+ "name": "Gemma 4 E2B QAT, published two-neuron edit",
+ "organization": "Google (edit: arXiv 2606.13705)",
+ "profile": "none_think-off",
+ "quant": "Q4_0",
+ "sha256": "90966beae714e7237b08ceecc6ae6b4b3e2c289117cdecb0c49121e1253eb926"
+}
