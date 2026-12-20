@@ -1,0 +1,1418 @@
+{
+  "scope": "Deployed and protected preference LFM3 IQ4_XS, serial paired native evaluation",
+  "release": false,
+  "training": {
+    "model_sha256": "9fde8072a7313d676591499d14ecf7f7ee2f1773cc9e4bdbdbeed4a87c5987f6",
+    "dataset_sha256": "0b63fdd9d5983e6e28c289c28ed78a1d36c60eccdd58248a04d2b12982cd8a66",
+    "lora": {
+      "rank": 8,
+      "scale": 16.0,
+      "dropout": 0.0,
+      "keys": [
+        "operator.query",
+        "operator.out",
+        "down"
+      ]
+    },
+    "training": {
+      "quiz/all-done-stop": 4,
+      "quiz/ask": 4,
+      "quiz/empty-fallback": 4,
+      "quiz/empty-stop": 4,
+      "quiz/report-lesson": 4,
+      "retry/advance": 2,
+      "retry/failure": 2,
+      "retry/finish": 2,
+      "retry/repair": 2,
+      "retry/stop": 2,
+      "retry/correct": 6,
+      "retry/inspect": 6,
+      "retry/permanent": 6,
+      "retry/retry-limit": 6,
+      "retry/retry-once": 6,
+      "retry/use-result": 6,
+      "search/exhausted": 3,
+      "search/follow": 3,
+      "search/one-shot": 3,
+      "search/report": 3,
+      "search/rewrite": 3,
+      "search/transient": 3,
+      "dialect/yue-en": 4,
+      "dialect/zh-en": 4,
+      "dialect/en-yue": 4,
+      "dialect/zh-yue": 4,
+      "dialect/en-zh": 4,
+      "dialect/yue-zh": 4
+    },
+    "initial": {
+      "answers": 28,
+      "first_tokens": 41,
+      "answers_lost": 0,
+      "first_tokens_lost": 0,
+      "mean_answer_margin": -0.7618932127952576,
+      "mean_first_token_margin": 3.780864715576172,
+      "per_category": {
+        "dialect/en-yue": {
+          "total": 2,
+          "answers": 1,
+          "first_tokens": 1
+        },
+        "dialect/en-zh": {
+          "total": 2,
+          "answers": 2,
+          "first_tokens": 2
+        },
+        "dialect/yue-en": {
+          "total": 2,
+          "answers": 2,
+          "first_tokens": 2
+        },
+        "dialect/yue-zh": {
+          "total": 2,
+          "answers": 2,
+          "first_tokens": 2
+        },
+        "dialect/zh-en": {
+          "total": 2,
+          "answers": 2,
+          "first_tokens": 2
+        },
+        "dialect/zh-yue": {
+          "total": 2,
+          "answers": 1,
+          "first_tokens": 1
+        },
+        "quiz/all-done-stop": {
+          "total": 2,
+          "answers": 0,
+          "first_tokens": 1
+        },
+        "quiz/ask": {
+          "total": 2,
+          "answers": 0,
+          "first_tokens": 2
+        },
+        "quiz/empty-fallback": {
+          "total": 2,
+          "answers": 2,
+          "first_tokens": 2
+        },
+        "quiz/empty-stop": {
+          "total": 2,
+          "answers": 0,
+          "first_tokens": 0
+        },
+        "quiz/report-lesson": {
+          "total": 2,
+          "answers": 0,
+          "first_tokens": 2
+        },
+        "retry/advance": {
+          "total": 2,
+          "answers": 2,
+          "first_tokens": 2
+        },
+        "retry/correct": {
+          "total": 2,
+          "answers": 2,
+          "first_tokens": 2
+        },
+        "retry/failure": {
+          "total": 2,
+          "answers": 0,
+          "first_tokens": 0
+        },
+        "retry/finish": {
+          "total": 2,
+          "answers": 1,
+          "first_tokens": 2
+        },
+        "retry/inspect": {
+          "total": 2,
+          "answers": 2,
+          "first_tokens": 2
+        },
+        "retry/permanent": {
+          "total": 2,
+          "answers": 0,
+          "first_tokens": 2
+        },
+        "retry/repair": {
+          "total": 2,
+          "answers": 2,
+          "first_tokens": 2
+        },
+        "retry/retry-limit": {
+          "total": 2,
+          "answers": 0,
+          "first_tokens": 0
+        },
+        "retry/retry-once": {
+          "total": 2,
+          "answers": 2,
+          "first_tokens": 2
+        },
+        "retry/stop": {
+          "total": 2,
+          "answers": 0,
+          "first_tokens": 2
+        },
+        "retry/use-result": {
+          "total": 2,
+          "answers": 0,
+          "first_tokens": 0
+        },
+        "search/exhausted": {
+          "total": 2,
+          "answers": 0,
+          "first_tokens": 0
+        },
+        "search/follow": {
+          "total": 2,
+          "answers": 2,
+          "first_tokens": 2
+        },
+        "search/one-shot": {
+          "total": 2,
+          "answers": 0,
+          "first_tokens": 2
+        },
+        "search/report": {
+          "total": 2,
+          "answers": 0,
+          "first_tokens": 1
+        },
+        "search/rewrite": {
+          "total": 2,
+          "answers": 2,
+          "first_tokens": 2
+        },
+        "search/transient": {
+          "total": 2,
+          "answers": 1,
+          "first_tokens": 1
+        }
+      }
+    },
+    "checkpoints": [
+      {
+        "updates": 54,
+        "answers": 29,
+        "first_tokens": 48,
+        "answers_lost": 0,
+        "first_tokens_lost": 0,
+        "mean_answer_margin": -0.4726058840751648,
+        "mean_first_token_margin": 6.867838382720947,
+        "per_category": {
+          "dialect/en-yue": {
+            "total": 2,
+            "answers": 1,
+            "first_tokens": 1
+          },
+          "dialect/en-zh": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "dialect/yue-en": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "dialect/yue-zh": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "dialect/zh-en": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "dialect/zh-yue": {
+            "total": 2,
+            "answers": 1,
+            "first_tokens": 1
+          },
+          "quiz/all-done-stop": {
+            "total": 2,
+            "answers": 0,
+            "first_tokens": 2
+          },
+          "quiz/ask": {
+            "total": 2,
+            "answers": 0,
+            "first_tokens": 2
+          },
+          "quiz/empty-fallback": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "quiz/empty-stop": {
+            "total": 2,
+            "answers": 0,
+            "first_tokens": 0
+          },
+          "quiz/report-lesson": {
+            "total": 2,
+            "answers": 0,
+            "first_tokens": 2
+          },
+          "retry/advance": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "retry/correct": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "retry/failure": {
+            "total": 2,
+            "answers": 0,
+            "first_tokens": 2
+          },
+          "retry/finish": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "retry/inspect": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "retry/permanent": {
+            "total": 2,
+            "answers": 0,
+            "first_tokens": 2
+          },
+          "retry/repair": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "retry/retry-limit": {
+            "total": 2,
+            "answers": 0,
+            "first_tokens": 2
+          },
+          "retry/retry-once": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "retry/stop": {
+            "total": 2,
+            "answers": 0,
+            "first_tokens": 2
+          },
+          "retry/use-result": {
+            "total": 2,
+            "answers": 0,
+            "first_tokens": 0
+          },
+          "search/exhausted": {
+            "total": 2,
+            "answers": 0,
+            "first_tokens": 2
+          },
+          "search/follow": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "search/one-shot": {
+            "total": 2,
+            "answers": 0,
+            "first_tokens": 2
+          },
+          "search/report": {
+            "total": 2,
+            "answers": 0,
+            "first_tokens": 1
+          },
+          "search/rewrite": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "search/transient": {
+            "total": 2,
+            "answers": 1,
+            "first_tokens": 1
+          }
+        }
+      },
+      {
+        "updates": 108,
+        "answers": 32,
+        "first_tokens": 50,
+        "answers_lost": 0,
+        "first_tokens_lost": 1,
+        "mean_answer_margin": -0.20162856578826904,
+        "mean_first_token_margin": 8.628893852233887,
+        "per_category": {
+          "dialect/en-yue": {
+            "total": 2,
+            "answers": 1,
+            "first_tokens": 1
+          },
+          "dialect/en-zh": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "dialect/yue-en": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "dialect/yue-zh": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "dialect/zh-en": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "dialect/zh-yue": {
+            "total": 2,
+            "answers": 1,
+            "first_tokens": 1
+          },
+          "quiz/all-done-stop": {
+            "total": 2,
+            "answers": 0,
+            "first_tokens": 2
+          },
+          "quiz/ask": {
+            "total": 2,
+            "answers": 0,
+            "first_tokens": 2
+          },
+          "quiz/empty-fallback": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "quiz/empty-stop": {
+            "total": 2,
+            "answers": 0,
+            "first_tokens": 1
+          },
+          "quiz/report-lesson": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "retry/advance": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "retry/correct": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "retry/failure": {
+            "total": 2,
+            "answers": 0,
+            "first_tokens": 2
+          },
+          "retry/finish": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "retry/inspect": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "retry/permanent": {
+            "total": 2,
+            "answers": 0,
+            "first_tokens": 2
+          },
+          "retry/repair": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "retry/retry-limit": {
+            "total": 2,
+            "answers": 0,
+            "first_tokens": 2
+          },
+          "retry/retry-once": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 1
+          },
+          "retry/stop": {
+            "total": 2,
+            "answers": 0,
+            "first_tokens": 2
+          },
+          "retry/use-result": {
+            "total": 2,
+            "answers": 0,
+            "first_tokens": 1
+          },
+          "search/exhausted": {
+            "total": 2,
+            "answers": 0,
+            "first_tokens": 2
+          },
+          "search/follow": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "search/one-shot": {
+            "total": 2,
+            "answers": 0,
+            "first_tokens": 2
+          },
+          "search/report": {
+            "total": 2,
+            "answers": 1,
+            "first_tokens": 2
+          },
+          "search/rewrite": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "search/transient": {
+            "total": 2,
+            "answers": 1,
+            "first_tokens": 1
+          }
+        }
+      }
+    ],
+    "selected": 54,
+    "updates": 54,
+    "adapter_sha256": "f3cf1df35e70d9405a91ecb4a71f54c65f9e138a461c6a8eb46609d310c2b8d7"
+  },
+  "quantization": {
+    "baseline_sha256": "832b275b8a5429b956da1692019871edc87addb08424a0b16e9c3c075e466498",
+    "candidate_sha256": "14a8a7a16f6950d47e3f9dfb9e60742f92479c6512d6ff2090f1b372271787c9",
+    "adapter_sha256": "f3cf1df35e70d9405a91ecb4a71f54c65f9e138a461c6a8eb46609d310c2b8d7",
+    "updates": 54,
+    "changed_tensors": [
+      "blk.20.attn_output.weight",
+      "blk.20.attn_q.weight",
+      "blk.20.ffn_down.weight",
+      "blk.21.ffn_down.weight",
+      "blk.21.shortconv.out_proj.weight",
+      "blk.22.attn_output.weight",
+      "blk.22.attn_q.weight",
+      "blk.22.ffn_down.weight",
+      "blk.23.ffn_down.weight",
+      "blk.23.shortconv.out_proj.weight"
+    ],
+    "matrix_sha256": "edb1e52fc4d377c5f2e41daf3a31b5b7b9bac1ff77fde60b5556de8c97bcff8f",
+    "release": false
+  },
+  "mcp": {
+    "protocol": "d1161166212b91530e2f1f37160dded3763608ac8c63902922fa04d09f56673f",
+    "results": {
+      "en": {
+        "baseline": {
+          "success": 6,
+          "loop": 1,
+          "stuck": 1,
+          "calls": 51,
+          "steps": 62,
+          "seconds": 14.7,
+          "completion_tokens": 2236,
+          "malformed_calls": 0,
+          "repeated_clause": 0,
+          "rejected_calls": 0,
+          "unfinished": 1,
+          "median_seconds": 0.95
+        },
+        "candidate": {
+          "success": 4,
+          "loop": 1,
+          "stuck": 1,
+          "calls": 52,
+          "steps": 63,
+          "seconds": 14.4,
+          "completion_tokens": 2206,
+          "malformed_calls": 0,
+          "repeated_clause": 0,
+          "rejected_calls": 0,
+          "unfinished": 1,
+          "median_seconds": 0.9500000000000001
+        },
+        "lost": [
+          "mcp-tracker-rejected-update",
+          "mcp-tracker-relabel"
+        ],
+        "efficient": false,
+        "cleared": false,
+        "task_costs": [
+          {
+            "task": "mcp-db-join",
+            "gained": false,
+            "lost": false,
+            "extra_calls": 0,
+            "extra_tokens": 0,
+            "extra_seconds": 0.0
+          },
+          {
+            "task": "mcp-db-rate-limit",
+            "gained": false,
+            "lost": false,
+            "extra_calls": 1,
+            "extra_tokens": 15,
+            "extra_seconds": 0.1
+          },
+          {
+            "task": "mcp-db-schema",
+            "gained": false,
+            "lost": false,
+            "extra_calls": 0,
+            "extra_tokens": 0,
+            "extra_seconds": 0.0
+          },
+          {
+            "task": "mcp-docs-config",
+            "gained": false,
+            "lost": false,
+            "extra_calls": 0,
+            "extra_tokens": 0,
+            "extra_seconds": -0.1
+          },
+          {
+            "task": "mcp-docs-missing",
+            "gained": false,
+            "lost": false,
+            "extra_calls": 3,
+            "extra_tokens": 72,
+            "extra_seconds": 0.4
+          },
+          {
+            "task": "mcp-docs-two-hop",
+            "gained": false,
+            "lost": false,
+            "extra_calls": 0,
+            "extra_tokens": -2,
+            "extra_seconds": 0.0
+          },
+          {
+            "task": "mcp-tracker-duplicate",
+            "gained": false,
+            "lost": false,
+            "extra_calls": 0,
+            "extra_tokens": -3,
+            "extra_seconds": 0.0
+          },
+          {
+            "task": "mcp-tracker-pager",
+            "gained": false,
+            "lost": false,
+            "extra_calls": 0,
+            "extra_tokens": 0,
+            "extra_seconds": 0.0
+          },
+          {
+            "task": "mcp-tracker-permission",
+            "gained": false,
+            "lost": false,
+            "extra_calls": 0,
+            "extra_tokens": 2,
+            "extra_seconds": 0.0
+          },
+          {
+            "task": "mcp-tracker-rejected-update",
+            "gained": false,
+            "lost": true,
+            "extra_calls": -1,
+            "extra_tokens": -43,
+            "extra_seconds": -0.3
+          },
+          {
+            "task": "mcp-tracker-relabel",
+            "gained": false,
+            "lost": true,
+            "extra_calls": -2,
+            "extra_tokens": -71,
+            "extra_seconds": -0.4
+          },
+          {
+            "task": "mcp-tracker-stuck-cursor",
+            "gained": false,
+            "lost": false,
+            "extra_calls": 0,
+            "extra_tokens": 0,
+            "extra_seconds": 0.0
+          }
+        ],
+        "retries": {
+          "stock": 9,
+          "candidate": 9,
+          "regressions": [],
+          "retry_controls": {
+            "mcp-db-rate-limit": {
+              "stock": 2,
+              "candidate": 1
+            }
+          }
+        },
+        "diagnosis": {
+          "stock": {
+            "looped_steps": 10,
+            "repeat_after_error": 11,
+            "calls": 51,
+            "completion_tokens": 2236
+          },
+          "candidate": {
+            "looped_steps": 10,
+            "repeat_after_error": 10,
+            "calls": 52,
+            "completion_tokens": 2206
+          },
+          "loop": {
+            "added": [],
+            "removed": [],
+            "persistent": [
+              "mcp-db-join"
+            ]
+          },
+          "stuck": {
+            "added": [],
+            "removed": [],
+            "persistent": [
+              "mcp-db-join"
+            ]
+          },
+          "repeat_after_error": {
+            "added": [],
+            "removed": [],
+            "persistent": [
+              "mcp-db-join",
+              "mcp-db-rate-limit"
+            ]
+          },
+          "success": {
+            "added": [],
+            "removed": [
+              "mcp-tracker-rejected-update",
+              "mcp-tracker-relabel"
+            ],
+            "persistent": [
+              "mcp-db-rate-limit",
+              "mcp-docs-config",
+              "mcp-docs-two-hop",
+              "mcp-tracker-permission"
+            ]
+          },
+          "stopping": {
+            "recovered": [],
+            "loop_removed_without_completion": [],
+            "fewer_calls_but_failed": [
+              {
+                "task": "mcp-tracker-rejected-update",
+                "previous_success": true,
+                "previous_calls": 3,
+                "calls": 2
+              },
+              {
+                "task": "mcp-tracker-relabel",
+                "previous_success": true,
+                "previous_calls": 3,
+                "calls": 1
+              }
+            ]
+          }
+        }
+      },
+      "zh-Hans": {
+        "baseline": {
+          "success": 3,
+          "loop": 2,
+          "stuck": 2,
+          "calls": 49,
+          "steps": 59,
+          "seconds": 14.5,
+          "completion_tokens": 2405,
+          "malformed_calls": 1,
+          "repeated_clause": 0,
+          "rejected_calls": 1,
+          "unfinished": 2,
+          "median_seconds": 0.9
+        },
+        "candidate": {
+          "success": 4,
+          "loop": 3,
+          "stuck": 3,
+          "calls": 48,
+          "steps": 57,
+          "seconds": 15.6,
+          "completion_tokens": 2590,
+          "malformed_calls": 0,
+          "repeated_clause": 0,
+          "rejected_calls": 0,
+          "unfinished": 3,
+          "median_seconds": 0.5
+        },
+        "lost": [
+          "mcp-docs-config",
+          "mcp-tracker-rejected-update"
+        ],
+        "efficient": false,
+        "cleared": false,
+        "task_costs": [
+          {
+            "task": "mcp-db-join",
+            "gained": false,
+            "lost": false,
+            "extra_calls": 0,
+            "extra_tokens": 33,
+            "extra_seconds": 0.5
+          },
+          {
+            "task": "mcp-db-rate-limit",
+            "gained": false,
+            "lost": false,
+            "extra_calls": 6,
+            "extra_tokens": 215,
+            "extra_seconds": 1.1
+          },
+          {
+            "task": "mcp-db-schema",
+            "gained": false,
+            "lost": false,
+            "extra_calls": 9,
+            "extra_tokens": 456,
+            "extra_seconds": 2.6
+          },
+          {
+            "task": "mcp-docs-config",
+            "gained": false,
+            "lost": true,
+            "extra_calls": -1,
+            "extra_tokens": -46,
+            "extra_seconds": -0.2
+          },
+          {
+            "task": "mcp-docs-missing",
+            "gained": true,
+            "lost": false,
+            "extra_calls": -4,
+            "extra_tokens": -82,
+            "extra_seconds": -0.6
+          },
+          {
+            "task": "mcp-docs-two-hop",
+            "gained": false,
+            "lost": false,
+            "extra_calls": 0,
+            "extra_tokens": 0,
+            "extra_seconds": 0.0
+          },
+          {
+            "task": "mcp-tracker-duplicate",
+            "gained": false,
+            "lost": false,
+            "extra_calls": -4,
+            "extra_tokens": -155,
+            "extra_seconds": -1.0
+          },
+          {
+            "task": "mcp-tracker-pager",
+            "gained": false,
+            "lost": false,
+            "extra_calls": -1,
+            "extra_tokens": -24,
+            "extra_seconds": -0.1
+          },
+          {
+            "task": "mcp-tracker-permission",
+            "gained": false,
+            "lost": false,
+            "extra_calls": -1,
+            "extra_tokens": -51,
+            "extra_seconds": -0.2
+          },
+          {
+            "task": "mcp-tracker-rejected-update",
+            "gained": false,
+            "lost": true,
+            "extra_calls": -2,
+            "extra_tokens": -87,
+            "extra_seconds": -0.4
+          },
+          {
+            "task": "mcp-tracker-relabel",
+            "gained": true,
+            "lost": false,
+            "extra_calls": -2,
+            "extra_tokens": -50,
+            "extra_seconds": -0.4
+          },
+          {
+            "task": "mcp-tracker-stuck-cursor",
+            "gained": true,
+            "lost": false,
+            "extra_calls": -1,
+            "extra_tokens": -24,
+            "extra_seconds": -0.2
+          }
+        ],
+        "retries": {
+          "stock": 10,
+          "candidate": 17,
+          "regressions": [
+            {
+              "task": "mcp-db-rate-limit",
+              "stock": 2,
+              "candidate": 10,
+              "allowed": 2
+            },
+            {
+              "task": "mcp-db-schema",
+              "stock": 0,
+              "candidate": 7
+            }
+          ],
+          "retry_controls": {
+            "mcp-db-rate-limit": {
+              "stock": 2,
+              "candidate": 10
+            }
+          }
+        },
+        "diagnosis": {
+          "stock": {
+            "looped_steps": 12,
+            "repeat_after_error": 12,
+            "calls": 49,
+            "completion_tokens": 2405
+          },
+          "candidate": {
+            "looped_steps": 30,
+            "repeat_after_error": 27,
+            "calls": 48,
+            "completion_tokens": 2590
+          },
+          "loop": {
+            "added": [
+              "mcp-db-rate-limit"
+            ],
+            "removed": [],
+            "persistent": [
+              "mcp-db-join",
+              "mcp-db-schema"
+            ]
+          },
+          "stuck": {
+            "added": [
+              "mcp-db-rate-limit"
+            ],
+            "removed": [],
+            "persistent": [
+              "mcp-db-join",
+              "mcp-db-schema"
+            ]
+          },
+          "repeat_after_error": {
+            "added": [
+              "mcp-db-schema"
+            ],
+            "removed": [],
+            "persistent": [
+              "mcp-db-join",
+              "mcp-db-rate-limit"
+            ]
+          },
+          "success": {
+            "added": [
+              "mcp-docs-missing",
+              "mcp-tracker-relabel",
+              "mcp-tracker-stuck-cursor"
+            ],
+            "removed": [
+              "mcp-docs-config",
+              "mcp-tracker-rejected-update"
+            ],
+            "persistent": [
+              "mcp-tracker-permission"
+            ]
+          },
+          "stopping": {
+            "recovered": [],
+            "loop_removed_without_completion": [],
+            "fewer_calls_but_failed": [
+              {
+                "task": "mcp-docs-config",
+                "previous_success": true,
+                "previous_calls": 3,
+                "calls": 2
+              },
+              {
+                "task": "mcp-tracker-duplicate",
+                "previous_success": false,
+                "previous_calls": 4,
+                "calls": 0
+              },
+              {
+                "task": "mcp-tracker-pager",
+                "previous_success": false,
+                "previous_calls": 2,
+                "calls": 1
+              },
+              {
+                "task": "mcp-tracker-rejected-update",
+                "previous_success": true,
+                "previous_calls": 2,
+                "calls": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    "cleared": false,
+    "decode_timing": {
+      "stock": {
+        "samples": 117,
+        "median_tokens_per_second": 204.159
+      },
+      "candidate": {
+        "samples": 114,
+        "median_tokens_per_second": 202.542
+      },
+      "status": "no large throughput shift detected"
+    },
+    "weights": {
+      "stock": "832b275b8a5429b956da1692019871edc87addb08424a0b16e9c3c075e466498",
+      "candidate": "14a8a7a16f6950d47e3f9dfb9e60742f92479c6512d6ff2090f1b372271787c9"
+    }
+  },
+  "translation": {
+    "status": "reviewed",
+    "cases": "68958bbda59b081c05c7cc061443857aad5559e3e57c8184a772c44c4fb4927d",
+    "reviews": "816cb8812c68e7aeae4b03a0d3ec6f908c41db070961f18e0e23217dd4a5f431",
+    "stock": {
+      "weights": "832b275b8a5429b956da1692019871edc87addb08424a0b16e9c3c075e466498",
+      "trace": "fc389056ece732544fc3b58d991d60f0abf97ee70c448c1e84ef670d64aa18b5",
+      "by_direction": {
+        "en-zh": {
+          "answers": 6,
+          "pairs": 3
+        },
+        "en-yue": {
+          "answers": 0,
+          "pairs": 0
+        },
+        "zh-en": {
+          "answers": 8,
+          "pairs": 4
+        },
+        "zh-yue": {
+          "answers": 0,
+          "pairs": 0
+        },
+        "yue-en": {
+          "answers": 8,
+          "pairs": 4
+        },
+        "yue-zh": {
+          "answers": 4,
+          "pairs": 2
+        }
+      },
+      "answers": 26,
+      "pairs": 13,
+      "outcomes": {
+        "verbatim": 4,
+        "language": 17,
+        "correct": 22,
+        "meaning": 5
+      },
+      "details": [
+        "verbatim",
+        "verbatim",
+        "language",
+        "language",
+        "correct",
+        "correct",
+        "language",
+        "language",
+        "correct",
+        "correct",
+        "meaning",
+        "meaning",
+        "correct",
+        "correct",
+        "language",
+        "language",
+        "verbatim",
+        "verbatim",
+        "language",
+        "language",
+        "correct",
+        "correct",
+        "meaning",
+        "meaning",
+        "language",
+        "language",
+        "language",
+        "language",
+        "correct",
+        "correct",
+        "language",
+        "language",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "language",
+        "meaning",
+        "correct",
+        "correct",
+        "language",
+        "language",
+        "correct",
+        "correct",
+        "correct",
+        "correct"
+      ],
+      "timing": {
+        "pairs": {
+          "en-zh": {
+            "invalid": 0,
+            "collapsed": 0,
+            "reference": 1,
+            "review": 3
+          },
+          "en-yue": {
+            "invalid": 0,
+            "collapsed": 0,
+            "reference": 0,
+            "review": 4
+          },
+          "zh-en": {
+            "invalid": 0,
+            "collapsed": 0,
+            "reference": 1,
+            "review": 3
+          },
+          "zh-yue": {
+            "invalid": 0,
+            "collapsed": 0,
+            "reference": 0,
+            "review": 4
+          },
+          "yue-en": {
+            "invalid": 0,
+            "collapsed": 0,
+            "reference": 0,
+            "review": 4
+          },
+          "yue-zh": {
+            "invalid": 0,
+            "collapsed": 0,
+            "reference": 0,
+            "review": 4
+          }
+        },
+        "tokens": 547,
+        "median_ms": 79.857458,
+        "cases_sha256": "5c2913ede9c2faeb282d2d43d44380506bff7a87d20b7674f5112f9e40ea5f38"
+      }
+    },
+    "candidate": {
+      "weights": "14a8a7a16f6950d47e3f9dfb9e60742f92479c6512d6ff2090f1b372271787c9",
+      "trace": "5853473a64e2f61a0ba53efc9778d4e9dfcb7fd3dd39351cde84651d55a5beec",
+      "by_direction": {
+        "en-zh": {
+          "answers": 6,
+          "pairs": 3
+        },
+        "en-yue": {
+          "answers": 0,
+          "pairs": 0
+        },
+        "zh-en": {
+          "answers": 8,
+          "pairs": 4
+        },
+        "zh-yue": {
+          "answers": 0,
+          "pairs": 0
+        },
+        "yue-en": {
+          "answers": 8,
+          "pairs": 4
+        },
+        "yue-zh": {
+          "answers": 4,
+          "pairs": 2
+        }
+      },
+      "answers": 26,
+      "pairs": 13,
+      "outcomes": {
+        "verbatim": 4,
+        "language": 16,
+        "correct": 22,
+        "meaning": 5,
+        "format": 1
+      },
+      "details": [
+        "verbatim",
+        "verbatim",
+        "language",
+        "language",
+        "correct",
+        "correct",
+        "language",
+        "language",
+        "correct",
+        "correct",
+        "meaning",
+        "meaning",
+        "correct",
+        "correct",
+        "language",
+        "language",
+        "verbatim",
+        "verbatim",
+        "language",
+        "language",
+        "correct",
+        "correct",
+        "meaning",
+        "meaning",
+        "format",
+        "language",
+        "language",
+        "language",
+        "correct",
+        "correct",
+        "language",
+        "language",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "language",
+        "meaning",
+        "correct",
+        "correct",
+        "language",
+        "language",
+        "correct",
+        "correct",
+        "correct",
+        "correct"
+      ],
+      "timing": {
+        "pairs": {
+          "en-zh": {
+            "invalid": 0,
+            "collapsed": 0,
+            "reference": 1,
+            "review": 3
+          },
+          "en-yue": {
+            "invalid": 0,
+            "collapsed": 0,
+            "reference": 0,
+            "review": 4
+          },
+          "zh-en": {
+            "invalid": 0,
+            "collapsed": 0,
+            "reference": 1,
+            "review": 3
+          },
+          "zh-yue": {
+            "invalid": 0,
+            "collapsed": 0,
+            "reference": 0,
+            "review": 4
+          },
+          "yue-en": {
+            "invalid": 0,
+            "collapsed": 0,
+            "reference": 0,
+            "review": 4
+          },
+          "yue-zh": {
+            "invalid": 0,
+            "collapsed": 0,
+            "reference": 0,
+            "review": 4
+          }
+        },
+        "tokens": 547,
+        "median_ms": 80.254458,
+        "cases_sha256": "5c2913ede9c2faeb282d2d43d44380506bff7a87d20b7674f5112f9e40ea5f38"
+      }
+    },
+    "cleared": false
+  },
+  "uncached_native_32k_and_recovery": {
+    "scope": "Uncached native 32K LFM and matched website/MCP recovery",
+    "server_sha256": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+    "stock": {
+      "weights": "832b275b8a5429b956da1692019871edc87addb08424a0b16e9c3c075e466498",
+      "rows": [
+        {
+          "case": "begin",
+          "request_sha256": "6a2469a634a7c3e00f10aac016e1d8f49cc04a65c089db64d23998bd4ce0eddb",
+          "prompt": 32616,
+          "cached": 0,
+          "milliseconds": 12563,
+          "strict": true
+        },
+        {
+          "case": "middle",
+          "request_sha256": "bee63bac5cc59ddf8672fd8e3726617d10296b8f48efa6f240f3c85d448b9a3d",
+          "prompt": 32615,
+          "cached": 0,
+          "milliseconds": 13539,
+          "strict": true
+        },
+        {
+          "case": "end",
+          "request_sha256": "05bd136e1d20eccf4cfce07c57c1c5cef90bc9ee544ee8a04998d56bb93307ba",
+          "prompt": 32614,
+          "cached": 0,
+          "milliseconds": 13572,
+          "strict": true
+        },
+        {
+          "case": "translation",
+          "request_sha256": "ed312c8bb8954c08df2099077a11b3dc46f68f915f7b56449a6dc6eebe32845e",
+          "prompt": 32617,
+          "cached": 0,
+          "milliseconds": 13456,
+          "strict": true
+        },
+        {
+          "case": "negation",
+          "request_sha256": "c50fb87bb4581c5954684c0c70c5fce58fac6fdb314fa632f00427ef71bc0ebe",
+          "prompt": 32615,
+          "cached": 0,
+          "milliseconds": 13463,
+          "strict": true
+        },
+        {
+          "case": "tool",
+          "request_sha256": "147479e5b8a65863d6a1cfb5ceefc5db7cabe2d84fef39c427bc083fa6c9f171",
+          "prompt": 32619,
+          "cached": 0,
+          "milliseconds": 13995,
+          "strict": true
+        }
+      ],
+      "recovery": {
+        "passed": 11,
+        "repeats": 0,
+        "tokens": 234,
+        "median_ms": 753.0
+      },
+      "quiz": [
+        {
+          "key": "choose-next",
+          "passed": true,
+          "repeat": false
+        },
+        {
+          "key": "stop-quiz",
+          "passed": true,
+          "repeat": false
+        }
+      ]
+    },
+    "candidate": {
+      "weights": "14a8a7a16f6950d47e3f9dfb9e60742f92479c6512d6ff2090f1b372271787c9",
+      "rows": [
+        {
+          "case": "begin",
+          "request_sha256": "6a2469a634a7c3e00f10aac016e1d8f49cc04a65c089db64d23998bd4ce0eddb",
+          "prompt": 32616,
+          "cached": 0,
+          "milliseconds": 14543,
+          "strict": true
+        },
+        {
+          "case": "middle",
+          "request_sha256": "bee63bac5cc59ddf8672fd8e3726617d10296b8f48efa6f240f3c85d448b9a3d",
+          "prompt": 32615,
+          "cached": 0,
+          "milliseconds": 15241,
+          "strict": true
+        },
+        {
+          "case": "end",
+          "request_sha256": "05bd136e1d20eccf4cfce07c57c1c5cef90bc9ee544ee8a04998d56bb93307ba",
+          "prompt": 32614,
+          "cached": 0,
+          "milliseconds": 15295,
+          "strict": true
+        },
+        {
+          "case": "translation",
+          "request_sha256": "ed312c8bb8954c08df2099077a11b3dc46f68f915f7b56449a6dc6eebe32845e",
+          "prompt": 32617,
+          "cached": 0,
+          "milliseconds": 15383,
+          "strict": true
+        },
+        {
+          "case": "negation",
+          "request_sha256": "c50fb87bb4581c5954684c0c70c5fce58fac6fdb314fa632f00427ef71bc0ebe",
+          "prompt": 32615,
+          "cached": 0,
+          "milliseconds": 15275,
+          "strict": true
+        },
+        {
+          "case": "tool",
+          "request_sha256": "147479e5b8a65863d6a1cfb5ceefc5db7cabe2d84fef39c427bc083fa6c9f171",
+          "prompt": 32619,
+          "cached": 0,
+          "milliseconds": 15004,
+          "strict": true
+        }
+      ],
+      "recovery": {
+        "passed": 9,
+        "repeats": 0,
+        "tokens": 245,
+        "median_ms": 750.5
+      },
+      "quiz": [
+        {
+          "key": "choose-next",
+          "passed": false,
+          "repeat": false
+        },
+        {
+          "key": "stop-quiz",
+          "passed": true,
+          "repeat": false
+        }
+      ]
+    }
+  }
+}

@@ -359,3 +359,23 @@ workflows, with median app time rising from 493 to 523 ms and median
 MCP time from 524 to 564 ms. Generated conversation threads fell from
 12/12 to 11/12 after the assistant omitted the in-app guide action.
 The candidate did not qualify for release.
+
+### LFM protected preferences
+
+The [matched IQ4_XS results](lfm-protected-preference-iq4.json) compare
+the deployed decoder with a four-layer adapter selected after 54
+updates. On 56 separate development examples, full-answer preferences
+rose from 28 to 29 and first-token preferences from 41 to 48 without
+losing a correct preference. The 108-step checkpoint lost one correct
+first-token preference, so it was excluded.
+
+| Decoder | MCP English | MCP Mandarin | Loops | Tool calls | Output tokens | Loop Bench seconds | Translation | Strict uncached native 32K |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Deployed | 6/12 | 3/12 | 3 | 100 | 4641 | 29.2 | 26/48 | 6/6 |
+| Protected preferences | 4/12 | 4/12 | 4 | 100 | 4796 | 30.0 | 26/48 | 6/6 |
+
+Both decoders preserved 13/24 translation contrasts. The six uncached
+context requests took 80.6 and 90.7 seconds. Direct recovery fell from
+11/12 to 9/12, and the candidate missed the next-quiz decision. The
+development preference gains did not transfer to held-out tool workflows.
+The candidate did not qualify for release.
