@@ -761,3 +761,11 @@ or adjacent details. It retained 4/6 uncached 32K passes, equal to the
 excerpt-only candidate and above the deployed model's 3/6. Both long
 translation responses still included extra text. The median native time
 was approximately 8.10 seconds, in line with the excerpt-only candidate.
+
+The LFM [caption comparison](lfm-retry-retention-iq4.json) added 24 reviewed
+Cantonese clip examples and preserved the order of the original 619
+examples. Both runs used the same 352 development cases. The two final
+checkpoints each preferred 24 of 52 correct Cantonese-target answers.
+With the new captions, the final checkpoint lost six previously correct
+first-token decisions across development. The earlier run lost seven.
+Neither full checkpoint qualified for export.
