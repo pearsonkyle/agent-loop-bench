@@ -587,3 +587,29 @@ The separate translation review stayed at 26/48 on core prompts and
 rose from 17/72 to 18/72 on transfer prompts. Both arms scored zero for
 English-to-Cantonese and Mandarin-to-Cantonese on both suites. The
 candidate missed the translation and loop gates and was held from release.
+
+### Gemma translation and schema follow-up
+
+The [paired diagnostic](gemma-translation-schema-iq4.json) compares the
+deployed decoder with the retained strength-0.32 checkpoint. It gained
+two guide decisions on the 340-case development set and preserved every
+previously correct decision. This export used the 128-chunk diagnostic
+importance matrix. It was withheld from release.
+
+| Benchmark language | Deployed successes | Candidate successes | Deployed loops | Candidate loops |
+|---|---:|---:|---:|---:|
+| English | 7/12 | 7/12 | 0 | 0 |
+| Mandarin | 8/12 | 9/12 | 0 | 0 |
+
+The candidate preserved every previously solved task. It used 33
+versus 31 calls in English and 32 versus 31 in Mandarin. Completion
+tokens rose from 1,133 to 1,166 in English and from 1,242 to 1,321 in
+Mandarin. These are matched single-sample tool benchmarks.
+
+Reviewed translation improved from 34/48 to 38/48 on core prompts and
+from 33/72 to 36/72 on transfer. English-to-Cantonese transfer answers
+fell from five to four. On the uncached native 32K replay, the candidate
+improved from three to four passes out of six by recovering the
+end-of-context retrieval case. Both 32K translations repeated source
+or neighboring text. Median native 32K latency was 8.14 seconds for
+stock and 8.33 seconds for the candidate in this replay.
