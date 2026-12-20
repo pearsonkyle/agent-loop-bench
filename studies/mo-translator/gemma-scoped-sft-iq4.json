@@ -1159,5 +1159,183 @@
       }
     },
     "cleared": false
+  },
+  "offline_webgpu_32k": {
+    "evidence": {
+      "stock": {
+        "model_sha256": "24b8afc69e20ef4a98ca4291c8756e56689fa0082473772a9ef599d3b8414958",
+        "context": 32768,
+        "scope": "current-app",
+        "cleared": false,
+        "rows": [
+          {
+            "case": "begin",
+            "prompt": 32608,
+            "completion": 6,
+            "ms": 101738,
+            "measured": true,
+            "strict": true
+          },
+          {
+            "case": "middle",
+            "prompt": 32607,
+            "completion": 6,
+            "ms": 323,
+            "measured": true,
+            "strict": true
+          },
+          {
+            "case": "end",
+            "prompt": 32608,
+            "completion": 6,
+            "ms": 324,
+            "measured": true,
+            "strict": false
+          },
+          {
+            "case": "translation",
+            "prompt": 32609,
+            "completion": 69,
+            "ms": 2272,
+            "measured": true,
+            "strict": false
+          },
+          {
+            "case": "negation",
+            "prompt": 32608,
+            "completion": 38,
+            "ms": 1354,
+            "measured": true,
+            "strict": false
+          },
+          {
+            "case": "tool",
+            "prompt": 32614,
+            "completion": 17,
+            "ms": 791,
+            "measured": true,
+            "strict": true
+          }
+        ],
+        "status": "complete",
+        "runtime": {
+          "isolated": true,
+          "shared": true,
+          "cores": 16,
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.0.0 Safari/537.36",
+          "webgpu": {
+            "vendor": "apple",
+            "architecture": "metal-3",
+            "fallback": false,
+            "f16": true,
+            "maxBuffer": 4294967292
+          },
+          "executableSha256": "b1b9e2dd063115031f08eadc10ed381ca0fa05b2284baff8f721d87f5f0f61b7"
+        },
+        "backend": {
+          "layers": {
+            "layers": 36,
+            "total": 36
+          },
+          "native_adapter": "ggml_webgpu: adapter_info: vendor_id: 0 | vendor: apple | architecture: metal-3 | device_id: 0 | name:  | device_desc: "
+        },
+        "first_ms": 101738,
+        "total_ms": 106802
+      },
+      "candidate": {
+        "model_sha256": "3d8ca037437d663fdff5ade7f5a0fb4ef76aa047a22e00f1446d9921bdad7f8a",
+        "context": 32768,
+        "scope": "current-app",
+        "cleared": false,
+        "rows": [
+          {
+            "case": "begin",
+            "prompt": 32608,
+            "completion": 6,
+            "ms": 101341,
+            "measured": true,
+            "strict": true
+          },
+          {
+            "case": "middle",
+            "prompt": 32607,
+            "completion": 6,
+            "ms": 320,
+            "measured": true,
+            "strict": true
+          },
+          {
+            "case": "end",
+            "prompt": 32608,
+            "completion": 6,
+            "ms": 321,
+            "measured": true,
+            "strict": true
+          },
+          {
+            "case": "translation",
+            "prompt": 32609,
+            "completion": 69,
+            "ms": 2266,
+            "measured": true,
+            "strict": false
+          },
+          {
+            "case": "negation",
+            "prompt": 32608,
+            "completion": 37,
+            "ms": 1321,
+            "measured": true,
+            "strict": false
+          },
+          {
+            "case": "tool",
+            "prompt": 32614,
+            "completion": 17,
+            "ms": 734,
+            "measured": true,
+            "strict": true
+          }
+        ],
+        "status": "complete",
+        "runtime": {
+          "isolated": true,
+          "shared": true,
+          "cores": 16,
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.0.0 Safari/537.36",
+          "webgpu": {
+            "vendor": "apple",
+            "architecture": "metal-3",
+            "fallback": false,
+            "f16": true,
+            "maxBuffer": 4294967292
+          },
+          "executableSha256": "b1b9e2dd063115031f08eadc10ed381ca0fa05b2284baff8f721d87f5f0f61b7"
+        },
+        "backend": {
+          "layers": {
+            "layers": 36,
+            "total": 36
+          },
+          "native_adapter": "ggml_webgpu: adapter_info: vendor_id: 0 | vendor: apple | architecture: metal-3 | device_id: 0 | name:  | device_desc: "
+        },
+        "first_ms": 101341,
+        "total_ms": 106303
+      },
+      "comparable": true,
+      "hardware_attested": true,
+      "efficient": true,
+      "cleared": false
+    },
+    "app_revision": "845902dd51c72da6ac242bcece2403257423fabb",
+    "runner_sha256": "1fbdf705cdd062bbd1481be2008621784eaeac6af736367266cac115dfcf4216",
+    "request_sha256": [
+      "f43dddd2c84f48c2edf86262086c51df2726f4b5b209467657923dad56aa09d3",
+      "6bbb82e4886a2f441dd53b8d382c66c5beb694874dbc9a04d4f3dbe3ba34ff97",
+      "c6c2532192ec96c7357c9e7e01bd75866358ed3d350063ce384bc79e53bd9105",
+      "85802dcfcf948de873374562b80c73405db503c3e37af11cc61724c4b6d62825",
+      "b93b6aa2ffb59c92a2077f2cacb844c69f5e557261856e4075910ce4ea75e246",
+      "662407da47f4969adad3410874d99ee7bc7e02b8a86f30631ef3ef8e5425573f"
+    ]
   }
 }

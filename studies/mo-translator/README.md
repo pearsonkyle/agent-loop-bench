@@ -397,8 +397,15 @@ translation answers still included unrelated text. The 48 short
 translation replies matched existing reviewed replies and retained
 16/24 correct contrasts. Website and MCP workflows stayed at 22/24
 combined. Generated threads fell from 12/12 to 11/12 after the
-assistant again omitted the in-app guide action. The candidate did
-not qualify for release.
+assistant again omitted the in-app guide action.
+
+An offline 32K replay on the same Chrome build used Apple WebGPU
+with all 36 layers offloaded for both decoders. The browser reproduced
+the native 3/6 to 4/6 gain. The first request took 101.7 seconds
+deployed and 101.3 seconds adapted. All six took 106.8 and 106.3
+seconds respectively. Each decoder used a fresh browser profile.
+The two translation cases still failed, so the candidate did not
+qualify for release.
 
 ### LFM outcome preferences
 
