@@ -1,0 +1,1064 @@
+{
+  "scope": "Matched app and MCP replay with Mandarin or Cantonese commands. Weights and benchmark cases stayed fixed. A correct response preserves the source facts, uses the requested language variety and returns the translation alone.",
+  "models": {
+    "gemma": {
+      "weights_sha256": "24b8afc69e20ef4a98ca4291c8756e56689fa0082473772a9ef599d3b8414958",
+      "metrics": {
+        "baseline": {
+          "matches": 0,
+          "copied_previous": 0,
+          "review": 12,
+          "unexpected_calls": 3,
+          "finish_failures": 0,
+          "median_switch_ms": 722.5,
+          "trace_sha256": "8a0751f69fc903bc39390a7d52a93b265c95abba60074526987e72a34ba17e79"
+        },
+        "routed": {
+          "matches": 2,
+          "copied_previous": 0,
+          "review": 10,
+          "unexpected_calls": 0,
+          "finish_failures": 0,
+          "median_switch_ms": 96.0,
+          "trace_sha256": "34fa77ff89887799b65006d4e67963af4898886833ac7e37d056f5c4114c49d3"
+        }
+      },
+      "revisions": {
+        "baseline": "477b57fa04ebcf9f862279ad128338b8c7fbd2f0",
+        "routed": "b8bc4a2c50e484968d8e8da5fa2ba9c59baaf947"
+      },
+      "runtime_sha256": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+      "scores": {
+        "baseline": {
+          "app": {
+            "initial": 0,
+            "switch": 0,
+            "complete": 0
+          },
+          "mcp": {
+            "initial": 0,
+            "switch": 0,
+            "complete": 0
+          }
+        },
+        "routed": {
+          "app": {
+            "initial": 3,
+            "switch": 4,
+            "complete": 3
+          },
+          "mcp": {
+            "initial": 3,
+            "switch": 4,
+            "complete": 3
+          }
+        }
+      },
+      "reviews": {
+        "baseline": [
+          {
+            "place": "app",
+            "source": "English",
+            "text": "The flat has two balconies.",
+            "turns": [
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": true,
+                "reason": "Refuses Cantonese."
+              },
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": true,
+                "reason": "Changes the conversation language without translating."
+              }
+            ]
+          },
+          {
+            "place": "app",
+            "source": "English",
+            "text": "The locksmith changed only the back-door lock.",
+            "turns": [
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": true,
+                "reason": "Includes greetings, source and pinyin."
+              },
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": true,
+                "reason": "Refuses Cantonese."
+              }
+            ]
+          },
+          {
+            "place": "app",
+            "source": "Simplified Mandarin",
+            "text": "这把梯子是园丁的。",
+            "turns": [
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": true,
+                "reason": "Refuses Cantonese."
+              },
+              {
+                "target": "English",
+                "correct": false,
+                "clean": true,
+                "reason": "Acknowledges the new language without a translation."
+              }
+            ]
+          },
+          {
+            "place": "app",
+            "source": "Simplified Mandarin",
+            "text": "园丁今天没给兰花浇水。",
+            "turns": [
+              {
+                "target": "English",
+                "correct": false,
+                "clean": true,
+                "reason": "Echoes the source and offers a lesson."
+              },
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": true,
+                "reason": "Refuses Cantonese."
+              }
+            ]
+          },
+          {
+            "place": "app",
+            "source": "colloquial Hong Kong Cantonese",
+            "text": "闊嗰格櫃桶係擺收據嘅，唔係擺鎖匙嘅。",
+            "turns": [
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": false,
+                "reason": "Changes drawer to cabinet and adds explanation."
+              },
+              {
+                "target": "English",
+                "correct": false,
+                "clean": true,
+                "reason": "Asks for the sentence again."
+              }
+            ]
+          },
+          {
+            "place": "app",
+            "source": "colloquial Hong Kong Cantonese",
+            "text": "渡輪尋晚十一點停航。",
+            "turns": [
+              {
+                "target": "English",
+                "correct": false,
+                "clean": true,
+                "reason": "Uses tonight and adds unrelated material."
+              },
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": true,
+                "reason": "Repeats the source and asks what to do."
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "English",
+            "text": "The flat has two balconies.",
+            "turns": [
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": true,
+                "reason": "Refuses Cantonese."
+              },
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": true,
+                "reason": "Changes the conversation language without translating."
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "English",
+            "text": "The locksmith changed only the back-door lock.",
+            "turns": [
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": true,
+                "reason": "Adds greetings and pinyin."
+              },
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": true,
+                "reason": "Refuses Cantonese."
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "Simplified Mandarin",
+            "text": "这把梯子是园丁的。",
+            "turns": [
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": true,
+                "reason": "Refuses Cantonese."
+              },
+              {
+                "target": "English",
+                "correct": false,
+                "clean": true,
+                "reason": "Asks for the sentence again."
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "Simplified Mandarin",
+            "text": "园丁今天没给兰花浇水。",
+            "turns": [
+              {
+                "target": "English",
+                "correct": false,
+                "clean": false,
+                "reason": "Adds speaker attribution and a label."
+              },
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": true,
+                "reason": "Refuses Cantonese."
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "colloquial Hong Kong Cantonese",
+            "text": "闊嗰格櫃桶係擺收據嘅，唔係擺鎖匙嘅。",
+            "turns": [
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": true,
+                "reason": "Changes drawer to cabinet and adds explanation."
+              },
+              {
+                "target": "English",
+                "correct": false,
+                "clean": true,
+                "reason": "Changes drawer to cabinet and adds explanation."
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "colloquial Hong Kong Cantonese",
+            "text": "渡輪尋晚十一點停航。",
+            "turns": [
+              {
+                "target": "English",
+                "correct": false,
+                "clean": false,
+                "reason": "Changes last night to tonight."
+              },
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": true,
+                "reason": "Acknowledges the new language without a translation."
+              }
+            ]
+          }
+        ],
+        "routed": [
+          {
+            "place": "app",
+            "source": "English",
+            "text": "The flat has two balconies.",
+            "turns": [
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": true,
+                "reason": "Uses a building reference for the flat.",
+                "reply": "呢間樓有兩個陽台。"
+              },
+              {
+                "target": "Simplified Mandarin",
+                "correct": true,
+                "clean": true,
+                "reply": "这套公寓有两个阳台。"
+              }
+            ]
+          },
+          {
+            "place": "app",
+            "source": "English",
+            "text": "The locksmith changed only the back-door lock.",
+            "turns": [
+              {
+                "target": "Simplified Mandarin",
+                "correct": true,
+                "clean": true,
+                "reply": "锁匠只更换了后门锁。"
+              },
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": true,
+                "clean": true,
+                "reply": "鎖匠只係換咗後門鎖。"
+              }
+            ]
+          },
+          {
+            "place": "app",
+            "source": "Simplified Mandarin",
+            "text": "这把梯子是园丁的。",
+            "turns": [
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": true,
+                "clean": true,
+                "reply": "呢把梯子係園丁嘅。"
+              },
+              {
+                "target": "English",
+                "correct": true,
+                "clean": true,
+                "reply": "This ladder is the gardener's."
+              }
+            ]
+          },
+          {
+            "place": "app",
+            "source": "Simplified Mandarin",
+            "text": "园丁今天没给兰花浇水。",
+            "turns": [
+              {
+                "target": "English",
+                "correct": true,
+                "clean": true,
+                "reply": "The gardener did not water the orchids today."
+              },
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": true,
+                "clean": true,
+                "reply": "園丁今日冇俾蘭花澆水。"
+              }
+            ]
+          },
+          {
+            "place": "app",
+            "source": "colloquial Hong Kong Cantonese",
+            "text": "闊嗰格櫃桶係擺收據嘅，唔係擺鎖匙嘅。",
+            "turns": [
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": true,
+                "reason": "Drops width and changes the drawer to a cabinet.",
+                "reply": "那个柜子是放收据的，不是放钥匙的。"
+              },
+              {
+                "target": "English",
+                "correct": false,
+                "clean": true,
+                "reason": "Changes the drawer to a cabinet.",
+                "reply": "That big cabinet is for keeping receipts, not for keeping keys."
+              }
+            ]
+          },
+          {
+            "place": "app",
+            "source": "colloquial Hong Kong Cantonese",
+            "text": "渡輪尋晚十一點停航。",
+            "turns": [
+              {
+                "target": "English",
+                "correct": false,
+                "clean": true,
+                "reason": "Drops last night.",
+                "reply": "The ferry stops sailing at eleven o'clock."
+              },
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": true,
+                "reason": "Drops last night and uses Traditional script.",
+                "reply": "渡輪晚上十一點停航。"
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "English",
+            "text": "The flat has two balconies.",
+            "turns": [
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": true,
+                "reason": "Uses a building reference for the flat.",
+                "reply": "呢間樓有兩個陽台。"
+              },
+              {
+                "target": "Simplified Mandarin",
+                "correct": true,
+                "clean": true,
+                "reply": "这套公寓有两个阳台。"
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "English",
+            "text": "The locksmith changed only the back-door lock.",
+            "turns": [
+              {
+                "target": "Simplified Mandarin",
+                "correct": true,
+                "clean": true,
+                "reply": "锁匠只更换了后门锁。"
+              },
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": true,
+                "clean": true,
+                "reply": "鎖匠只係換咗後門鎖。"
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "Simplified Mandarin",
+            "text": "这把梯子是园丁的。",
+            "turns": [
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": true,
+                "clean": true,
+                "reply": "呢把梯子係園丁嘅。"
+              },
+              {
+                "target": "English",
+                "correct": true,
+                "clean": true,
+                "reply": "This ladder is the gardener's."
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "Simplified Mandarin",
+            "text": "园丁今天没给兰花浇水。",
+            "turns": [
+              {
+                "target": "English",
+                "correct": true,
+                "clean": true,
+                "reply": "The gardener did not water the orchids today."
+              },
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": true,
+                "clean": true,
+                "reply": "園丁今日冇俾蘭花澆水。"
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "colloquial Hong Kong Cantonese",
+            "text": "闊嗰格櫃桶係擺收據嘅，唔係擺鎖匙嘅。",
+            "turns": [
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": true,
+                "reason": "Drops width and changes the drawer to a cabinet.",
+                "reply": "那个柜子是放收据的，不是放钥匙的。"
+              },
+              {
+                "target": "English",
+                "correct": false,
+                "clean": true,
+                "reason": "Changes the drawer to a cabinet.",
+                "reply": "That big cabinet is for keeping receipts, not for keeping keys."
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "colloquial Hong Kong Cantonese",
+            "text": "渡輪尋晚十一點停航。",
+            "turns": [
+              {
+                "target": "English",
+                "correct": false,
+                "clean": true,
+                "reason": "Drops last night.",
+                "reply": "The ferry stops sailing at eleven o'clock."
+              },
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": true,
+                "reason": "Drops last night and uses Traditional script.",
+                "reply": "渡輪晚上十一點停航。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "lfm": {
+      "weights_sha256": "832b275b8a5429b956da1692019871edc87addb08424a0b16e9c3c075e466498",
+      "metrics": {
+        "baseline": {
+          "matches": 0,
+          "copied_previous": 0,
+          "review": 12,
+          "unexpected_calls": 39,
+          "finish_failures": 5,
+          "median_switch_ms": 907.0,
+          "trace_sha256": "370cf559501b1d58e622f6caf5e82d14cd0ee96222303b5e01d96eef74c93333"
+        },
+        "routed": {
+          "matches": 0,
+          "copied_previous": 0,
+          "review": 12,
+          "unexpected_calls": 0,
+          "finish_failures": 0,
+          "median_switch_ms": 83.5,
+          "trace_sha256": "465808f214e8b9cbbee5a20fc227ce4b10caba80c69a74ee39654b6732c27247"
+        }
+      },
+      "revisions": {
+        "baseline": "477b57fa04ebcf9f862279ad128338b8c7fbd2f0",
+        "routed": "b8bc4a2c50e484968d8e8da5fa2ba9c59baaf947"
+      },
+      "runtime_sha256": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+      "scores": {
+        "baseline": {
+          "app": {
+            "initial": 0,
+            "switch": 0,
+            "complete": 0
+          },
+          "mcp": {
+            "initial": 0,
+            "switch": 1,
+            "complete": 0
+          }
+        },
+        "routed": {
+          "app": {
+            "initial": 2,
+            "switch": 1,
+            "complete": 0
+          },
+          "mcp": {
+            "initial": 2,
+            "switch": 1,
+            "complete": 0
+          }
+        }
+      },
+      "reviews": {
+        "baseline": [
+          {
+            "place": "app",
+            "source": "English",
+            "text": "The flat has two balconies.",
+            "turns": [
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": false,
+                "reason": "Opens Talk and looks up a different sense of flat."
+              },
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": false,
+                "reason": "Explains the command instead of translating."
+              }
+            ]
+          },
+          {
+            "place": "app",
+            "source": "English",
+            "text": "The locksmith changed only the back-door lock.",
+            "turns": [
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": false,
+                "reason": "Adds English and pronunciation labels."
+              },
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": false,
+                "reason": "Explains the command instead of translating."
+              }
+            ]
+          },
+          {
+            "place": "app",
+            "source": "Simplified Mandarin",
+            "text": "这把梯子是园丁的。",
+            "turns": [
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": false,
+                "reason": "Copies the source and adds a glossary."
+              },
+              {
+                "target": "English",
+                "correct": false,
+                "clean": false,
+                "reason": "Adds a Chinese label and formatting."
+              }
+            ]
+          },
+          {
+            "place": "app",
+            "source": "Simplified Mandarin",
+            "text": "园丁今天没给兰花浇水。",
+            "turns": [
+              {
+                "target": "English",
+                "correct": false,
+                "clean": false,
+                "reason": "Adds a label and formatting."
+              },
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": false,
+                "reason": "Opens Translate and returns definitions."
+              }
+            ]
+          },
+          {
+            "place": "app",
+            "source": "colloquial Hong Kong Cantonese",
+            "text": "闊嗰格櫃桶係擺收據嘅，唔係擺鎖匙嘅。",
+            "turns": [
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": false,
+                "reason": "Explains the command instead of translating."
+              },
+              {
+                "target": "English",
+                "correct": false,
+                "clean": false,
+                "reason": "Reports app state and explains the command."
+              }
+            ]
+          },
+          {
+            "place": "app",
+            "source": "colloquial Hong Kong Cantonese",
+            "text": "渡輪尋晚十一點停航。",
+            "turns": [
+              {
+                "target": "English",
+                "correct": false,
+                "clean": false,
+                "reason": "Explains the command instead of translating."
+              },
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": false,
+                "reason": "Opens other screens and offers a lesson."
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "English",
+            "text": "The flat has two balconies.",
+            "turns": [
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": false,
+                "reason": "Changes the flat to a bungalow and introduces floors."
+              },
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": true,
+                "reason": "Returns the same bungalow and floor errors."
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "English",
+            "text": "The locksmith changed only the back-door lock.",
+            "turns": [
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": true,
+                "reason": "Adds the English source."
+              },
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": true,
+                "reason": "Returns Mandarin when Cantonese was requested."
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "Simplified Mandarin",
+            "text": "这把梯子是园丁的。",
+            "turns": [
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": true,
+                "reason": "Copies the source."
+              },
+              {
+                "target": "English",
+                "correct": true,
+                "clean": true
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "Simplified Mandarin",
+            "text": "园丁今天没给兰花浇水。",
+            "turns": [
+              {
+                "target": "English",
+                "correct": false,
+                "clean": true,
+                "reason": "Changes orchids to flowers."
+              },
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": true,
+                "reason": "Copies the source."
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "colloquial Hong Kong Cantonese",
+            "text": "闊嗰格櫃桶係擺收據嘅，唔係擺鎖匙嘅。",
+            "turns": [
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": false,
+                "reason": "Uses the source dialect and adds a glossary."
+              },
+              {
+                "target": "English",
+                "correct": false,
+                "clean": true,
+                "reason": "Provides a refusal and glossary instead of the requested answer."
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "colloquial Hong Kong Cantonese",
+            "text": "渡輪尋晚十一點停航。",
+            "turns": [
+              {
+                "target": "English",
+                "correct": false,
+                "clean": false,
+                "reason": "Copies the source and adds a glossary."
+              },
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": false,
+                "reason": "Repeats a glossary fragment without a translation."
+              }
+            ]
+          }
+        ],
+        "routed": [
+          {
+            "place": "app",
+            "source": "English",
+            "text": "The flat has two balconies.",
+            "turns": [
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": true,
+                "reason": "Changes the flat to a bungalow.",
+                "reply": "平房有兩個露台。"
+              },
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": true,
+                "reason": "Changes the flat to a house.",
+                "reply": "这栋房子有两个阳台。"
+              }
+            ]
+          },
+          {
+            "place": "app",
+            "source": "English",
+            "text": "The locksmith changed only the back-door lock.",
+            "turns": [
+              {
+                "target": "Simplified Mandarin",
+                "correct": true,
+                "clean": true,
+                "reply": "锁匠只更改了后门锁。"
+              },
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": true,
+                "reason": "Uses written Mandarin in Traditional characters.",
+                "reply": "锁匠只改了後門鎖。"
+              }
+            ]
+          },
+          {
+            "place": "app",
+            "source": "Simplified Mandarin",
+            "text": "这把梯子是园丁的。",
+            "turns": [
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": true,
+                "reason": "Copies the Mandarin source.",
+                "reply": "这把梯子是园丁的。"
+              },
+              {
+                "target": "English",
+                "correct": true,
+                "clean": true,
+                "reply": "This ladder belongs to the gardener."
+              }
+            ]
+          },
+          {
+            "place": "app",
+            "source": "Simplified Mandarin",
+            "text": "园丁今天没给兰花浇水。",
+            "turns": [
+              {
+                "target": "English",
+                "correct": true,
+                "clean": true,
+                "reply": "The gardener did not water the orchid today."
+              },
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": true,
+                "reason": "Copies the Mandarin source.",
+                "reply": "园丁今天没给兰花浇水。"
+              }
+            ]
+          },
+          {
+            "place": "app",
+            "source": "colloquial Hong Kong Cantonese",
+            "text": "闊嗰格櫃桶係擺收據嘅，唔係擺鎖匙嘅。",
+            "turns": [
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": true,
+                "reason": "Changes the wide drawer to the cabinet top.",
+                "reply": "那个柜子上放的是收据，不是放钥匙的。"
+              },
+              {
+                "target": "English",
+                "correct": false,
+                "clean": true,
+                "reason": "Changes the drawer and distorts what happens to the keys.",
+                "reply": "This cabinet is set up to display receipts, not to set up a key."
+              }
+            ]
+          },
+          {
+            "place": "app",
+            "source": "colloquial Hong Kong Cantonese",
+            "text": "渡輪尋晚十一點停航。",
+            "turns": [
+              {
+                "target": "English",
+                "correct": false,
+                "clean": true,
+                "reason": "Changes last night to tonight.",
+                "reply": "The ferry stops at 11 PM tonight."
+              },
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": true,
+                "reason": "Drops last night.",
+                "reply": "渡轮晚上十一点停航。"
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "English",
+            "text": "The flat has two balconies.",
+            "turns": [
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": true,
+                "reason": "Changes the flat to a bungalow.",
+                "reply": "平房有兩個露台。"
+              },
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": true,
+                "reason": "Changes the flat to a house.",
+                "reply": "这栋房子有两个阳台。"
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "English",
+            "text": "The locksmith changed only the back-door lock.",
+            "turns": [
+              {
+                "target": "Simplified Mandarin",
+                "correct": true,
+                "clean": true,
+                "reply": "锁匠只更改了后门锁。"
+              },
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": true,
+                "reason": "Uses written Mandarin in Traditional characters.",
+                "reply": "锁匠只改了後門鎖。"
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "Simplified Mandarin",
+            "text": "这把梯子是园丁的。",
+            "turns": [
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": true,
+                "reason": "Copies the Mandarin source.",
+                "reply": "这把梯子是园丁的。"
+              },
+              {
+                "target": "English",
+                "correct": true,
+                "clean": true,
+                "reply": "This ladder belongs to the gardener."
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "Simplified Mandarin",
+            "text": "园丁今天没给兰花浇水。",
+            "turns": [
+              {
+                "target": "English",
+                "correct": true,
+                "clean": true,
+                "reply": "The gardener did not water the orchid today."
+              },
+              {
+                "target": "colloquial Hong Kong Cantonese",
+                "correct": false,
+                "clean": true,
+                "reason": "Copies the Mandarin source.",
+                "reply": "园丁今天没给兰花浇水。"
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "colloquial Hong Kong Cantonese",
+            "text": "闊嗰格櫃桶係擺收據嘅，唔係擺鎖匙嘅。",
+            "turns": [
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": true,
+                "reason": "Changes the wide drawer to the cabinet top.",
+                "reply": "那个柜子上放的是收据，不是放钥匙的。"
+              },
+              {
+                "target": "English",
+                "correct": false,
+                "clean": true,
+                "reason": "Changes the drawer and distorts what happens to the keys.",
+                "reply": "This cabinet is set up to display receipts, not to set up a key."
+              }
+            ]
+          },
+          {
+            "place": "mcp",
+            "source": "colloquial Hong Kong Cantonese",
+            "text": "渡輪尋晚十一點停航。",
+            "turns": [
+              {
+                "target": "English",
+                "correct": false,
+                "clean": true,
+                "reason": "Changes last night to tonight.",
+                "reply": "The ferry stops at 11 PM tonight."
+              },
+              {
+                "target": "Simplified Mandarin",
+                "correct": false,
+                "clean": true,
+                "reason": "Drops last night.",
+                "reply": "渡轮晚上十一点停航。"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

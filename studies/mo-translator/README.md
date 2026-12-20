@@ -738,3 +738,12 @@ source alongside the translation. Median native elapsed time was
 | English to Cantonese transfer answers | 5/12 | 4/12 |
 
 The candidate fell short of the translation gate and was withheld.
+
+The [localized replay](localized-translation-switch.json) uses the same
+source passages and changes the commands to Mandarin or Cantonese.
+With the translation route, Gemma improved from 0 to 8 correct switches
+out of 12, and LFM moved from 1 to 2. Gemma's median switch time fell
+from 723 to 96 ms and LFM's from 907 to 84 ms. Unrequested tool calls
+dropped from 3 to zero for Gemma and from 39 to zero for LFM. The same
+deployed weights ran in both arms. Errors in terminology, time and
+language variety remain.
