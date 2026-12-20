@@ -299,3 +299,20 @@ Translation scores are based on semantic review of matched cases.
 Both new loops occurred in English. The translation gains coexist with
 higher tool use and worse 32K instruction adherence. The candidate did
 not qualify for release.
+
+### LFM quiz recovery preferences
+
+The [matched IQ4_XS comparison](lfm-quiz-recovery-iq4.json) follows a
+quiz recovery trial on 80 training decisions. It selected epoch 3
+after first-token preferences rose from 24/40 to 27/40 on the
+separate development split. Full-answer preferences stayed at 7/40.
+
+| Decoder | MCP English | MCP Mandarin | Loops | Calls | Output tokens | Total seconds | Translation | Strict uncached native 32K |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Deployed | 6/12 | 3/12 | 3 | 100 | 4641 | 29.5 | 26/48 | 6/6 |
+| Quiz recovery candidate | 6/12 | 3/12 | 6 | 132 | 5725 | 36.6 | 26/48 | 6/6 |
+
+Both decoders passed 11/12 direct recovery checks, including both
+quiz decisions. Correct translation contrast pairs fell from 13/24 to
+12/24. The six uncached context requests took 74.8 and 87.7 seconds.
+The candidate did not qualify for release.
