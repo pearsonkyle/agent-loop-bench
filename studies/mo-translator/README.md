@@ -768,6 +768,14 @@ translation preference improved and one protected localized guide
 preference regressed. The adapter failed qualification before native
 export.
 
+A full-answer trial interleaved six translation and six guide examples.
+Under full-answer preference scoring, it gained three cases and lost
+none, improving from 261/340 to 264/340. The native checkpoint still
+passed 4/6 uncached 32K requests at a median of 8.03 seconds. It
+answered the departure note with an unrelated sentence and surrounded
+the otherwise correct pencil-order translation with delimiter text.
+The checkpoint missed the gate for further release checks.
+
 The LFM [caption comparison](lfm-retry-retention-iq4.json) added 24 reviewed
 Cantonese clip examples and preserved the order of the original 619
 examples. Both runs used the same 352 development cases. The two final

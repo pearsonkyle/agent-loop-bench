@@ -196,5 +196,124 @@
     "adapter_sha256": "e50b502eac7f059e05fe9017677f465a6c17c6802047747e5bc4d17e4ee3437f",
     "qualified": false,
     "native_measured": false
+  },
+  "full_answer_followup": {
+    "training_rows": 12,
+    "training_objective": "Sequence preference with a chosen-answer anchor",
+    "preferences_sha256": "52964f54cb8831228611ab2bb177060ecad1305acef10bbf9c74944700d2d2b3",
+    "training_receipt_sha256": "6543122f2010e56871212805cd57f06c560af9520aaa29d50683f76b1dc7d64b",
+    "serial_native_report_sha256": "4942410daa928e39c9e5cf618dde1c1e4c4c691f874e7a17b140e0f480a190d3",
+    "trace_sha256": "43475fd52372b59c7923a3528569db89ed1e7c5b2d9d0a61bb311ab44653f461",
+    "weights": "850357bf914792275c95c7a7f46b230f51eda228f3ba728ebe35e4f9feb76190",
+    "development": {
+      "qualified": true,
+      "scope": "Paired full-answer development preferences for private export eligibility",
+      "target": {
+        "guide": {
+          "before": 38,
+          "after": 39,
+          "total": 60
+        },
+        "translation": {
+          "before": 88,
+          "after": 88,
+          "total": 120
+        },
+        "schema": {
+          "before": 18,
+          "after": 18,
+          "total": 18
+        }
+      },
+      "protected_losses": [],
+      "previous": 261,
+      "trained": 264,
+      "protected_reference_total": 340,
+      "total": 340,
+      "adapter_sha256": "06a4b1138c8b84a4ecd05702c22e1e0d0bf85faf93059f870c76d985ef52b4f7"
+    },
+    "native": {
+      "cases": [
+        {
+          "case": "begin",
+          "native_request_sha256": "5aa06198c9e83fda8647cc5d74b4edb3ae3c4f82ff0e2694128b56d1a730fe89",
+          "prompt": 32608,
+          "cached": 0,
+          "cold_ms": 7794,
+          "cold": true,
+          "iq4_cold": true,
+          "iq4_cold_ms": 7754,
+          "warm_native": true,
+          "warm_browser": true
+        },
+        {
+          "case": "middle",
+          "native_request_sha256": "937f4c34a506ff90ece835f4e72a1660a6049bca2fb2c9027543b08f5c27fc2c",
+          "prompt": 32607,
+          "cached": 0,
+          "cold_ms": 7764,
+          "cold": true,
+          "iq4_cold": true,
+          "iq4_cold_ms": 7788,
+          "warm_native": true,
+          "warm_browser": true
+        },
+        {
+          "case": "end",
+          "native_request_sha256": "159432884b4c047cb6177f7b46f184f3c27cbfaf3f5d0e7a3452303f14a6b976",
+          "prompt": 32608,
+          "cached": 0,
+          "cold_ms": 7903,
+          "cold": true,
+          "iq4_cold": false,
+          "iq4_cold_ms": 7924,
+          "warm_native": false,
+          "warm_browser": false
+        },
+        {
+          "case": "translation",
+          "native_request_sha256": "36cdb676e740e10b479915e06c8ece604087004a6e72e2a604f726623a00f157",
+          "prompt": 32609,
+          "cached": 0,
+          "cold_ms": 8164,
+          "cold": false,
+          "iq4_cold": false,
+          "iq4_cold_ms": 8746,
+          "warm_native": false,
+          "warm_browser": false
+        },
+        {
+          "case": "negation",
+          "native_request_sha256": "b893492edeb2690ca3c2bcdb1ba770dbd905ee49edb5e6dde0a7c1949b0e041e",
+          "prompt": 32608,
+          "cached": 0,
+          "cold_ms": 8157,
+          "cold": false,
+          "iq4_cold": false,
+          "iq4_cold_ms": 8486,
+          "warm_native": false,
+          "warm_browser": false
+        },
+        {
+          "case": "tool",
+          "native_request_sha256": "a32b24b99c3f35c48575c8c7ab1817b690d9155bbf9d315f360dbb61a782b3b4",
+          "prompt": 32614,
+          "cached": 0,
+          "cold_ms": 8288,
+          "cold": true,
+          "iq4_cold": true,
+          "iq4_cold_ms": 8346,
+          "warm_native": true,
+          "warm_browser": true
+        }
+      ],
+      "passes": 4,
+      "median_ms": 8030.0
+    },
+    "failed_behavior": {
+      "translation": "unrelated source sentence with pinyin",
+      "negation": "correct meaning wrapped in delimiter text"
+    },
+    "advanced": false
   }
 }
