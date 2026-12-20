@@ -3369,5 +3369,149 @@
       },
       "receipt_sha256": "b6b2c240a6f4db809c098dbb0064dd15df1ba353e5f9bac2c5a5644916607372"
     }
+  },
+  "parent_rehearsal_development": {
+    "dataset_sha256": "d63de4f0606cb8a980616b3bbab3de87576d87ff8d317240a3ee3a3f601f2c82",
+    "receipt_sha256": "4b23cd01bb2a4df70d3c91eaf37cf36527d5ca5ebb44b7ddb548f99746ba0cee",
+    "parent": "227c4e39dd5a9e85ca24a1eb1a82cc47aff63013fb8b6c5b6f074c28e3a8ea07",
+    "cases": {
+      "train": 111,
+      "valid": 352
+    },
+    "rehearsal_rows": 24,
+    "additional_examples": {
+      "rejected-stop": 8,
+      "translation-role-time/yue-en": 8
+    },
+    "stronger_rehearsal_floors": {
+      "rejected-fallback": 2,
+      "translation-role-time/en-zh": 1,
+      "translation-role-time/en-yue": 1,
+      "rejected-stop": 1,
+      "translation-role-time/yue-en": 1
+    },
+    "initial": {
+      "answers": 185,
+      "first_tokens": 209,
+      "answers_lost": 0,
+      "first_tokens_lost": 0,
+      "cantonese_target_answers": 23,
+      "retention_targets": {
+        "rejected-stop": {
+          "total": 22,
+          "answers": 0,
+          "first_tokens": 8
+        },
+        "translation-role-time/yue-en": {
+          "total": 8,
+          "answers": 5,
+          "first_tokens": 4
+        }
+      }
+    },
+    "parent_initial": {
+      "answers": 187,
+      "first_tokens": 216,
+      "answers_lost": 0,
+      "first_tokens_lost": 0,
+      "cantonese_target_answers": 23,
+      "retention_targets": {
+        "rejected-stop": {
+          "total": 22,
+          "answers": 0,
+          "first_tokens": 8
+        },
+        "translation-role-time/yue-en": {
+          "total": 8,
+          "answers": 5,
+          "first_tokens": 5
+        }
+      }
+    },
+    "checkpoints": [
+      {
+        "updates": 55,
+        "stock": {
+          "answers": 188,
+          "first_tokens": 220,
+          "answers_lost": 0,
+          "first_tokens_lost": 5,
+          "cantonese_target_answers": 24,
+          "retention_targets": {
+            "rejected-stop": {
+              "total": 22,
+              "answers": 0,
+              "first_tokens": 7
+            },
+            "translation-role-time/yue-en": {
+              "total": 8,
+              "answers": 5,
+              "first_tokens": 5
+            }
+          }
+        },
+        "parent": {
+          "answers": 188,
+          "first_tokens": 220,
+          "answers_lost": 0,
+          "first_tokens_lost": 5,
+          "cantonese_target_answers": 24,
+          "retention_targets": {
+            "rejected-stop": {
+              "total": 22,
+              "answers": 0,
+              "first_tokens": 7
+            },
+            "translation-role-time/yue-en": {
+              "total": 8,
+              "answers": 5,
+              "first_tokens": 5
+            }
+          }
+        }
+      },
+      {
+        "updates": 111,
+        "stock": {
+          "answers": 189,
+          "first_tokens": 242,
+          "answers_lost": 0,
+          "first_tokens_lost": 4,
+          "cantonese_target_answers": 25,
+          "retention_targets": {
+            "rejected-stop": {
+              "total": 22,
+              "answers": 0,
+              "first_tokens": 10
+            },
+            "translation-role-time/yue-en": {
+              "total": 8,
+              "answers": 5,
+              "first_tokens": 5
+            }
+          }
+        },
+        "parent": {
+          "answers": 189,
+          "first_tokens": 242,
+          "answers_lost": 0,
+          "first_tokens_lost": 5,
+          "cantonese_target_answers": 25,
+          "retention_targets": {
+            "rejected-stop": {
+              "total": 22,
+              "answers": 0,
+              "first_tokens": 10
+            },
+            "translation-role-time/yue-en": {
+              "total": 8,
+              "answers": 5,
+              "first_tokens": 5
+            }
+          }
+        }
+      }
+    ],
+    "selected": null
   }
 }

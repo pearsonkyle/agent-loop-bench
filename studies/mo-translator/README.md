@@ -843,3 +843,11 @@ An 18% movement from the retained adapter toward the final update kept
 lost two first-token decisions against its starting adapter, on
 stopping after a rejected action and returning a Cantonese-to-English
 translation, and failed qualification.
+
+Adding retained-adapter rehearsal for stop decisions and
+Cantonese-to-English translation raised the final first-token score
+from 216/352 to 242/352. Correct stop decisions after a rejected action
+rose from 8/22 to 10/22, and Cantonese-to-English first-token decisions
+in the role-and-time cases stayed at 5/8. The checkpoint still lost five
+first-token decisions against its starting adapter and failed export
+qualification.
