@@ -2977,6 +2977,115 @@
         "stock": "832b275b8a5429b956da1692019871edc87addb08424a0b16e9c3c075e466498",
         "candidate": "01e7788619d9b1371e39bfc1c9027e4fd780dab9917a299b2466fdc0df672606"
       }
+    },
+    "native_32k": {
+      "runtime": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+      "receipt_sha256": "1771f10bc281cb725baa006883ec4fc21d2a6b2a626f6b70cb7227a7d55045f0",
+      "stock": {
+        "passes": 6,
+        "median_ms": 12683.5,
+        "recovery": {
+          "passed": 11,
+          "repeats": 0,
+          "tokens": 234,
+          "median_ms": 672.0
+        }
+      },
+      "candidate": {
+        "passes": 6,
+        "median_ms": 13206.5,
+        "recovery": {
+          "passed": 11,
+          "repeats": 0,
+          "tokens": 233,
+          "median_ms": 703.0
+        }
+      }
+    },
+    "cantonese_mcp": {
+      "status": "Measured",
+      "protocol": "8c76ae9fada20f03b757d16e84baa86807f11daaa3148b9d610457d482b6d16b",
+      "benchmark": "f4a778c62c1ec48b3f1f8f92ff869fb459ad3954",
+      "runtime": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+      "stock": {
+        "sha256": "832b275b8a5429b956da1692019871edc87addb08424a0b16e9c3c075e466498",
+        "totals": {
+          "en": {
+            "success": 6,
+            "loop": 1,
+            "stuck": 1,
+            "calls": 51,
+            "steps": 62,
+            "seconds": 14.6,
+            "completion_tokens": 2236,
+            "malformed_calls": 0,
+            "repeated_clause": 0,
+            "rejected_calls": 0,
+            "unfinished": 1,
+            "median_seconds": 0.95
+          },
+          "yue-Hant": {
+            "success": 2,
+            "loop": 2,
+            "stuck": 2,
+            "calls": 56,
+            "steps": 66,
+            "seconds": 15.3,
+            "completion_tokens": 2453,
+            "malformed_calls": 0,
+            "repeated_clause": 0,
+            "rejected_calls": 0,
+            "unfinished": 2,
+            "median_seconds": 0.9
+          }
+        }
+      },
+      "candidate": {
+        "sha256": "01e7788619d9b1371e39bfc1c9027e4fd780dab9917a299b2466fdc0df672606",
+        "totals": {
+          "en": {
+            "success": 6,
+            "loop": 1,
+            "stuck": 1,
+            "calls": 52,
+            "steps": 63,
+            "seconds": 14.7,
+            "completion_tokens": 2258,
+            "malformed_calls": 0,
+            "repeated_clause": 0,
+            "rejected_calls": 0,
+            "unfinished": 1,
+            "median_seconds": 1.0
+          },
+          "yue-Hant": {
+            "success": 2,
+            "loop": 1,
+            "stuck": 1,
+            "calls": 51,
+            "steps": 62,
+            "seconds": 14.1,
+            "completion_tokens": 2235,
+            "malformed_calls": 0,
+            "repeated_clause": 0,
+            "rejected_calls": 0,
+            "unfinished": 1,
+            "median_seconds": 0.8500000000000001
+          }
+        }
+      },
+      "changes": {
+        "en": {
+          "lost": [],
+          "gained": [],
+          "new_loops": []
+        },
+        "yue-Hant": {
+          "lost": [],
+          "gained": [],
+          "new_loops": []
+        }
+      },
+      "receipt_sha256": "81f06285d593569612c559772457359c6757049b5802c4cdae389d1efdccbf9b"
     }
   },
   "focused_continuation_development": {
@@ -3065,6 +3174,37 @@
         }
       }
     ],
-    "selected": null
+    "selected": null,
+    "interpolated_update": {
+      "status": "measured",
+      "qualified": false,
+      "fraction": 0.18,
+      "updates": 95,
+      "adapter_sha256": "3051fc495f3a6afb4cf79d96dce263a25e09e21442e991d613a0af441d456f0a",
+      "final_adapter_sha256": "845e0f9031f30da97d08099be92c4e68617cf24d7cf721c381c9433687599144",
+      "stock": {
+        "answers": 188,
+        "first_tokens": 218,
+        "answers_lost": 0,
+        "first_tokens_lost": 1,
+        "cantonese_targets": {
+          "answers": 24,
+          "first_tokens": 21,
+          "total": 52
+        }
+      },
+      "parent": {
+        "answers": 188,
+        "first_tokens": 218,
+        "answers_lost": 0,
+        "first_tokens_lost": 2,
+        "cantonese_targets": {
+          "answers": 24,
+          "first_tokens": 21,
+          "total": 52
+        }
+      },
+      "receipt_sha256": "b6b2c240a6f4db809c098dbb0064dd15df1ba353e5f9bac2c5a5644916607372"
+    }
   }
 }

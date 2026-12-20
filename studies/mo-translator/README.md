@@ -826,3 +826,9 @@ to 190 and Cantonese-target answers rose from 23/52 to 25/52. The final
 checkpoint lost 12 previously correct first-token decisions against its
 starting adapter and 11 against stock. Neither checkpoint qualified for
 native export.
+
+An 18% movement from the retained adapter toward the final update kept
+188/352 preferred answers and 24/52 Cantonese-target answers. It still
+lost two first-token decisions against its starting adapter, on
+stopping after a rejected action and returning a Cantonese-to-English
+translation, and failed qualification.
