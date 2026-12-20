@@ -1888,6 +1888,48 @@
           "cleared": false
         }
       }
+    },
+    "native_32k": {
+      "server_sha256": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+      "receipt_sha256": "4dff1a0d01f8506e7db1211f9c93259ed408b9be200fa160c80c1939b18fe2ab",
+      "stock": {
+        "cases": {
+          "begin": true,
+          "middle": true,
+          "end": true,
+          "translation": true,
+          "negation": true,
+          "tool": true
+        },
+        "median_elapsed_ms": 13131.0,
+        "median_prefill_ms": 13072.14,
+        "median_decode_ms": 39.83,
+        "recovery": {
+          "passed": 11,
+          "repeats": 0,
+          "tokens": 234,
+          "median_ms": 759.0
+        }
+      },
+      "candidate": {
+        "cases": {
+          "begin": true,
+          "middle": true,
+          "end": true,
+          "translation": true,
+          "negation": true,
+          "tool": true
+        },
+        "median_elapsed_ms": 14237.0,
+        "median_prefill_ms": 14158.08,
+        "median_decode_ms": 41.19,
+        "recovery": {
+          "passed": 11,
+          "repeats": 0,
+          "tokens": 233,
+          "median_ms": 722.5
+        }
+      }
     }
   }
 }

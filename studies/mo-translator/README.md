@@ -784,3 +784,8 @@ Neither arm looped. Tool calls increased from 31 to 33 in English and
 from 31 to 32 in Mandarin. Median English task time rose from 0.7 to
 0.8 seconds, and the Mandarin median stayed at 0.85 seconds. This
 checkpoint also fell short of the Loop Bench gate.
+
+The update-321 LFM caption checkpoint also matched the deployed decoder
+on all six uncached native 32K cases. Median elapsed time went from 13.13
+to 14.24 seconds. Both arms passed 11 of 12 recovery cases with zero
+repeats. These measurements use the same request hashes and runtime.
