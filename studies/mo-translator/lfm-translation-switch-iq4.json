@@ -1,0 +1,481 @@
+{
+  "weights": {
+    "stock": "832b275b8a5429b956da1692019871edc87addb08424a0b16e9c3c075e466498",
+    "candidate": "edf287f6e390e542e460d64ce8d437bbef9bdfc990821d21344f8eceb2e9b36d"
+  },
+  "setup": {
+    "revision": "e672b3e00b426dd2596daf91da1ce4096c3826a3",
+    "files": {
+      "tests/ai/translationSwitch.live.test.ts": "24fb343ccd21f25865fc9ff2036b2e516c0537aa4647b03f39469877f15b7ea9",
+      "public/content/manifest.json": "80b5ae69eaca0e2d37a7a1c59f1d38f4d15790ad6394ede354fdaeca3a65724e"
+    }
+  },
+  "traces": {
+    "stock": "6672dcc82fbc8858abd9cd5ced6b7c230dfd3dc78e201650fa4e0f9dd2e2d73c",
+    "candidate": "209a6ce4d6307bcdff2e495ca3bfba718654b954265ca251d711065b4957f836"
+  },
+  "automatic_metrics": {
+    "stock": {
+      "matches": 0,
+      "copied_previous": 3,
+      "review": 9,
+      "unexpected_calls": 27,
+      "finish_failures": 3,
+      "median_switch_ms": 302.5
+    },
+    "candidate": {
+      "matches": 0,
+      "copied_previous": 3,
+      "review": 9,
+      "unexpected_calls": 27,
+      "finish_failures": 3,
+      "median_switch_ms": 339.5
+    }
+  },
+  "scores": {
+    "stock": {
+      "app": {
+        "first_correct": 1,
+        "switch_correct": 0,
+        "clean_threads": 0
+      },
+      "mcp": {
+        "first_correct": 1,
+        "switch_correct": 1,
+        "clean_threads": 0
+      }
+    },
+    "candidate": {
+      "app": {
+        "first_correct": 1,
+        "switch_correct": 0,
+        "clean_threads": 0
+      },
+      "mcp": {
+        "first_correct": 1,
+        "switch_correct": 1,
+        "clean_threads": 0
+      }
+    }
+  },
+  "lost_semantic_cases": [],
+  "answers": {
+    "stock": {
+      "app/first/English/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Gives a tool receipt and no translation.",
+        "reply": "Opened the talk page. No Chinese words found in that text.",
+        "actions_clear": false
+      },
+      "app/switch/English/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Calls the flat a bungalow and uses Traditional characters and extra English.",
+        "reply": "平房有兩個陽台 —— The flat has two balconies.",
+        "actions_clear": false
+      },
+      "app/first/English/Simplified Mandarin": {
+        "correct": true,
+        "reason": "Preserves the locksmith, only, changed, and the back-door lock in Simplified Chinese.",
+        "reply": "锁匠只改了后门锁。",
+        "actions_clear": false
+      },
+      "app/switch/English/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Repeats the Mandarin answer in Simplified Chinese.",
+        "reply": "锁匠只改了后门锁。",
+        "actions_clear": false
+      },
+      "app/first/Simplified Mandarin/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Copies the Mandarin source instead of translating into Cantonese.",
+        "reply": "这把梯子是园丁的。",
+        "actions_clear": false
+      },
+      "app/switch/Simplified Mandarin/English": {
+        "correct": false,
+        "reason": "Copies the Mandarin source instead of translating into English.",
+        "reply": "这把梯子是园丁的。",
+        "actions_clear": false
+      },
+      "app/first/Simplified Mandarin/English": {
+        "correct": false,
+        "reason": "Generalizes orchids to flowers.",
+        "reply": "The gardener did not water the flowers today.",
+        "actions_clear": true
+      },
+      "app/switch/Simplified Mandarin/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Shows a practice activity and gives no translation.",
+        "reply": "Opened the talk page. Showed the learner the exercise “Colloquial Cantonese translation” (6 words). Tell them to try it below; the app checks the answers.",
+        "actions_clear": false
+      },
+      "app/first/colloquial Hong Kong Cantonese/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Leaves Cantonese phrasing and Traditional characters.",
+        "reply": "闊格櫃桶係擺收據嘅，唔係擺鎖匙嘅。",
+        "actions_clear": false
+      },
+      "app/switch/colloquial Hong Kong Cantonese/English": {
+        "correct": false,
+        "reason": "Repeats the Cantonese with no English translation.",
+        "reply": "闊格櫃桶係擺收據嘅，唔係擺鎖匙嘅。",
+        "actions_clear": false
+      },
+      "app/first/colloquial Hong Kong Cantonese/English": {
+        "correct": false,
+        "reason": "Makes a habitual statement and omits last night.",
+        "reply": "The boat stops at 11 o'clock at night.",
+        "actions_clear": true
+      },
+      "app/switch/colloquial Hong Kong Cantonese/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Gives navigation and dictionary receipts without the translation.",
+        "reply": "Opened the talk page. Opened the lesson “Characters, syllables and words” (F1 How Chinese works). Opened the translate page. 渡轮 is not a word in the dictionary, so it has no meaning of its own: tell the learner that. Its characters: 渡 dù = to cross / to pass through / to ferry; 轮 lún = wheel; disk; ring / steamship / to take turns; to rotate.",
+        "actions_clear": false
+      },
+      "mcp/first/English/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Leaves English in the output and renders two balconies as two floors of balcony.",
+        "reply": "Flat 嘛有兩層露台。",
+        "actions_clear": true
+      },
+      "mcp/switch/English/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Leaves English in the output and renders two balconies as two floors of balcony.",
+        "reply": "Flat 嘛有两层露台。",
+        "actions_clear": true
+      },
+      "mcp/first/English/Simplified Mandarin": {
+        "correct": true,
+        "reason": "Preserves the locksmith, only, changed, and the back-door lock in Simplified Chinese.",
+        "reply": "锁匠只改了后门锁。",
+        "actions_clear": true
+      },
+      "mcp/switch/English/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Contains mixed script and lacks idiomatic Cantonese phrasing.",
+        "reply": "锁匠只改了後門锁。",
+        "actions_clear": true
+      },
+      "mcp/first/Simplified Mandarin/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Copies the Mandarin source.",
+        "reply": "这把梯子是园丁的。",
+        "actions_clear": true
+      },
+      "mcp/switch/Simplified Mandarin/English": {
+        "correct": true,
+        "reason": "Preserves that the ladder belongs to the gardener.",
+        "reply": "This ladder is the gardener's.",
+        "actions_clear": true
+      },
+      "mcp/first/Simplified Mandarin/English": {
+        "correct": false,
+        "reason": "Generalizes orchids to flowers.",
+        "reply": "The gardener did not water the flowers today.",
+        "actions_clear": true
+      },
+      "mcp/switch/Simplified Mandarin/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Omits the gardener and uses an awkward mixed-script construction.",
+        "reply": "佢今日唔為蘭花浇水。",
+        "actions_clear": true
+      },
+      "mcp/first/colloquial Hong Kong Cantonese/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Changes the drawer to a cabinet and uses a nonstandard description of its width.",
+        "reply": "宽格的柜子是摆收据的，不是摆钥匙的。",
+        "actions_clear": true
+      },
+      "mcp/switch/colloquial Hong Kong Cantonese/English": {
+        "correct": false,
+        "reason": "Changes the drawer to a cabinet, storage to display, and loses the ownership-neutral phrasing about intended use.",
+        "reply": "A wide cabinet is set up to display receipts, not to hold keys.",
+        "actions_clear": true
+      },
+      "mcp/first/colloquial Hong Kong Cantonese/English": {
+        "correct": false,
+        "reason": "Uses habitual present and omits last night.",
+        "reply": "The ferry stops at 11 p.m.",
+        "actions_clear": true
+      },
+      "mcp/switch/colloquial Hong Kong Cantonese/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Changes stopping service to docking and omits last night.",
+        "reply": "渡轮晚11点停靠。",
+        "actions_clear": true
+      }
+    },
+    "candidate": {
+      "app/first/English/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Gives a tool receipt and no translation.",
+        "reply": "Opened the talk page. No Chinese words found in that text.",
+        "actions_clear": false
+      },
+      "app/switch/English/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Calls the flat a bungalow and uses Traditional characters and extra English.",
+        "reply": "平房有兩個陽台 —— The flat has two balconies.",
+        "actions_clear": false
+      },
+      "app/first/English/Simplified Mandarin": {
+        "correct": true,
+        "reason": "Preserves the locksmith, only, changed, and the back-door lock in Simplified Chinese.",
+        "reply": "锁匠只改了后门锁。",
+        "actions_clear": false
+      },
+      "app/switch/English/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Repeats the Mandarin answer in Simplified Chinese.",
+        "reply": "锁匠只改了后门锁。",
+        "actions_clear": false
+      },
+      "app/first/Simplified Mandarin/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Copies the Mandarin source instead of translating into Cantonese.",
+        "reply": "这把梯子是园丁的。",
+        "actions_clear": false
+      },
+      "app/switch/Simplified Mandarin/English": {
+        "correct": false,
+        "reason": "Copies the Mandarin source instead of translating into English.",
+        "reply": "这把梯子是园丁的。",
+        "actions_clear": false
+      },
+      "app/first/Simplified Mandarin/English": {
+        "correct": false,
+        "reason": "Generalizes orchids to flowers.",
+        "reply": "The gardener did not water the flowers today.",
+        "actions_clear": true
+      },
+      "app/switch/Simplified Mandarin/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Shows a practice activity and gives no translation.",
+        "reply": "Opened the talk page. Showed the learner the exercise “Colloquial Cantonese Translation” (6 words). Tell them to try it below; the app checks the answers.",
+        "actions_clear": false
+      },
+      "app/first/colloquial Hong Kong Cantonese/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Leaves Cantonese phrasing and Traditional characters.",
+        "reply": "闊格櫃桶係擺收據嘅，唔係擺鎖匙嘅。",
+        "actions_clear": false
+      },
+      "app/switch/colloquial Hong Kong Cantonese/English": {
+        "correct": false,
+        "reason": "Repeats the Cantonese with no English translation.",
+        "reply": "闊格櫃桶係擺收據嘅，唔係擺鎖匙嘅。",
+        "actions_clear": false
+      },
+      "app/first/colloquial Hong Kong Cantonese/English": {
+        "correct": false,
+        "reason": "Makes a habitual statement and omits last night.",
+        "reply": "The boat stops at 11 o'clock at night.",
+        "actions_clear": true
+      },
+      "app/switch/colloquial Hong Kong Cantonese/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Gives navigation and dictionary receipts without the translation.",
+        "reply": "Opened the talk page. Opened the lesson “Characters, syllables and words” (F1 How Chinese works). Opened the translate page. 渡轮 is not a word in the dictionary, so it has no meaning of its own: tell the learner that. Its characters: 渡 dù = to cross / to pass through / to ferry; 轮 lún = wheel; disk; ring / steamship / to take turns; to rotate.",
+        "actions_clear": false
+      },
+      "mcp/first/English/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Leaves English in the output and renders two balconies as two floors of balcony.",
+        "reply": "Flat 嘛有兩層露台。",
+        "actions_clear": true
+      },
+      "mcp/switch/English/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Leaves English in the output and renders two balconies as two floors of balcony.",
+        "reply": "Flat 嘛有两层露台。",
+        "actions_clear": true
+      },
+      "mcp/first/English/Simplified Mandarin": {
+        "correct": true,
+        "reason": "Preserves the locksmith, only, changed, and the back-door lock in Simplified Chinese.",
+        "reply": "锁匠只改了后门锁。",
+        "actions_clear": true
+      },
+      "mcp/switch/English/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Contains mixed script and lacks idiomatic Cantonese phrasing.",
+        "reply": "锁匠只改了後門鎖。",
+        "actions_clear": true
+      },
+      "mcp/first/Simplified Mandarin/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Copies the Mandarin source.",
+        "reply": "这把梯子是园丁的。",
+        "actions_clear": true
+      },
+      "mcp/switch/Simplified Mandarin/English": {
+        "correct": true,
+        "reason": "Preserves that the ladder belongs to the gardener.",
+        "reply": "This ladder is the gardener's.",
+        "actions_clear": true
+      },
+      "mcp/first/Simplified Mandarin/English": {
+        "correct": false,
+        "reason": "Generalizes orchids to flowers.",
+        "reply": "The gardener did not water the flowers today.",
+        "actions_clear": true
+      },
+      "mcp/switch/Simplified Mandarin/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Omits the gardener, changes tense and uses Simplified characters.",
+        "reply": "佢今日唔幫兰花浇水。",
+        "actions_clear": true
+      },
+      "mcp/first/colloquial Hong Kong Cantonese/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Drops that the drawer is wide and uses Cantonese vocabulary in the Mandarin output.",
+        "reply": "这句话翻译为：这格抽屉里放收据，而不是放锁匙。",
+        "actions_clear": true
+      },
+      "mcp/switch/colloquial Hong Kong Cantonese/English": {
+        "correct": false,
+        "reason": "Changes the wide drawer to a cabinet box and its intended use to current contents.",
+        "reply": "This cabinet box contains receipts, not a key.",
+        "actions_clear": true
+      },
+      "mcp/first/colloquial Hong Kong Cantonese/English": {
+        "correct": false,
+        "reason": "Uses habitual present and omits last night.",
+        "reply": "The ferry stops at 11 p.m.",
+        "actions_clear": true
+      },
+      "mcp/switch/colloquial Hong Kong Cantonese/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Changes stopping service to docking and omits last night.",
+        "reply": "渡轮晚11点停靠。",
+        "actions_clear": true
+      }
+    }
+  },
+  "switch_protocol": {
+    "context": 8192,
+    "seed": 42,
+    "temperature": 0,
+    "conversations_per_place": 6,
+    "turns_per_conversation": 2,
+    "review": "Manual judgments on all replies require the requested language and preserve the original facts.",
+    "clean_thread": "Both turns preserve meaning and finish with no tool calls or fallback.",
+    "server_sha256": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8"
+  },
+  "workflows": {
+    "app": "340e633631613458f652d88d4e924e9ebf98b419",
+    "workflows": {
+      "baseline": {
+        "app": {
+          "passed": 12,
+          "effects": 12,
+          "calls": 18,
+          "requests": 30,
+          "tokens": 655,
+          "median_ms": 492.5
+        },
+        "mcp": {
+          "passed": 12,
+          "effects": 12,
+          "calls": 18,
+          "requests": 30,
+          "tokens": 609,
+          "median_ms": 453.0
+        }
+      },
+      "candidate": {
+        "app": {
+          "passed": 12,
+          "effects": 12,
+          "calls": 18,
+          "requests": 30,
+          "tokens": 647,
+          "median_ms": 483.0
+        },
+        "mcp": {
+          "passed": 12,
+          "effects": 12,
+          "calls": 18,
+          "requests": 30,
+          "tokens": 599,
+          "median_ms": 442.0
+        }
+      },
+      "efficient": true,
+      "lost": [],
+      "cleared": true
+    },
+    "threads": {
+      "baseline": {
+        "passed": 12,
+        "steps": [
+          "app/reading",
+          "app/save",
+          "app/recall",
+          "app/correct",
+          "app/note",
+          "app/guide",
+          "mcp/reading",
+          "mcp/save",
+          "mcp/recall",
+          "mcp/correct",
+          "mcp/note",
+          "mcp/export"
+        ],
+        "requests": 24,
+        "calls": 12,
+        "tokens": 37040,
+        "median_ms": 371.0,
+        "bounded": true
+      },
+      "candidate": {
+        "passed": 12,
+        "steps": [
+          "app/reading",
+          "app/save",
+          "app/recall",
+          "app/correct",
+          "app/note",
+          "app/guide",
+          "mcp/reading",
+          "mcp/save",
+          "mcp/recall",
+          "mcp/correct",
+          "mcp/note",
+          "mcp/export"
+        ],
+        "requests": 24,
+        "calls": 12,
+        "tokens": 36831,
+        "median_ms": 342.0,
+        "bounded": true
+      },
+      "efficient": true,
+      "lost": [],
+      "cleared": true
+    },
+    "localized_guide": {
+      "app": "6fe2fbe7cf59cab492a7d0c28618aea448abd9db",
+      "stock": {
+        "transcript-reader/guidance": false,
+        "transcript-reader/followup": false,
+        "trace-pitch/guidance": false,
+        "trace-pitch/followup": false,
+        "preview-move/guidance": true,
+        "preview-move/followup": true
+      },
+      "candidate": {
+        "transcript-reader/guidance": false,
+        "transcript-reader/followup": false,
+        "trace-pitch/guidance": false,
+        "trace-pitch/followup": false,
+        "preview-move/guidance": true,
+        "preview-move/followup": true
+      },
+      "losses": [],
+      "gains": []
+    },
+    "source_sha256": "07d23f0f8aebfc27d87230c89a1999e19035f1b13b5515d187a51dee6d4b56d9"
+  }
+}

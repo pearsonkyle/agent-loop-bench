@@ -613,3 +613,24 @@ improved from three to four passes out of six by recovering the
 end-of-context retrieval case. Both 32K translations repeated source
 or neighboring text. Median native 32K latency was 8.14 seconds for
 stock and 8.33 seconds for the candidate in this replay.
+
+### LFM website workflows and translation follow-ups
+
+The [workflow and translation-switch results](lfm-translation-switch-iq4.json)
+use the same LFM decoders as the schema follow-up. In the general workflow
+suite, both arms passed all 24 app and MCP cases and all 12 multi-turn steps.
+Request and tool-call counts held steady. Median latency fell from 493 to
+483 ms for single-turn app cases, from 453 to 442 ms for single-turn MCP
+cases, and from 371 to 342 ms for multi-turn cases. The localized guide
+replay remained at two passes in six per arm.
+
+Translation switches were tested in twelve separate 8K conversations, six
+in the app and six in MCP. Each conversation requested a translation and
+then a different target language for the same original sentence. Semantic
+review accepted equivalent wording and checked that the requested language
+and original facts survived the switch. Both arms produced a correct first
+translation in two of twelve conversations and a correct second translation
+in one of twelve. Neither completed both translations correctly in any
+conversation. Both made 27 unrequested tool calls across the 24 turns, all
+in app mode, and fell back to tool receipts three times. Median switch
+latency was 303 ms for the deployed decoder and 340 ms for the candidate.
