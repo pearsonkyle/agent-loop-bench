@@ -472,4 +472,7 @@ core translation prompts and 16/24 contrasts. On Loop Bench the
 candidate passed 7/12 English and 9/12 Mandarin tasks, compared with
 7/12 and 8/12 deployed. Both arms had zero detected loops. Recorded
 attempts took 20.2 seconds for the candidate and 19.6 seconds deployed.
+Website and MCP workflows stayed at 22/24 combined. In the separate
+conversation test, the candidate missed the guide action and scored
+11/12 versus 12/12 deployed.
 None of these diagnostics changes the Agent Loop Index.

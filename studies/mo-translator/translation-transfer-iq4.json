@@ -694,6 +694,109 @@
           "ngl": 99
         }
       }
+    },
+    "website_workflows": {
+      "app": "845902dd51c72da6ac242bcece2403257423fabb",
+      "weights": {
+        "stock": "24b8afc69e20ef4a98ca4291c8756e56689fa0082473772a9ef599d3b8414958",
+        "candidate": "da39e1fc9d8c7907ea6ba1b1e681ca16b757334267b43f50bccd8089ff3f5c09"
+      },
+      "workflows": {
+        "baseline": {
+          "app": {
+            "passed": 11,
+            "effects": 12,
+            "calls": 18,
+            "requests": 30,
+            "tokens": 661,
+            "median_ms": 486.5
+          },
+          "mcp": {
+            "passed": 11,
+            "effects": 12,
+            "calls": 18,
+            "requests": 30,
+            "tokens": 624,
+            "median_ms": 481.5
+          }
+        },
+        "candidate": {
+          "app": {
+            "passed": 11,
+            "effects": 12,
+            "calls": 18,
+            "requests": 30,
+            "tokens": 751,
+            "median_ms": 510.5
+          },
+          "mcp": {
+            "passed": 11,
+            "effects": 12,
+            "calls": 18,
+            "requests": 30,
+            "tokens": 680,
+            "median_ms": 541.0
+          }
+        },
+        "efficient": false,
+        "lost": [
+          [
+            "mcp",
+            "missing"
+          ]
+        ],
+        "cleared": false
+      },
+      "threads": {
+        "baseline": {
+          "passed": 12,
+          "steps": [
+            "app/reading",
+            "app/save",
+            "app/recall",
+            "app/correct",
+            "app/note",
+            "app/guide",
+            "mcp/reading",
+            "mcp/save",
+            "mcp/recall",
+            "mcp/correct",
+            "mcp/note",
+            "mcp/export"
+          ],
+          "requests": 24,
+          "calls": 12,
+          "tokens": 32335,
+          "median_ms": 341.0,
+          "bounded": true
+        },
+        "candidate": {
+          "passed": 11,
+          "steps": [
+            "app/reading",
+            "app/save",
+            "app/recall",
+            "app/correct",
+            "app/note",
+            "mcp/reading",
+            "mcp/save",
+            "mcp/recall",
+            "mcp/correct",
+            "mcp/note",
+            "mcp/export"
+          ],
+          "requests": 23,
+          "calls": 11,
+          "tokens": 29430,
+          "median_ms": 311.0,
+          "bounded": true
+        },
+        "efficient": true,
+        "lost": [
+          "app/guide"
+        ],
+        "cleared": false
+      }
     }
   },
   "gemma_first_fork_native_32k": {
