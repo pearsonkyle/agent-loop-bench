@@ -1360,5 +1360,212 @@
         "retry-second": 1
       }
     }
+  },
+  "native_32k": {
+    "scope": "Uncached native 32K LFM and matched website/MCP recovery",
+    "server_sha256": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+    "report_sha256": "29fc1d17222b55c9b500fb48139df962911a558641f54829b5cbe72140a1ad64",
+    "arms": {
+      "stock": {
+        "cases": {
+          "begin": true,
+          "middle": true,
+          "end": true,
+          "translation": true,
+          "negation": true,
+          "tool": true
+        },
+        "median_prefill_ms": 12070.85,
+        "median_decode_ms": 37.05,
+        "median_elapsed_ms": 12125.5,
+        "recovery": {
+          "passed": 11,
+          "repeats": 0,
+          "tokens": 234,
+          "median_ms": 632.0
+        }
+      },
+      "candidate": {
+        "cases": {
+          "begin": true,
+          "middle": true,
+          "end": true,
+          "translation": true,
+          "negation": true,
+          "tool": true
+        },
+        "median_prefill_ms": 12870.35,
+        "median_decode_ms": 38.09,
+        "median_elapsed_ms": 12922.5,
+        "recovery": {
+          "passed": 11,
+          "repeats": 0,
+          "tokens": 233,
+          "median_ms": 695.0
+        }
+      }
+    }
+  },
+  "site_workflows": {
+    "app": "340e633631613458f652d88d4e924e9ebf98b419",
+    "weights": {
+      "stock": "832b275b8a5429b956da1692019871edc87addb08424a0b16e9c3c075e466498",
+      "candidate": "17fadd9df6edd3bf92a29f1bcf60d833654c0272e78bac6ad24be5b5879531a9"
+    },
+    "runtime": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+    "workflows": {
+      "baseline": {
+        "app": {
+          "passed": 12,
+          "effects": 12,
+          "calls": 18,
+          "requests": 30,
+          "tokens": 657,
+          "median_ms": 498.0
+        },
+        "mcp": {
+          "passed": 12,
+          "effects": 12,
+          "calls": 18,
+          "requests": 30,
+          "tokens": 609,
+          "median_ms": 465.0
+        }
+      },
+      "candidate": {
+        "app": {
+          "passed": 12,
+          "effects": 12,
+          "calls": 18,
+          "requests": 30,
+          "tokens": 647,
+          "median_ms": 493.0
+        },
+        "mcp": {
+          "passed": 12,
+          "effects": 12,
+          "calls": 18,
+          "requests": 30,
+          "tokens": 599,
+          "median_ms": 443.5
+        }
+      },
+      "efficient": true,
+      "lost": [],
+      "cleared": true
+    },
+    "threads": {
+      "baseline": {
+        "passed": 12,
+        "steps": [
+          "app/reading",
+          "app/save",
+          "app/recall",
+          "app/correct",
+          "app/note",
+          "app/guide",
+          "mcp/reading",
+          "mcp/save",
+          "mcp/recall",
+          "mcp/correct",
+          "mcp/note",
+          "mcp/export"
+        ],
+        "requests": 24,
+        "calls": 12,
+        "tokens": 37040,
+        "median_ms": 394.0,
+        "bounded": true
+      },
+      "candidate": {
+        "passed": 12,
+        "steps": [
+          "app/reading",
+          "app/save",
+          "app/recall",
+          "app/correct",
+          "app/note",
+          "app/guide",
+          "mcp/reading",
+          "mcp/save",
+          "mcp/recall",
+          "mcp/correct",
+          "mcp/note",
+          "mcp/export"
+        ],
+        "requests": 24,
+        "calls": 12,
+        "tokens": 36859,
+        "median_ms": 372.0,
+        "bounded": true
+      },
+      "efficient": true,
+      "lost": [],
+      "cleared": true
+    },
+    "localized_guide": {
+      "app": "6fe2fbe7cf59cab492a7d0c28618aea448abd9db",
+      "stock": {
+        "transcript-reader/guidance": false,
+        "transcript-reader/followup": false,
+        "trace-pitch/guidance": false,
+        "trace-pitch/followup": false,
+        "preview-move/guidance": true,
+        "preview-move/followup": true
+      },
+      "candidate": {
+        "transcript-reader/guidance": false,
+        "transcript-reader/followup": false,
+        "trace-pitch/guidance": false,
+        "trace-pitch/followup": false,
+        "preview-move/guidance": true,
+        "preview-move/followup": true
+      },
+      "losses": [],
+      "gains": []
+    },
+    "review_receipts": {
+      "app": "91b76e6d72dc6cef3f971a94bc28f006d3e65411",
+      "lost": [
+        "zh-Hans/mcp/recall",
+        "zh-Hans/mcp/save"
+      ],
+      "stock": {
+        "turns": {
+          "zh-Hans/app/save": false,
+          "zh-Hans/app/recall": true,
+          "zh-Hant/app/save": false,
+          "zh-Hant/app/recall": false,
+          "zh-Hans/mcp/save": true,
+          "zh-Hans/mcp/recall": true,
+          "zh-Hant/mcp/save": false,
+          "zh-Hant/mcp/recall": false
+        },
+        "passed": 3,
+        "complete_conversations": 1,
+        "followup_writes": 0,
+        "followup_calls": 3,
+        "completion_tokens": 1097,
+        "median_turn_ms": 1052.0
+      },
+      "candidate": {
+        "turns": {
+          "zh-Hans/app/save": false,
+          "zh-Hans/app/recall": true,
+          "zh-Hant/app/save": false,
+          "zh-Hant/app/recall": false,
+          "zh-Hans/mcp/save": false,
+          "zh-Hans/mcp/recall": false,
+          "zh-Hant/mcp/save": false,
+          "zh-Hant/mcp/recall": false
+        },
+        "passed": 1,
+        "complete_conversations": 0,
+        "followup_writes": 0,
+        "followup_calls": 3,
+        "completion_tokens": 956,
+        "median_turn_ms": 841.5
+      }
+    }
   }
 }

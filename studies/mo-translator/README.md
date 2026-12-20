@@ -695,3 +695,25 @@ the app's lookup schema. It measures a model decision given a tool history.
 Both arms scored zero for English-to-Cantonese and Mandarin-to-Cantonese
 in the core and transfer suites. The candidate did not clear the
 translation or Loop Bench gates.
+
+The same decoder passed all six uncached 32K cases, matching the deployed
+decoder on retrieval, translation, negation and tool selection. Median
+elapsed time rose from 12.13 to 12.92 seconds across the six cases. Both
+arms passed 11 of 12 recovery cases with zero repeated calls. App and MCP
+workflows each stayed at 12/12, and both arms passed every step of the
+multi-turn workflow. The candidate lost two Mandarin MCP checks on a
+separate held-out save and recall sequence.
+
+### Target-language routing
+
+A [matched app and MCP replay](translation-switch-routing.json) kept the
+deployed decoders fixed and changed how explicit translation and language
+switch requests reach the model. Gemma improved from 3 to 8 correct
+switches out of 12 and LFM moved from 1 to 2. Median switch latency went
+from 268 to 91 ms for Gemma and from 303 to 85 ms for LFM. Gemma went
+from one unrequested tool call to zero, and LFM went from 27 to zero.
+
+The English-language commands and fixture passages were identical between
+arms. The routing change isolates the original passage and the requested
+target. Both models still lost details or used the wrong register in
+some translations.
