@@ -283,3 +283,19 @@ The [paired Gemma results](gemma-intent-1280.json) compare the deployed IQ4_XS m
 | Intent preference | 7/12 | 9/12 | 7/12 | 0 | 62 | 2,638 | 24.9 | 32/48 |
 
 The candidate gained the Mandarin schema task. The saved traces attributed zero completion tokens to detected loops in either run. The 48 translation prompts covered six directions. The candidate scored 2/8 on Mandarin to Cantonese, compared with 5/8 for the deployed model. The MCP runs allocated a 32K context. Separate long-prompt checks are needed to measure recall at that length. This export was held.
+
+### Gemma four-layer LoRA
+
+The [matched IQ4_XS comparison](gemma-four-layer-iq4.json) measures a
+440-step adapter folded into the original decoder with the existing
+calibration. Both arms ran the same English and Mandarin MCP tasks serially.
+
+| Decoder | MCP English | MCP Mandarin | Loops | Calls | Output tokens | Total seconds | Translation | Strict uncached native 32K |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Deployed | 7/12 | 8/12 | 0 | 62 | 2375 | 21.7 | 34/48 | 3/6 |
+| Four-layer LoRA | 7/12 | 8/12 | 2 | 74 | 4178 | 34.7 | 36/48 | 2/6 |
+
+Translation scores are based on semantic review of matched cases.
+Both new loops occurred in English. The translation gains coexist with
+higher tool use and worse 32K instruction adherence. The candidate did
+not qualify for release.
