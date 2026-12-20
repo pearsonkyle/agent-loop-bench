@@ -436,3 +436,40 @@ Both long-context translation replies still included extra text.
 Website and MCP workflows rose from 22/24 to 23/24 combined, while
 generated threads fell from 12/12 to 11/12 due to the missing guide
 action. The candidate did not qualify for release.
+
+### Independent translation transfer and offline replay
+
+The [matched transfer results](translation-transfer-iq4.json) use 72
+unseen prompts and 36 meaning contrasts, with twelve prompts in each
+direction between English, Simplified Mandarin and colloquial Cantonese.
+The cases cover aspect, conditions, lending direction, time, quantity
+scope and translating an instruction as text. One review applied the
+same rubric to both arms, accepting faithful paraphrases and checking
+the requested script and register.
+
+| Family | Decoder | Answers | Both sides of contrast | Median native time |
+|---|---|---:|---:|---:|
+| LFM | Deployed | 17/72 | 8/36 | 85.2 ms |
+| LFM | Protected preferences | 16/72 | 7/36 | 91.6 ms |
+| Gemma | Deployed | 33/72 | 12/36 | 101.8 ms |
+| Gemma | Scoped preference follow-up | 32/72 | 11/36 | 94.2 ms |
+
+All 24 prompts requiring Cantonese output failed for both LFM decoders.
+The Gemma preference candidate passed four of six offline 32K checks,
+up from three for the deployed decoder. Both used Apple WebGPU with 36
+layers offloaded. The first request took 101.5 and 101.6 seconds, and
+the full suite took 106.5 and 106.6 seconds, deployed and adapted
+respectively. Translation and negation still failed.
+
+The separate LFM retry with extra weight on previously correct first
+decisions lost six such decisions at each checkpoint and produced no
+release candidate. The first-fork Gemma trial kept the same two
+preferred choices on six development examples. Its separate native
+IQ4_XS replay passed 4/6 at 32K versus 3/6 for the deployed model,
+taking 50.0 versus 49.0 seconds across six uncached requests.
+Translation and negation remained incorrect. Both arms passed 34/48
+core translation prompts and 16/24 contrasts. On Loop Bench the
+candidate passed 7/12 English and 9/12 Mandarin tasks, compared with
+7/12 and 8/12 deployed. Both arms had zero detected loops. Recorded
+attempts took 20.2 seconds for the candidate and 19.6 seconds deployed.
+None of these diagnostics changes the Agent Loop Index.
