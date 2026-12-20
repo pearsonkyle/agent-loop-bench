@@ -379,3 +379,23 @@ context requests took 80.6 and 90.7 seconds. Direct recovery fell from
 11/12 to 9/12, and the candidate missed the next-quiz decision. The
 development preference gains did not transfer to held-out tool workflows.
 The candidate did not qualify for release.
+
+### Gemma translation scope and app actions
+
+The [matched IQ4_XS follow-up](gemma-scoped-sft-iq4.json) adds 25
+supervised updates to the mixed-context adapter. Five inputs reach
+approximately 32,550 tokens. Training covers single-field translations
+from longer documents and contrasts explaining a feature with opening it.
+
+| Decoder | MCP English | MCP Mandarin | Loops | Calls | Output tokens | Loop Bench seconds | Translation | Strict uncached native 32K |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Deployed | 7/12 | 8/12 | 0 | 62 | 2375 | 21.8 | 34/48 | 3/6 |
+| Scoped supervised follow-up | 7/12 | 9/12 | 0 | 62 | 2417 | 22.5 | 34/48 | 4/6 |
+
+The candidate kept the end-of-document recall gain. Both long
+translation answers still included unrelated text. The 48 short
+translation replies matched existing reviewed replies and retained
+16/24 correct contrasts. Website and MCP workflows stayed at 22/24
+combined. Generated threads fell from 12/12 to 11/12 after the
+assistant again omitted the in-app guide action. The candidate did
+not qualify for release.
