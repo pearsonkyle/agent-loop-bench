@@ -877,5 +877,104 @@
         "warm_browser": true
       }
     ]
+  },
+  "lfm_reviewed_dialect_development": {
+    "model_sha256": "9fde8072a7313d676591499d14ecf7f7ee2f1773cc9e4bdbdbeed4a87c5987f6",
+    "dataset_sha256": "8337dcfdf75fbcb9967759b2f91dee29e0908a7d13e3d84a988dae56cbd344b6",
+    "protected_fork_categories": [
+      "rejected-fallback",
+      "retry-once"
+    ],
+    "train_count": 268,
+    "development_count": 116,
+    "initial": {
+      "answers": 58,
+      "first_tokens": 66,
+      "answers_lost": 0,
+      "first_tokens_lost": 0,
+      "selected_categories": {
+        "rejected-fallback": {
+          "total": 8,
+          "answers": 8,
+          "first_tokens": 8
+        },
+        "retry-once": {
+          "total": 4,
+          "answers": 4,
+          "first_tokens": 3
+        },
+        "dialect/en-yue": {
+          "total": 8,
+          "answers": 4,
+          "first_tokens": 3
+        },
+        "dialect/zh-yue": {
+          "total": 8,
+          "answers": 3,
+          "first_tokens": 3
+        }
+      }
+    },
+    "checkpoints": [
+      {
+        "answers": 70,
+        "first_tokens": 86,
+        "answers_lost": 0,
+        "first_tokens_lost": 5,
+        "selected_categories": {
+          "rejected-fallback": {
+            "total": 8,
+            "answers": 8,
+            "first_tokens": 4
+          },
+          "retry-once": {
+            "total": 4,
+            "answers": 4,
+            "first_tokens": 2
+          },
+          "dialect/en-yue": {
+            "total": 8,
+            "answers": 4,
+            "first_tokens": 3
+          },
+          "dialect/zh-yue": {
+            "total": 8,
+            "answers": 3,
+            "first_tokens": 3
+          }
+        },
+        "updates": 134
+      },
+      {
+        "answers": 75,
+        "first_tokens": 91,
+        "answers_lost": 0,
+        "first_tokens_lost": 9,
+        "selected_categories": {
+          "rejected-fallback": {
+            "total": 8,
+            "answers": 8,
+            "first_tokens": 0
+          },
+          "retry-once": {
+            "total": 4,
+            "answers": 4,
+            "first_tokens": 2
+          },
+          "dialect/en-yue": {
+            "total": 8,
+            "answers": 4,
+            "first_tokens": 4
+          },
+          "dialect/zh-yue": {
+            "total": 8,
+            "answers": 3,
+            "first_tokens": 4
+          }
+        },
+        "updates": 268
+      }
+    ],
+    "selected": null
   }
 }

@@ -476,3 +476,16 @@ Website and MCP workflows stayed at 22/24 combined. In the separate
 conversation test, the candidate missed the guide action and scored
 11/12 versus 12/12 deployed.
 None of these diagnostics changes the Agent Loop Index.
+
+### LFM reviewed dialect and tool preferences
+
+A stock-based trial mixed 108 reviewed translation decisions with 160
+tool-recovery and translation controls. On 116 development comparisons,
+full-answer preferences rose from 58 to 70 at the midpoint and to 75
+at the end. First-token preferences rose from 66 to 86 and 91,
+while five and nine previously correct first-token choices regressed.
+At the final checkpoint, all eight authorized fallback decisions and
+one permitted retry regressed. The Cantonese target full-answer score
+held at 7/16. The trial selected no adapter for release evaluation.
+These are teacher-forced comparisons. The [recorded development
+results](translation-transfer-iq4.json) include the category counts.
