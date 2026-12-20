@@ -777,3 +777,10 @@ Mandarin-to-Cantonese. Loop Bench was unchanged at 6/12 in English and
 improved from 3/12 to 4/12 in Mandarin. Mandarin tool calls fell from
 49 to 43 and loops stayed at two. The Mandarin configuration task
 regressed. The checkpoint failed the translation and Loop Bench gates.
+
+The excerpt-only Gemma checkpoint scored 7/12 in English Loop Bench,
+matching deployed Gemma, and improved from 8/12 to 9/12 in Mandarin.
+Neither arm looped. Tool calls increased from 31 to 33 in English and
+from 31 to 32 in Mandarin. Median English task time rose from 0.7 to
+0.8 seconds, and the Mandarin median stayed at 0.85 seconds. This
+checkpoint also fell short of the Loop Bench gate.
