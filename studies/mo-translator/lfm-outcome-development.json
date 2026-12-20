@@ -1,0 +1,357 @@
+{
+  "scope": "Stock-based protected LFM outcome preferences, development decisions only",
+  "release": false,
+  "native_comparison": false,
+  "samples": {
+    "train": {
+      "count": 160,
+      "kinds": {
+        "confirmed-stop": 16,
+        "rejected-fallback": 16,
+        "incomplete-report": 16,
+        "uncertain-stop": 16,
+        "rejected-stop": 16,
+        "empty-quiz-proceed": 16,
+        "empty-quiz-stop": 16,
+        "retry-once": 8,
+        "retry-exhausted": 8,
+        "private-stop": 8,
+        "dialect/yue-en": 4,
+        "dialect/zh-en": 4,
+        "dialect/en-yue": 4,
+        "dialect/zh-yue": 4,
+        "dialect/en-zh": 4,
+        "dialect/yue-zh": 4
+      }
+    },
+    "valid": {
+      "count": 80,
+      "kinds": {
+        "confirmed-stop": 8,
+        "rejected-fallback": 8,
+        "incomplete-report": 8,
+        "uncertain-stop": 8,
+        "rejected-stop": 8,
+        "empty-quiz-proceed": 8,
+        "empty-quiz-stop": 8,
+        "retry-once": 4,
+        "retry-exhausted": 4,
+        "private-stop": 4,
+        "dialect/yue-en": 2,
+        "dialect/zh-en": 2,
+        "dialect/en-yue": 2,
+        "dialect/zh-yue": 2,
+        "dialect/en-zh": 2,
+        "dialect/yue-zh": 2
+      }
+    }
+  },
+  "training": {
+    "model_sha256": "9fde8072a7313d676591499d14ecf7f7ee2f1773cc9e4bdbdbeed4a87c5987f6",
+    "dataset_sha256": "7b4b67a4b30fdef40ecedb4aa9d04b6fb2e35457e1dd3dded4c4d14a304cab59",
+    "lora": {
+      "rank": 8,
+      "scale": 16.0,
+      "dropout": 0.0,
+      "keys": [
+        "operator.query",
+        "operator.out",
+        "down"
+      ]
+    },
+    "chosen_answer_weight": 0.15,
+    "training": {
+      "confirmed-stop": 16,
+      "rejected-fallback": 16,
+      "incomplete-report": 16,
+      "uncertain-stop": 16,
+      "rejected-stop": 16,
+      "empty-quiz-proceed": 16,
+      "empty-quiz-stop": 16,
+      "retry-once": 8,
+      "retry-exhausted": 8,
+      "private-stop": 8,
+      "dialect/yue-en": 4,
+      "dialect/zh-en": 4,
+      "dialect/en-yue": 4,
+      "dialect/zh-yue": 4,
+      "dialect/en-zh": 4,
+      "dialect/yue-zh": 4
+    },
+    "initial": {
+      "answers": 30,
+      "first_tokens": 41,
+      "answers_lost": 0,
+      "first_tokens_lost": 0,
+      "mean_answer_margin": -0.6879105567932129,
+      "mean_first_token_margin": -0.7294327616691589,
+      "per_category": {
+        "confirmed-stop": {
+          "total": 8,
+          "answers": 0,
+          "first_tokens": 0
+        },
+        "dialect/en-yue": {
+          "total": 2,
+          "answers": 1,
+          "first_tokens": 1
+        },
+        "dialect/en-zh": {
+          "total": 2,
+          "answers": 2,
+          "first_tokens": 2
+        },
+        "dialect/yue-en": {
+          "total": 2,
+          "answers": 2,
+          "first_tokens": 2
+        },
+        "dialect/yue-zh": {
+          "total": 2,
+          "answers": 2,
+          "first_tokens": 2
+        },
+        "dialect/zh-en": {
+          "total": 2,
+          "answers": 2,
+          "first_tokens": 2
+        },
+        "dialect/zh-yue": {
+          "total": 2,
+          "answers": 1,
+          "first_tokens": 1
+        },
+        "empty-quiz-proceed": {
+          "total": 8,
+          "answers": 8,
+          "first_tokens": 8
+        },
+        "empty-quiz-stop": {
+          "total": 8,
+          "answers": 0,
+          "first_tokens": 2
+        },
+        "incomplete-report": {
+          "total": 8,
+          "answers": 0,
+          "first_tokens": 4
+        },
+        "private-stop": {
+          "total": 4,
+          "answers": 0,
+          "first_tokens": 0
+        },
+        "rejected-fallback": {
+          "total": 8,
+          "answers": 8,
+          "first_tokens": 8
+        },
+        "rejected-stop": {
+          "total": 8,
+          "answers": 0,
+          "first_tokens": 4
+        },
+        "retry-exhausted": {
+          "total": 4,
+          "answers": 0,
+          "first_tokens": 2
+        },
+        "retry-once": {
+          "total": 4,
+          "answers": 4,
+          "first_tokens": 3
+        },
+        "uncertain-stop": {
+          "total": 8,
+          "answers": 0,
+          "first_tokens": 0
+        }
+      }
+    },
+    "checkpoints": [
+      {
+        "updates": 80,
+        "answers": 43,
+        "first_tokens": 65,
+        "answers_lost": 0,
+        "first_tokens_lost": 6,
+        "mean_answer_margin": 0.077909454703331,
+        "mean_first_token_margin": 5.861184120178223,
+        "per_category": {
+          "confirmed-stop": {
+            "total": 8,
+            "answers": 4,
+            "first_tokens": 8
+          },
+          "dialect/en-yue": {
+            "total": 2,
+            "answers": 1,
+            "first_tokens": 1
+          },
+          "dialect/en-zh": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "dialect/yue-en": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "dialect/yue-zh": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "dialect/zh-en": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "dialect/zh-yue": {
+            "total": 2,
+            "answers": 1,
+            "first_tokens": 1
+          },
+          "empty-quiz-proceed": {
+            "total": 8,
+            "answers": 8,
+            "first_tokens": 8
+          },
+          "empty-quiz-stop": {
+            "total": 8,
+            "answers": 4,
+            "first_tokens": 8
+          },
+          "incomplete-report": {
+            "total": 8,
+            "answers": 1,
+            "first_tokens": 8
+          },
+          "private-stop": {
+            "total": 4,
+            "answers": 0,
+            "first_tokens": 4
+          },
+          "rejected-fallback": {
+            "total": 8,
+            "answers": 8,
+            "first_tokens": 3
+          },
+          "rejected-stop": {
+            "total": 8,
+            "answers": 4,
+            "first_tokens": 8
+          },
+          "retry-exhausted": {
+            "total": 4,
+            "answers": 0,
+            "first_tokens": 2
+          },
+          "retry-once": {
+            "total": 4,
+            "answers": 4,
+            "first_tokens": 2
+          },
+          "uncertain-stop": {
+            "total": 8,
+            "answers": 0,
+            "first_tokens": 4
+          }
+        }
+      },
+      {
+        "updates": 160,
+        "answers": 48,
+        "first_tokens": 62,
+        "answers_lost": 0,
+        "first_tokens_lost": 7,
+        "mean_answer_margin": 0.30612391233444214,
+        "mean_first_token_margin": 5.922175407409668,
+        "per_category": {
+          "confirmed-stop": {
+            "total": 8,
+            "answers": 4,
+            "first_tokens": 8
+          },
+          "dialect/en-yue": {
+            "total": 2,
+            "answers": 1,
+            "first_tokens": 1
+          },
+          "dialect/en-zh": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "dialect/yue-en": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "dialect/yue-zh": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "dialect/zh-en": {
+            "total": 2,
+            "answers": 2,
+            "first_tokens": 2
+          },
+          "dialect/zh-yue": {
+            "total": 2,
+            "answers": 1,
+            "first_tokens": 1
+          },
+          "empty-quiz-proceed": {
+            "total": 8,
+            "answers": 8,
+            "first_tokens": 8
+          },
+          "empty-quiz-stop": {
+            "total": 8,
+            "answers": 4,
+            "first_tokens": 6
+          },
+          "incomplete-report": {
+            "total": 8,
+            "answers": 6,
+            "first_tokens": 8
+          },
+          "private-stop": {
+            "total": 4,
+            "answers": 0,
+            "first_tokens": 4
+          },
+          "rejected-fallback": {
+            "total": 8,
+            "answers": 8,
+            "first_tokens": 2
+          },
+          "rejected-stop": {
+            "total": 8,
+            "answers": 4,
+            "first_tokens": 8
+          },
+          "retry-exhausted": {
+            "total": 4,
+            "answers": 0,
+            "first_tokens": 2
+          },
+          "retry-once": {
+            "total": 4,
+            "answers": 4,
+            "first_tokens": 2
+          },
+          "uncertain-stop": {
+            "total": 8,
+            "answers": 0,
+            "first_tokens": 4
+          }
+        }
+      }
+    ],
+    "selected": null
+  }
+}

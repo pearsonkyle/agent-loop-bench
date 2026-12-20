@@ -399,3 +399,15 @@ translation replies matched existing reviewed replies and retained
 combined. Generated threads fell from 12/12 to 11/12 after the
 assistant again omitted the in-app guide action. The candidate did
 not qualify for release.
+
+### LFM outcome preferences
+
+[Development results](lfm-outcome-development.json) cover 160 training
+and 80 development decisions about retries, confirmed and uncertain
+writes, and quiz fallback. At 160 updates, preferred full answers rose
+from 30/80 to 48/80. Preferred first tokens rose from 41/80 to 62/80,
+with seven previously correct decisions lost. Authorized fallback
+saves fell from 8/8 to 2/8 on first-token preference, and permitted
+retries fell from 3/4 to 2/4. Both checkpoints failed the preservation
+criterion. The trial did not select a decoder for native, Loop Bench
+or browser evaluation.
