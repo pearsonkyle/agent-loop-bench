@@ -808,3 +808,8 @@ and MCP workflows and all 12 threaded steps, matching the deployed
 decoder. Median time on the threaded steps rose from 361 to 435 ms.
 In the separate review-receipt probe, it lost both Simplified Chinese MCP
 save and recall turns, falling from 3/8 to 1/8 overall.
+
+On the matched Cantonese MCP benchmark, the 18% caption checkpoint kept
+2/12 successful Cantonese tasks and reduced loops from two to one.
+Cantonese tool calls fell from 56 to 51. English held at 6/12 with one
+loop, and English tool calls went from 51 to 52.
