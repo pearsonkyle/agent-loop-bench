@@ -1,4 +1,4 @@
-# English and Simplified Chinese requests
+# English, Simplified Chinese and Cantonese requests
 
 Does a model that handles a request in English still solve it when a user asks in Chinese?
 Run both prompts against fresh copies of the same workspace. Each pair shares a task ID,
@@ -30,6 +30,10 @@ Each study run uses the 12 MCP tasks, one sample per language, seed 42, greedy d
 thinking requested off, 12 turns, up to 384 output tokens per reply and a 32,768-token window.
 This window is a capacity setting. These short prompts do not measure long-context recall.
 
+To pair English with written colloquial Cantonese, use `--paired-yue` with the built-in MCP suite,
+or pass `--cantonese` to the translator study script. Use a separate output directory for this
+comparison. The Cantonese edition uses the same 12 English prompts, fixture files and graders.
+
 ### Sample pairs
 
 | Task | User request in English | 用户请求（简体中文） |
@@ -46,7 +50,8 @@ A changed English prompt requires review of its translation. Custom task directo
 ## Reading the output
 
 The English block runs first, then Chinese, with one attempt at a time. Rerun the same command to
-resume. Each language has its own attempts, trajectories and report under `en/` and `zh-Hans/`.
+resume. Each language has its own attempts, trajectories and report under `en/` and either
+`zh-Hans/` or `yue-Hant/`.
 The top-level `paired.json` lists exact paired outcomes, language totals, both-language passes and
 one-language passes. For example, passing 8/12 in each language can mean as few as four tasks
 worked in both. Check the per-task outcomes before attributing a gap to language.

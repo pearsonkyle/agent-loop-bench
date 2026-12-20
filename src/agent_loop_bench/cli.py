@@ -155,11 +155,14 @@ def cmd_run(a: argparse.Namespace) -> int:
     label = a.label or (Path(a.gguf).stem if a.gguf else "")
     out = Path(a.out) / label if label else Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    if a.paired_zh:
+    paired = a.paired_zh or a.paired_yue
+    if paired:
         if a.tasks_dir or (out / "attempts.jsonl").exists():
-            sys.exit("Use built-in tasks and a separate output directory for --paired-zh")
+            sys.exit("Use built-in tasks and a separate output directory for a paired run")
         a.concurrency = 1
     tasks = _tasks(a, out)
+    if a.paired_yue and any(t["suite"] != "mcp" for t in tasks):
+        sys.exit("--paired-yue requires the built-in MCP suite")
     with contextlib.ExitStack() as stack:
         base_url = a.base_url
         if a.gguf:
@@ -169,10 +172,13 @@ def cmd_run(a: argparse.Namespace) -> int:
         model = a.model or _served_model(base_url, _api_key(a))
         a.label = label or model
         cfg = _run_config(a, base_url, model, out, tasks)
-        if a.paired_zh:
+        if paired:
             identity = bilingual.digest(Path(a.gguf)) if a.gguf else model
             binary = bilingual.digest(Path(shutil.which(serve.server_binary()) or serve.server_binary())) if a.gguf else None
-            bilingual.run(cfg, {"binary": binary, "model": identity, "repeat_penalty": a.repeat_penalty, "ngl": a.ngl})
+            bilingual.run(
+                cfg, {"binary": binary, "model": identity, "repeat_penalty": a.repeat_penalty, "ngl": a.ngl},
+                language="yue-Hant" if a.paired_yue else "zh-Hans",
+            )
             return 0
         summary = runner.run(cfg)
     print("\n" + report.markdown(summary))
@@ -421,8 +427,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--temperature", type=float, help="filled in when the harness sends none (default: server's)")
     p.add_argument("--top-p", type=float)
     p.add_argument("--extra-body", help="JSON forced into every request, e.g. '{\"repetition_penalty\": 1.05}'")
-    p.add_argument("--paired-zh", action="store_true",
-                   help="run matched English and Simplified Chinese user prompts serially (built-in suites)")
+    paired = p.add_mutually_exclusive_group()
+    paired.add_argument("--paired-zh", action="store_true",
+                        help="run matched English and Simplified Chinese user prompts serially (built-in suites)")
+    paired.add_argument("--paired-yue", action="store_true",
+                        help="run matched English and Cantonese user prompts serially (built-in MCP suite)")
     _add_run_args(p)
     p.set_defaults(fn=cmd_run)
 

@@ -28,15 +28,23 @@ def test_every_prompt(tmp_path):
         assert literals(task["prompt"]) == literals(zh["prompt"])
         with pytest.raises(ValueError, match="changed prompt"):
             bilingual.translate(dict(task, prompt="changed"))
+        if task["suite"] == "mcp":
+            yue = bilingual.translate(task, "yue-Hant")
+            assert dict(yue, prompt=task["prompt"]) == task
+            assert yue["prompt"] != zh["prompt"]
+            assert literals(task["prompt"]) == literals(yue["prompt"])
+            with pytest.raises(ValueError, match="changed prompt"):
+                bilingual.translate(dict(task, prompt="changed"), "yue-Hant")
 
 
-def test_paired_oracle(tmp_path, capsys):
+@pytest.mark.parametrize("flag, language", [("--paired-zh", "zh-Hans"), ("--paired-yue", "yue-Hant")])
+def test_paired_oracle(tmp_path, capsys, flag, language):
     tasks = load_tasks(build_mcp(tmp_path / "fixtures"), ["mcp-tracker-relabel"])
-    oracle = policies.make_policy("oracle", tasks + list(map(bilingual.translate, tasks)))
+    oracle = policies.make_policy("oracle", tasks + [bilingual.translate(t, language) for t in tasks])
     with policies.PolicyServer(oracle) as url:
         args = [
             "run",
-            "--paired-zh",
+            flag,
             "--out",
             str(tmp_path),
             "--model",
@@ -60,13 +68,13 @@ def test_paired_oracle(tmp_path, capsys):
     root = tmp_path / "one"
     result = json.loads((root / "paired.json").read_text())
     assert result["both"] == result["n"] == 1
-    for lang in bilingual.LANGUAGES:
+    for lang in ("en", language):
         meta = json.loads((root / lang / "config.json").read_text())
         assert meta["bench"]["edition"].endswith("-paired-v1-" + lang)
         assert meta["concurrency"] == 1
     compare = ["compare-paired", str(root), str(tmp_path / "two")]
     assert cli.main(compare) == 0
-    assert "| two | zh-Hans | 1/1" in capsys.readouterr().out
+    assert f"| two | {language} | 1/1" in capsys.readouterr().out
     manifest = root / "paired-config.json"
     data = json.loads(manifest.read_text())
     data["controls"]["max_tokens"] += 1

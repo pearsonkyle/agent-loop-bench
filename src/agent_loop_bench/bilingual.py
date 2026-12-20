@@ -12,10 +12,14 @@ from agent_loop_bench.fresh import LANGS
 
 PROMPTS = json.loads(Path(__file__).with_name("prompts.json").read_text())
 LANGUAGES = ("en", "zh-Hans")
+TRANSLATION_KEYS = {"zh-Hans": "zh", "yue-Hant": "yue"}
 
 
-def translate(task):
+def translate(task, language="zh-Hans"):
+    key = TRANSLATION_KEYS[language]
     if task["suite"] == "fresh":
+        if language != "zh-Hans":
+            raise ValueError("Cantonese prompts are available for the built-in MCP suite")
         family, src = task["family"], LANGS[task["lang"]][0]
         en = (
             f"Read SPEC.md (the {family} task) and write `{src}` as it describes. Check your work with "
@@ -27,9 +31,9 @@ def translate(task):
         )
     else:
         pair = PROMPTS.get(task["id"])
-        if not pair:
-            raise ValueError(f"No Chinese prompt for {task['id']}")
-        en, zh = pair["en"], pair["zh"]
+        if not pair or key not in pair:
+            raise ValueError(f"No {language} prompt for {task['id']}")
+        en, zh = pair["en"], pair[key]
     if en != task["prompt"]:
         raise ValueError(f"Review translation for changed prompt {task['id']}")
     return dict(task, prompt=zh)
@@ -40,7 +44,7 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def contract(cfg, translated, identity):
+def contract(cfg, translated, identity, language="zh-Hans"):
     ignored = {
         "out",
         "work_dir",
@@ -57,7 +61,7 @@ def contract(cfg, translated, identity):
     for task, zh in zip(cfg.tasks, translated, strict=True):
         root = Path(task["dir"])
         files = {str(f.relative_to(root)): digest(f) for f in sorted(root.rglob("*")) if f.is_file()}
-        fixtures[task["id"]] = {"files": files, "en": task["prompt"], "zh-Hans": zh["prompt"]}
+        fixtures[task["id"]] = {"files": files, "en": task["prompt"], language: zh["prompt"]}
     source = {p.name: digest(p) for p in sorted(Path(__file__).parent.glob("*.py"))}
     for name in cfg.harnesses:
         module = inspect.getsourcefile(runner.get_harness(name).run)
@@ -94,7 +98,7 @@ def collect(folder, expected, language):
     return rows
 
 
-def score(en, zh):
+def score(en, zh, language="zh-Hans"):
     if en.keys() != zh.keys() or not en:
         raise ValueError("Need identical nonempty pairs")
     pairs = []
@@ -109,12 +113,12 @@ def score(en, zh):
                 "sample": key[2],
                 "seed": a["seed"],
                 "en": a["success"],
-                "zh-Hans": b["success"],
+                language: b["success"],
             }
         )
     totals = {}
-    for language, rows in zip(LANGUAGES, (en, zh), strict=True):
-        totals[language] = {
+    for lang, rows in zip(("en", language), (en, zh), strict=True):
+        totals[lang] = {
             field: round(sum(r[field] for r in rows.values()), 1)
             for field in (
                 "success",
@@ -128,28 +132,29 @@ def score(en, zh):
                 "repeated_clause",
             )
         }
-        totals[language]["rejected_calls"] = sum(r["ended"] == "model_error" for r in rows.values())
-        totals[language]["unfinished"] = sum(r["ended"] != "finished" for r in rows.values())
-        totals[language]["median_seconds"] = statistics.median(r["seconds"] for r in rows.values())
+        totals[lang]["rejected_calls"] = sum(r["ended"] == "model_error" for r in rows.values())
+        totals[lang]["unfinished"] = sum(r["ended"] != "finished" for r in rows.values())
+        totals[lang]["median_seconds"] = statistics.median(r["seconds"] for r in rows.values())
     return {
         "n": len(pairs),
         "totals": totals,
-        "both": sum(p["en"] and p["zh-Hans"] for p in pairs),
-        "en_only": sum(p["en"] and not p["zh-Hans"] for p in pairs),
-        "zh_only": sum(p["zh-Hans"] and not p["en"] for p in pairs),
+        "both": sum(p["en"] and p[language] for p in pairs),
+        "en_only": sum(p["en"] and not p[language] for p in pairs),
+        f"{TRANSLATION_KEYS[language]}_only": sum(p[language] and not p["en"] for p in pairs),
         "pairs": pairs,
     }
 
 
-def run(cfg, identity):
+def run(cfg, identity, language="zh-Hans"):
     if cfg.samples < 1 or not cfg.harnesses:
         raise ValueError("Select a harness and at least one sample")
     if runner.unsupported(cfg.tasks, cfg.harnesses):
         raise ValueError("All paired harnesses must support the selected suites")
     if len({t["id"] for t in cfg.tasks}) != len(cfg.tasks) or len(set(cfg.harnesses)) != len(cfg.harnesses):
         raise ValueError("Duplicate tasks or harnesses")
-    translated = [translate(t) for t in cfg.tasks]
-    comparison = contract(cfg, translated, identity)
+    translated = [translate(t, language) for t in cfg.tasks]
+    comparison = contract(cfg, translated, identity, language)
+    languages = ("en", language)
     manifest = cfg.out / "paired-config.json"
     settings = json.dumps(
         dict(comparison, model=cfg.model, label=cfg.label, identity=identity),
@@ -160,27 +165,27 @@ def run(cfg, identity):
     if manifest.exists():
         if manifest.read_text() != settings:
             raise ValueError("Paired benchmark changed. Choose a new output directory.")
-    elif any((cfg.out / lang / "attempts.jsonl").exists() for lang in LANGUAGES):
+    elif any((cfg.out / lang / "attempts.jsonl").exists() for lang in ("en", *TRANSLATION_KEYS)):
         raise ValueError("Cannot reuse untracked attempts")
     manifest.write_text(settings)
     result = cfg.out / "paired.json"
     result.unlink(missing_ok=True)
     expected = {(t["id"], h, i) for t in cfg.tasks for h in cfg.harnesses for i in range(cfg.samples)}
     sides = []
-    for lang, tasks in zip(LANGUAGES, (cfg.tasks, translated), strict=True):
+    for lang, tasks in zip(languages, (cfg.tasks, translated), strict=True):
         folder = cfg.out / lang
         print(f"Running {lang}")
         runner.run(replace(cfg, out=folder, tasks=tasks, prompt_language=lang))
         sides.append(collect(folder, expected, lang))
-    scores = summarize(comparison, sides)
+    scores = summarize(comparison, sides, language)
     scores["identity"] = identity
     result.write_text(json.dumps(scores, indent=2) + "\n")
     print(json.dumps({k: v for k, v in scores.items() if k != "pairs"}, indent=2))
     print(f"Wrote {result}")
 
 
-def summarize(comparison, sides):
-    scores = score(*sides)
+def summarize(comparison, sides, language="zh-Hans"):
+    scores = score(*sides, language=language)
     scores["protocol"] = hashlib.sha256(json.dumps(comparison, sort_keys=True).encode()).hexdigest()
     return scores
 
@@ -197,8 +202,16 @@ def read(folder):
         for harness in controls["harnesses"]
         for i in range(controls["samples"])
     }
-    sides = [collect(folder / lang, expected, lang) for lang in LANGUAGES]
-    for lang, rows in zip(LANGUAGES, sides, strict=True):
+    languages = [
+        lang for lang in TRANSLATION_KEYS
+        if manifest["fixtures"] and all(set(f) == {"files", "en", lang} for f in manifest["fixtures"].values())
+    ]
+    if len(languages) != 1:
+        raise ValueError("Unmatched prompt languages in paired manifest")
+    language = languages[0]
+    pair = ("en", language)
+    sides = [collect(folder / lang, expected, lang) for lang in pair]
+    for lang, rows in zip(pair, sides, strict=True):
         meta = json.loads((folder / lang / "config.json").read_text())
         if (
             any(meta[k] != value for k, value in controls.items())
@@ -208,7 +221,7 @@ def read(folder):
             or any(r["model"] != model or r["label"] != label for r in rows.values())
         ):
             raise ValueError("Different protocols in run metadata")
-    scores = summarize(manifest, sides)
+    scores = summarize(manifest, sides, language)
     scores["identity"] = identity
     if scores != json.loads((folder / "paired.json").read_text()):
         raise ValueError("Stale paired report. Resume before comparing.")

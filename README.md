@@ -16,6 +16,7 @@ build the **Agent Loop Index** leaderboard on Hugging Face.
 (scores as a dataset: https://huggingface.co/datasets/pearsonkyle/agent-loop-index)
 
 [Run the same tasks in English and Simplified Chinese](docs/bilingual.md) with `alb run --paired-zh`.
+Use `--paired-yue` to pair English and Cantonese MCP requests.
 
 ## Current results
 

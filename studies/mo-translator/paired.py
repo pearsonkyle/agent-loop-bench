@@ -9,14 +9,14 @@ from agent_loop_bench.harnesses import HARNESSES, Harness
 
 
 def main():
-    if len(sys.argv) != 4:
-        raise SystemExit("Usage: python studies/mo-translator/paired.py MODEL.gguf OUTPUT_ROOT LABEL")
-    model, root, label = sys.argv[1:]
+    if len(sys.argv) not in (4, 5) or (len(sys.argv) == 5 and sys.argv[-1] != "--cantonese"):
+        raise SystemExit("Usage: python studies/mo-translator/paired.py MODEL.gguf OUTPUT_ROOT LABEL [--cantonese]")
+    model, root, label = sys.argv[1:4]
     HARNESSES["mo-mcp"] = Harness("mo-mcp", run_mcp, lambda cfg: None, "MCP plus answer.txt", mcp=True)
     return cli.main(
         [
             "run",
-            "--paired-zh",
+            "--paired-yue" if len(sys.argv) == 5 else "--paired-zh",
             "--gguf",
             model,
             "--out",
