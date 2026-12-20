@@ -762,6 +762,12 @@ excerpt-only candidate and above the deployed model's 3/6. Both long
 translation responses still included extra text. The median native time
 was approximately 8.10 seconds, in line with the excerpt-only candidate.
 
+A second follow-up penalized opening with a source heading or repeating
+the original passage. It held at 289/340 development preferences. One
+translation preference improved and one protected localized guide
+preference regressed. The adapter failed qualification before native
+export.
+
 The LFM [caption comparison](lfm-retry-retention-iq4.json) added 24 reviewed
 Cantonese clip examples and preserved the order of the original 619
 examples. Both runs used the same 352 development cases. The two final

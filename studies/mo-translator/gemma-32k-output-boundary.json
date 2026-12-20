@@ -147,5 +147,54 @@
       "passes": 4,
       "median_ms": 8095.0
     }
+  },
+  "source_preamble_followup": {
+    "intervention": "Compare the unchanged preferred translation with an answer that opens with a heading or repeats the original-language passage.",
+    "inputs": {
+      "preferences_sha256": "06f165af3ad0b00bcb961070d5316ea380e46bf3cf3c14916b2ec8c9af37ae3f",
+      "parent_adapter_sha256": "544f3d1a62cdccc5be8b9fea6386df49f664ea4ef6eabb97762c9b354d3719c8",
+      "decision_token_positions": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    "development": {
+      "cases": 340,
+      "before": 289,
+      "after": 289,
+      "gained": 1,
+      "lost": 1,
+      "scope_counts": {
+        "guide": {
+          "before": 56,
+          "after": 55,
+          "total": 60
+        },
+        "translation": {
+          "before": 87,
+          "after": 88,
+          "total": 120
+        },
+        "schema": {
+          "before": 18,
+          "after": 18,
+          "total": 18
+        }
+      },
+      "protected_losses": [
+        {
+          "index": 179,
+          "kind": "localized-guide-report"
+        }
+      ]
+    },
+    "training_receipt_sha256": "51481340736d9c02751116a7edb9cdf6f0ea1c802f12d06c70dac3295255e150",
+    "adapter_sha256": "e50b502eac7f059e05fe9017677f465a6c17c6802047747e5bc4d17e4ee3437f",
+    "qualified": false,
+    "native_measured": false
   }
 }
