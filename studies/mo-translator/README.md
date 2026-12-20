@@ -819,3 +819,10 @@ testing with no protected development losses. It matched the earlier
 caption adapter on core translation (26/48), transfer (18/72), and
 English and Mandarin Loop Bench success (6/12 and 4/12). Both adapters
 scored zero on English-to-Cantonese and Mandarin-to-Cantonese translation.
+
+The focused LFM continuation started from the retained retry adapter.
+Across the same 352 development cases, preferred answers rose from 187
+to 190 and Cantonese-target answers rose from 23/52 to 25/52. The final
+checkpoint lost 12 previously correct first-token decisions against its
+starting adapter and 11 against stock. Neither checkpoint qualified for
+native export.

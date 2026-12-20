@@ -2978,5 +2978,93 @@
         "candidate": "01e7788619d9b1371e39bfc1c9027e4fd780dab9917a299b2466fdc0df672606"
       }
     }
+  },
+  "focused_continuation_development": {
+    "dataset_sha256": "a66186e0d0e85d4475697ca0ebac6494925f85332cae2548c9c67da79b708fb4",
+    "receipt_sha256": "1fd53f63b79fbc890ab3068dee4702f917fc3e97d5846f517b922cb9d1df07bf",
+    "train_rows": 95,
+    "development_rows": 352,
+    "training_mix": {
+      "standalone_cantonese": 36,
+      "receipt_wording": 18,
+      "retained_workflows": 41
+    },
+    "parent_adapter_sha256": "227c4e39dd5a9e85ca24a1eb1a82cc47aff63013fb8b6c5b6f074c28e3a8ea07",
+    "parent_diagnostic_sha256": "17fadd9df6edd3bf92a29f1bcf60d833654c0272e78bac6ad24be5b5879531a9",
+    "stock": {
+      "answers": 185,
+      "first_tokens": 209,
+      "answers_lost": 0,
+      "first_tokens_lost": 0,
+      "cantonese_targets": {
+        "answers": 23,
+        "first_tokens": 21,
+        "total": 52
+      }
+    },
+    "parent": {
+      "answers": 187,
+      "first_tokens": 216,
+      "answers_lost": 0,
+      "first_tokens_lost": 0,
+      "cantonese_targets": {
+        "answers": 23,
+        "first_tokens": 21,
+        "total": 52
+      }
+    },
+    "checkpoints": [
+      {
+        "updates": 47,
+        "against_stock": {
+          "answers": 189,
+          "first_tokens": 204,
+          "answers_lost": 0,
+          "first_tokens_lost": 16,
+          "cantonese_targets": {
+            "answers": 24,
+            "first_tokens": 22,
+            "total": 52
+          }
+        },
+        "against_parent": {
+          "answers": 189,
+          "first_tokens": 204,
+          "answers_lost": 0,
+          "first_tokens_lost": 18,
+          "cantonese_targets": {
+            "answers": 24,
+            "first_tokens": 22,
+            "total": 52
+          }
+        }
+      },
+      {
+        "updates": 95,
+        "against_stock": {
+          "answers": 190,
+          "first_tokens": 222,
+          "answers_lost": 0,
+          "first_tokens_lost": 11,
+          "cantonese_targets": {
+            "answers": 25,
+            "first_tokens": 21,
+            "total": 52
+          }
+        },
+        "against_parent": {
+          "answers": 190,
+          "first_tokens": 222,
+          "answers_lost": 0,
+          "first_tokens_lost": 12,
+          "cantonese_targets": {
+            "answers": 25,
+            "first_tokens": 21,
+            "total": 52
+          }
+        }
+      }
+    ],
+    "selected": null
   }
 }
