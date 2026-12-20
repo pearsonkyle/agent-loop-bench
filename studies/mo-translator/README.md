@@ -562,3 +562,28 @@ In a separate guide replay, the earlier Gemma scope decoder and the deployed
 decoder both requested the guide on both frozen histories. This reproduced
 the successful guide choice and left the intermittent failure from the
 full workflow suite unresolved.
+
+### LFM translation and schema follow-up
+
+The [paired diagnostic](lfm-translation-schema-iq4.json) compares the
+deployed decoder with a four-layer adapter at update 309 and 0.18
+strength. The training pack used 619 preferences. The selected adapter
+preserved the stock decisions on 352 development choices. It gained two
+full-answer preferences and five first-token preferences.
+
+| Benchmark language | Deployed successes | Candidate successes | Deployed loops | Candidate loops |
+|---|---:|---:|---:|---:|
+| English | 6/12 | 6/12 | 1 | 1 |
+| Mandarin | 3/12 | 4/12 | 2 | 3 |
+
+The candidate solved two new Mandarin tracker tasks and lost a previously
+solved documentation configuration task. Its Mandarin rate-limit attempt
+made 10 retries and hit the turn cap. The deployed decoder used two
+retries on that task. English completion stayed at six, with one more
+tool call and 18 more output tokens in the candidate run. These are
+single-sample results on matched prompts and seeds.
+
+The separate translation review stayed at 26/48 on core prompts and
+rose from 17/72 to 18/72 on transfer prompts. Both arms scored zero for
+English-to-Cantonese and Mandarin-to-Cantonese on both suites. The
+candidate missed the translation and loop gates and was held from release.
