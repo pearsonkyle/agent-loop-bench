@@ -489,3 +489,41 @@ one permitted retry regressed. The Cantonese target full-answer score
 held at 7/16. The trial selected no adapter for release evaluation.
 These are teacher-forced comparisons. The [recorded development
 results](translation-transfer-iq4.json) include the category counts.
+
+### Translation scope and recovery follow-up
+
+The [matched results](scope-and-recovery-iq4.json) record model, server
+and protocol hashes for the serial runs. Each Loop Bench arm used one
+greedy attempt per task. The English controls for the Mandarin and
+Cantonese pairs ran separately.
+
+| Decoder | English paired with Cantonese | Cantonese | Cantonese loops | Cantonese tool calls | Cantonese output tokens | Cantonese elapsed seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| LFM deployed | 6/12 | 2/12 | 2 | 56 | 2453 | 15.3 |
+| Gemma deployed | 7/12 | 6/12 | 0 | 30 | 1398 | 12.4 |
+| Gemma scope follow-up | 7/12 | 6/12 | 0 | 31 | 1463 | 12.9 |
+
+On the separate English and Mandarin pair, Gemma stayed at 7/12 in
+English and improved from 8/12 to 9/12 in Mandarin. Both decoders had
+zero loops. The candidate made 65 calls against 62 for the deployed
+decoder, using 2,513 and 2,375 output tokens respectively. These paired
+runs leave the English Agent Loop Index unchanged.
+
+Gemma trained for 92 updates. On 154 held-out preference cases, preferred
+first decisions rose from 135 to 138, with all three gains on translation
+prefixes. The matched IQ4_XS candidate passed 35/48 core translation
+prompts and 36/72 transfer prompts, against 34/48 and 33/72 deployed.
+Six uncached native 32K requests took 50.208 seconds for the candidate
+and 49.044 seconds deployed. Strict passes improved from 3/6 to 4/6.
+Single-turn app and MCP workflows held at 22/24. Multi-turn workflows
+fell from 12/12 to 11/12 after the assistant skipped the guide lookup
+when the learner asked for directions. The candidate fell short of the
+release criteria.
+
+The LFM trial replaced 32 training examples while holding category
+counts fixed. On 170 held-out preferences, the final checkpoint improved
+preferred full answers from 76 to 88 and preferred first decisions from
+92 to 122. It chose the stop response in all eight confirmed-action
+cases. Four authorized fallbacks and one permitted retry regressed at
+both checkpoints. The trial ended at the preference stage without
+selecting a decoder for native evaluation.

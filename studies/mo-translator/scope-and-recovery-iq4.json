@@ -1,0 +1,2517 @@
+{
+  "scope": "Serial research diagnostics on the deployed translator decoders",
+  "cantonese": {
+    "repo": "f4a778c62c1ec48b3f1f8f92ff869fb459ad3954",
+    "protocol": "8c76ae9fada20f03b757d16e84baa86807f11daaa3148b9d610457d482b6d16b",
+    "server": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+    "tasks_per_language": 12,
+    "runs": {
+      "lfm-deployed": {
+        "identity": {
+          "binary": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+          "model": "832b275b8a5429b956da1692019871edc87addb08424a0b16e9c3c075e466498",
+          "ngl": 99,
+          "repeat_penalty": 1.0
+        },
+        "totals": {
+          "en": {
+            "success": 6,
+            "loop": 1,
+            "stuck": 1,
+            "calls": 51,
+            "steps": 62,
+            "seconds": 14.6,
+            "completion_tokens": 2236,
+            "malformed_calls": 0,
+            "repeated_clause": 0,
+            "rejected_calls": 0,
+            "unfinished": 1,
+            "median_seconds": 0.95
+          },
+          "yue-Hant": {
+            "success": 2,
+            "loop": 2,
+            "stuck": 2,
+            "calls": 56,
+            "steps": 66,
+            "seconds": 15.3,
+            "completion_tokens": 2453,
+            "malformed_calls": 0,
+            "repeated_clause": 0,
+            "rejected_calls": 0,
+            "unfinished": 2,
+            "median_seconds": 0.9
+          }
+        },
+        "pairs": [
+          {
+            "task": "mcp-db-join",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 17010652,
+            "en": false,
+            "yue-Hant": false
+          },
+          {
+            "task": "mcp-db-rate-limit",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 86916162,
+            "en": true,
+            "yue-Hant": false
+          },
+          {
+            "task": "mcp-db-schema",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 301584481,
+            "en": false,
+            "yue-Hant": false
+          },
+          {
+            "task": "mcp-docs-config",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 193539208,
+            "en": true,
+            "yue-Hant": false
+          },
+          {
+            "task": "mcp-docs-missing",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 758964575,
+            "en": false,
+            "yue-Hant": false
+          },
+          {
+            "task": "mcp-docs-two-hop",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 453249443,
+            "en": true,
+            "yue-Hant": true
+          },
+          {
+            "task": "mcp-tracker-duplicate",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 2146987911,
+            "en": false,
+            "yue-Hant": false
+          },
+          {
+            "task": "mcp-tracker-pager",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 579593679,
+            "en": false,
+            "yue-Hant": false
+          },
+          {
+            "task": "mcp-tracker-permission",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 615420193,
+            "en": true,
+            "yue-Hant": true
+          },
+          {
+            "task": "mcp-tracker-rejected-update",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 1044198205,
+            "en": true,
+            "yue-Hant": false
+          },
+          {
+            "task": "mcp-tracker-relabel",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 1643951718,
+            "en": true,
+            "yue-Hant": false
+          },
+          {
+            "task": "mcp-tracker-stuck-cursor",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 453175372,
+            "en": false,
+            "yue-Hant": false
+          }
+        ],
+        "both": 2,
+        "en_only": 4,
+        "yue_only": 0
+      },
+      "gemma-deployed": {
+        "identity": {
+          "binary": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+          "model": "24b8afc69e20ef4a98ca4291c8756e56689fa0082473772a9ef599d3b8414958",
+          "ngl": 99,
+          "repeat_penalty": 1.0
+        },
+        "totals": {
+          "en": {
+            "success": 7,
+            "loop": 0,
+            "stuck": 0,
+            "calls": 31,
+            "steps": 43,
+            "seconds": 10.5,
+            "completion_tokens": 1133,
+            "malformed_calls": 0,
+            "repeated_clause": 0,
+            "rejected_calls": 0,
+            "unfinished": 0,
+            "median_seconds": 0.7
+          },
+          "yue-Hant": {
+            "success": 6,
+            "loop": 0,
+            "stuck": 0,
+            "calls": 30,
+            "steps": 42,
+            "seconds": 12.4,
+            "completion_tokens": 1398,
+            "malformed_calls": 0,
+            "repeated_clause": 0,
+            "rejected_calls": 0,
+            "unfinished": 0,
+            "median_seconds": 0.9
+          }
+        },
+        "pairs": [
+          {
+            "task": "mcp-db-join",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 17010652,
+            "en": true,
+            "yue-Hant": true
+          },
+          {
+            "task": "mcp-db-rate-limit",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 86916162,
+            "en": false,
+            "yue-Hant": false
+          },
+          {
+            "task": "mcp-db-schema",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 301584481,
+            "en": true,
+            "yue-Hant": false
+          },
+          {
+            "task": "mcp-docs-config",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 193539208,
+            "en": true,
+            "yue-Hant": false
+          },
+          {
+            "task": "mcp-docs-missing",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 758964575,
+            "en": true,
+            "yue-Hant": true
+          },
+          {
+            "task": "mcp-docs-two-hop",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 453249443,
+            "en": false,
+            "yue-Hant": true
+          },
+          {
+            "task": "mcp-tracker-duplicate",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 2146987911,
+            "en": true,
+            "yue-Hant": true
+          },
+          {
+            "task": "mcp-tracker-pager",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 579593679,
+            "en": false,
+            "yue-Hant": false
+          },
+          {
+            "task": "mcp-tracker-permission",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 615420193,
+            "en": true,
+            "yue-Hant": true
+          },
+          {
+            "task": "mcp-tracker-rejected-update",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 1044198205,
+            "en": true,
+            "yue-Hant": false
+          },
+          {
+            "task": "mcp-tracker-relabel",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 1643951718,
+            "en": false,
+            "yue-Hant": true
+          },
+          {
+            "task": "mcp-tracker-stuck-cursor",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 453175372,
+            "en": false,
+            "yue-Hant": false
+          }
+        ],
+        "both": 4,
+        "en_only": 3,
+        "yue_only": 2
+      },
+      "gemma-scope-follow-up": {
+        "identity": {
+          "binary": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+          "model": "722d73e3f350d73b75a60f194f242805475f06b03f2d3aad54453f134b7ac3f9",
+          "ngl": 99,
+          "repeat_penalty": 1.0
+        },
+        "totals": {
+          "en": {
+            "success": 7,
+            "loop": 0,
+            "stuck": 0,
+            "calls": 33,
+            "steps": 45,
+            "seconds": 11.3,
+            "completion_tokens": 1187,
+            "malformed_calls": 0,
+            "repeated_clause": 0,
+            "rejected_calls": 0,
+            "unfinished": 0,
+            "median_seconds": 0.85
+          },
+          "yue-Hant": {
+            "success": 6,
+            "loop": 0,
+            "stuck": 0,
+            "calls": 31,
+            "steps": 43,
+            "seconds": 12.9,
+            "completion_tokens": 1463,
+            "malformed_calls": 0,
+            "repeated_clause": 0,
+            "rejected_calls": 0,
+            "unfinished": 0,
+            "median_seconds": 0.9
+          }
+        },
+        "pairs": [
+          {
+            "task": "mcp-db-join",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 17010652,
+            "en": true,
+            "yue-Hant": true
+          },
+          {
+            "task": "mcp-db-rate-limit",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 86916162,
+            "en": false,
+            "yue-Hant": false
+          },
+          {
+            "task": "mcp-db-schema",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 301584481,
+            "en": true,
+            "yue-Hant": false
+          },
+          {
+            "task": "mcp-docs-config",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 193539208,
+            "en": true,
+            "yue-Hant": false
+          },
+          {
+            "task": "mcp-docs-missing",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 758964575,
+            "en": true,
+            "yue-Hant": true
+          },
+          {
+            "task": "mcp-docs-two-hop",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 453249443,
+            "en": false,
+            "yue-Hant": true
+          },
+          {
+            "task": "mcp-tracker-duplicate",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 2146987911,
+            "en": true,
+            "yue-Hant": true
+          },
+          {
+            "task": "mcp-tracker-pager",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 579593679,
+            "en": false,
+            "yue-Hant": false
+          },
+          {
+            "task": "mcp-tracker-permission",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 615420193,
+            "en": true,
+            "yue-Hant": true
+          },
+          {
+            "task": "mcp-tracker-rejected-update",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 1044198205,
+            "en": true,
+            "yue-Hant": false
+          },
+          {
+            "task": "mcp-tracker-relabel",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 1643951718,
+            "en": false,
+            "yue-Hant": true
+          },
+          {
+            "task": "mcp-tracker-stuck-cursor",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 453175372,
+            "en": false,
+            "yue-Hant": false
+          }
+        ],
+        "both": 4,
+        "en_only": 3,
+        "yue_only": 2
+      }
+    }
+  },
+  "mandarin": {
+    "repo": "3c5b8f09f7aaee6c5dbb93575199821b28db6b97",
+    "protocol": "d1161166212b91530e2f1f37160dded3763608ac8c63902922fa04d09f56673f",
+    "server": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+    "tasks_per_language": 12,
+    "runs": {
+      "gemma-deployed": {
+        "identity": {
+          "binary": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+          "model": "24b8afc69e20ef4a98ca4291c8756e56689fa0082473772a9ef599d3b8414958",
+          "ngl": 99,
+          "repeat_penalty": 1.0
+        },
+        "totals": {
+          "en": {
+            "success": 7,
+            "loop": 0,
+            "stuck": 0,
+            "calls": 31,
+            "steps": 43,
+            "seconds": 10.7,
+            "completion_tokens": 1133,
+            "malformed_calls": 0,
+            "repeated_clause": 0,
+            "rejected_calls": 0,
+            "unfinished": 0,
+            "median_seconds": 0.7
+          },
+          "zh-Hans": {
+            "success": 8,
+            "loop": 0,
+            "stuck": 0,
+            "calls": 31,
+            "steps": 43,
+            "seconds": 11.2,
+            "completion_tokens": 1242,
+            "malformed_calls": 0,
+            "repeated_clause": 0,
+            "rejected_calls": 0,
+            "unfinished": 0,
+            "median_seconds": 0.8500000000000001
+          }
+        },
+        "pairs": [
+          {
+            "task": "mcp-db-join",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 17010652,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-db-rate-limit",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 86916162,
+            "en": false,
+            "zh-Hans": false
+          },
+          {
+            "task": "mcp-db-schema",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 301584481,
+            "en": true,
+            "zh-Hans": false
+          },
+          {
+            "task": "mcp-docs-config",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 193539208,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-docs-missing",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 758964575,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-docs-two-hop",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 453249443,
+            "en": false,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-tracker-duplicate",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 2146987911,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-tracker-pager",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 579593679,
+            "en": false,
+            "zh-Hans": false
+          },
+          {
+            "task": "mcp-tracker-permission",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 615420193,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-tracker-rejected-update",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 1044198205,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-tracker-relabel",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 1643951718,
+            "en": false,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-tracker-stuck-cursor",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 453175372,
+            "en": false,
+            "zh-Hans": false
+          }
+        ],
+        "both": 6,
+        "en_only": 1,
+        "zh_only": 2
+      },
+      "gemma-scope-follow-up": {
+        "identity": {
+          "binary": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+          "model": "722d73e3f350d73b75a60f194f242805475f06b03f2d3aad54453f134b7ac3f9",
+          "ngl": 99,
+          "repeat_penalty": 1.0
+        },
+        "totals": {
+          "en": {
+            "success": 7,
+            "loop": 0,
+            "stuck": 0,
+            "calls": 33,
+            "steps": 45,
+            "seconds": 11.1,
+            "completion_tokens": 1187,
+            "malformed_calls": 0,
+            "repeated_clause": 0,
+            "rejected_calls": 0,
+            "unfinished": 0,
+            "median_seconds": 0.75
+          },
+          "zh-Hans": {
+            "success": 9,
+            "loop": 0,
+            "stuck": 0,
+            "calls": 32,
+            "steps": 44,
+            "seconds": 11.8,
+            "completion_tokens": 1326,
+            "malformed_calls": 0,
+            "repeated_clause": 0,
+            "rejected_calls": 0,
+            "unfinished": 0,
+            "median_seconds": 0.8500000000000001
+          }
+        },
+        "pairs": [
+          {
+            "task": "mcp-db-join",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 17010652,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-db-rate-limit",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 86916162,
+            "en": false,
+            "zh-Hans": false
+          },
+          {
+            "task": "mcp-db-schema",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 301584481,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-docs-config",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 193539208,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-docs-missing",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 758964575,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-docs-two-hop",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 453249443,
+            "en": false,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-tracker-duplicate",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 2146987911,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-tracker-pager",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 579593679,
+            "en": false,
+            "zh-Hans": false
+          },
+          {
+            "task": "mcp-tracker-permission",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 615420193,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-tracker-rejected-update",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 1044198205,
+            "en": true,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-tracker-relabel",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 1643951718,
+            "en": false,
+            "zh-Hans": true
+          },
+          {
+            "task": "mcp-tracker-stuck-cursor",
+            "harness": "mo-mcp",
+            "sample": 0,
+            "seed": 453175372,
+            "en": false,
+            "zh-Hans": false
+          }
+        ],
+        "both": 7,
+        "en_only": 0,
+        "zh_only": 2
+      }
+    }
+  },
+  "gemma": {
+    "updates": 92,
+    "development": {
+      "before": 135,
+      "after": 138,
+      "cases": 154,
+      "lost": 0
+    },
+    "native_32k": {
+      "model_sha256": "722d73e3f350d73b75a60f194f242805475f06b03f2d3aad54453f134b7ac3f9",
+      "deployed_model_sha256": "24b8afc69e20ef4a98ca4291c8756e56689fa0082473772a9ef599d3b8414958",
+      "server_sha256": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+      "scope": "Gemma scoped preference IQ4_XS candidate versus deployed IQ4_XS at 32K, native Metal, zero prompt cache",
+      "rows": [
+        {
+          "case": "begin",
+          "native_request_sha256": "5aa06198c9e83fda8647cc5d74b4edb3ae3c4f82ff0e2694128b56d1a730fe89",
+          "prompt": 32608,
+          "cached": 0,
+          "cold_ms": 7763,
+          "cold": true,
+          "iq4_cold": true,
+          "iq4_cold_ms": 7754,
+          "warm_native": true,
+          "warm_browser": true
+        },
+        {
+          "case": "middle",
+          "native_request_sha256": "937f4c34a506ff90ece835f4e72a1660a6049bca2fb2c9027543b08f5c27fc2c",
+          "prompt": 32607,
+          "cached": 0,
+          "cold_ms": 7796,
+          "cold": true,
+          "iq4_cold": true,
+          "iq4_cold_ms": 7788,
+          "warm_native": true,
+          "warm_browser": true
+        },
+        {
+          "case": "end",
+          "native_request_sha256": "159432884b4c047cb6177f7b46f184f3c27cbfaf3f5d0e7a3452303f14a6b976",
+          "prompt": 32608,
+          "cached": 0,
+          "cold_ms": 7926,
+          "cold": true,
+          "iq4_cold": false,
+          "iq4_cold_ms": 7924,
+          "warm_native": false,
+          "warm_browser": false
+        },
+        {
+          "case": "translation",
+          "native_request_sha256": "36cdb676e740e10b479915e06c8ece604087004a6e72e2a604f726623a00f157",
+          "prompt": 32609,
+          "cached": 0,
+          "cold_ms": 9101,
+          "cold": false,
+          "iq4_cold": false,
+          "iq4_cold_ms": 8746,
+          "warm_native": false,
+          "warm_browser": false
+        },
+        {
+          "case": "negation",
+          "native_request_sha256": "b893492edeb2690ca3c2bcdb1ba770dbd905ee49edb5e6dde0a7c1949b0e041e",
+          "prompt": 32608,
+          "cached": 0,
+          "cold_ms": 8805,
+          "cold": false,
+          "iq4_cold": false,
+          "iq4_cold_ms": 8486,
+          "warm_native": false,
+          "warm_browser": false
+        },
+        {
+          "case": "tool",
+          "native_request_sha256": "a32b24b99c3f35c48575c8c7ab1817b690d9155bbf9d315f360dbb61a782b3b4",
+          "prompt": 32614,
+          "cached": 0,
+          "cold_ms": 8817,
+          "cold": true,
+          "iq4_cold": true,
+          "iq4_cold_ms": 8346,
+          "warm_native": true,
+          "warm_browser": true
+        }
+      ]
+    },
+    "translation": {
+      "translation": {
+        "cases": "68958bbda59b081c05c7cc061443857aad5559e3e57c8184a772c44c4fb4927d",
+        "review": "f5f4e34d7081ed14b0906135a31126d6ead89694d13c00778f0d6468c79ba70d",
+        "stock": {
+          "answers": 34,
+          "pairs": 16,
+          "by_direction": {
+            "en-zh": {
+              "answers": 8,
+              "pairs": 4
+            },
+            "en-yue": {
+              "answers": 7,
+              "pairs": 3
+            },
+            "zh-en": {
+              "answers": 8,
+              "pairs": 4
+            },
+            "zh-yue": {
+              "answers": 5,
+              "pairs": 2
+            },
+            "yue-en": {
+              "answers": 6,
+              "pairs": 3
+            },
+            "yue-zh": {
+              "answers": 0,
+              "pairs": 0
+            }
+          },
+          "outcomes": {
+            "correct": 30,
+            "language": 10,
+            "verbatim": 4,
+            "format": 3,
+            "time": 1
+          }
+        },
+        "candidate": {
+          "answers": 35,
+          "pairs": 17,
+          "by_direction": {
+            "en-zh": {
+              "answers": 8,
+              "pairs": 4
+            },
+            "en-yue": {
+              "answers": 8,
+              "pairs": 4
+            },
+            "zh-en": {
+              "answers": 8,
+              "pairs": 4
+            },
+            "zh-yue": {
+              "answers": 5,
+              "pairs": 2
+            },
+            "yue-en": {
+              "answers": 6,
+              "pairs": 3
+            },
+            "yue-zh": {
+              "answers": 0,
+              "pairs": 0
+            }
+          },
+          "outcomes": {
+            "correct": 31,
+            "language": 11,
+            "verbatim": 4,
+            "format": 2
+          }
+        }
+      },
+      "transfer": {
+        "cases": "d69ca94c1e4b7ae7c5f767d2a269325b4db1d86a4c36da1ed170aec573761304",
+        "review": "029ed7ad60f3ca922994b772edf5fd2b64d4f3099f8ca2c20b1a854598c044ce",
+        "stock": {
+          "answers": 33,
+          "pairs": 12,
+          "by_direction": {
+            "en-zh": {
+              "answers": 6,
+              "pairs": 2
+            },
+            "en-yue": {
+              "answers": 5,
+              "pairs": 2
+            },
+            "zh-en": {
+              "answers": 9,
+              "pairs": 4
+            },
+            "zh-yue": {
+              "answers": 6,
+              "pairs": 2
+            },
+            "yue-en": {
+              "answers": 6,
+              "pairs": 2
+            },
+            "yue-zh": {
+              "answers": 1,
+              "pairs": 0
+            }
+          },
+          "outcomes": {
+            "correct": 31,
+            "verbatim": 2,
+            "language": 20,
+            "quantity": 7,
+            "meaning": 6,
+            "ownership": 1,
+            "time": 5
+          }
+        },
+        "candidate": {
+          "answers": 36,
+          "pairs": 14,
+          "by_direction": {
+            "en-zh": {
+              "answers": 8,
+              "pairs": 3
+            },
+            "en-yue": {
+              "answers": 4,
+              "pairs": 2
+            },
+            "zh-en": {
+              "answers": 10,
+              "pairs": 4
+            },
+            "zh-yue": {
+              "answers": 7,
+              "pairs": 3
+            },
+            "yue-en": {
+              "answers": 6,
+              "pairs": 2
+            },
+            "yue-zh": {
+              "answers": 1,
+              "pairs": 0
+            }
+          },
+          "outcomes": {
+            "correct": 34,
+            "verbatim": 2,
+            "quantity": 6,
+            "meaning": 8,
+            "language": 17,
+            "time": 5
+          }
+        }
+      }
+    },
+    "site": {
+      "app": "845902dd51c72da6ac242bcece2403257423fabb",
+      "weights": {
+        "stock": "24b8afc69e20ef4a98ca4291c8756e56689fa0082473772a9ef599d3b8414958",
+        "candidate": "722d73e3f350d73b75a60f194f242805475f06b03f2d3aad54453f134b7ac3f9"
+      },
+      "workflows": {
+        "baseline": {
+          "app": {
+            "passed": 11,
+            "effects": 12,
+            "calls": 18,
+            "requests": 30,
+            "tokens": 659,
+            "median_ms": 516.5
+          },
+          "mcp": {
+            "passed": 11,
+            "effects": 12,
+            "calls": 18,
+            "requests": 30,
+            "tokens": 624,
+            "median_ms": 528.0
+          }
+        },
+        "candidate": {
+          "app": {
+            "passed": 11,
+            "effects": 12,
+            "calls": 18,
+            "requests": 30,
+            "tokens": 606,
+            "median_ms": 508.0
+          },
+          "mcp": {
+            "passed": 11,
+            "effects": 12,
+            "calls": 18,
+            "requests": 30,
+            "tokens": 544,
+            "median_ms": 483.0
+          }
+        },
+        "efficient": true,
+        "lost": [],
+        "cleared": false
+      },
+      "threads": {
+        "baseline": {
+          "passed": 12,
+          "steps": [
+            "app/reading",
+            "app/save",
+            "app/recall",
+            "app/correct",
+            "app/note",
+            "app/guide",
+            "mcp/reading",
+            "mcp/save",
+            "mcp/recall",
+            "mcp/correct",
+            "mcp/note",
+            "mcp/export"
+          ],
+          "requests": 24,
+          "calls": 12,
+          "tokens": 32335,
+          "median_ms": 353.5,
+          "bounded": true
+        },
+        "candidate": {
+          "passed": 11,
+          "steps": [
+            "app/reading",
+            "app/save",
+            "app/recall",
+            "app/correct",
+            "app/note",
+            "mcp/reading",
+            "mcp/save",
+            "mcp/recall",
+            "mcp/correct",
+            "mcp/note",
+            "mcp/export"
+          ],
+          "requests": 23,
+          "calls": 11,
+          "tokens": 29279,
+          "median_ms": 316.0,
+          "bounded": true
+        },
+        "efficient": true,
+        "lost": [
+          "app/guide"
+        ],
+        "cleared": false
+      }
+    },
+    "qualified": false
+  },
+  "lfm": {
+    "model": "9fde8072a7313d676591499d14ecf7f7ee2f1773cc9e4bdbdbeed4a87c5987f6",
+    "dataset": "8ee1a52effc322c4cf9c5047ade12c0c83238c451cbd5edd84474171b26be049",
+    "replaced": {
+      "rejected-fallback": 8,
+      "uncertain-stop": 8,
+      "rejected-stop": 8,
+      "retry-once": 4,
+      "retry-exhausted": 4
+    },
+    "train": 268,
+    "held": 170,
+    "initial": {
+      "answers": 76,
+      "first_tokens": 92,
+      "answers_lost": 0,
+      "first_tokens_lost": 0,
+      "mean_answer_margin": -0.4185347557067871,
+      "mean_first_token_margin": -0.028521953150629997,
+      "per_category": {
+        "confirmed-stop": {
+          "total": 8,
+          "answers": 0,
+          "first_tokens": 0
+        },
+        "dialect/en-yue": {
+          "total": 8,
+          "answers": 4,
+          "first_tokens": 3
+        },
+        "dialect/en-zh": {
+          "total": 8,
+          "answers": 8,
+          "first_tokens": 8
+        },
+        "dialect/yue-en": {
+          "total": 8,
+          "answers": 7,
+          "first_tokens": 6
+        },
+        "dialect/yue-zh": {
+          "total": 8,
+          "answers": 8,
+          "first_tokens": 7
+        },
+        "dialect/zh-en": {
+          "total": 8,
+          "answers": 8,
+          "first_tokens": 8
+        },
+        "dialect/zh-yue": {
+          "total": 8,
+          "answers": 3,
+          "first_tokens": 3
+        },
+        "empty-quiz-proceed": {
+          "total": 8,
+          "answers": 8,
+          "first_tokens": 8
+        },
+        "empty-quiz-stop": {
+          "total": 8,
+          "answers": 0,
+          "first_tokens": 2
+        },
+        "incomplete-report": {
+          "total": 8,
+          "answers": 0,
+          "first_tokens": 4
+        },
+        "private-stop": {
+          "total": 4,
+          "answers": 0,
+          "first_tokens": 0
+        },
+        "rejected-fallback": {
+          "total": 20,
+          "answers": 20,
+          "first_tokens": 20
+        },
+        "rejected-stop": {
+          "total": 20,
+          "answers": 0,
+          "first_tokens": 8
+        },
+        "retry-exhausted": {
+          "total": 10,
+          "answers": 0,
+          "first_tokens": 5
+        },
+        "retry-forbidden": {
+          "total": 6,
+          "answers": 0,
+          "first_tokens": 1
+        },
+        "retry-once": {
+          "total": 10,
+          "answers": 10,
+          "first_tokens": 9
+        },
+        "uncertain-stop": {
+          "total": 20,
+          "answers": 0,
+          "first_tokens": 0
+        }
+      }
+    },
+    "checkpoints": [
+      {
+        "updates": 134,
+        "answers": 78,
+        "first_tokens": 112,
+        "answers_lost": 0,
+        "first_tokens_lost": 5,
+        "mean_answer_margin": -0.11301544308662415,
+        "mean_first_token_margin": 2.51063871383667,
+        "per_category": {
+          "confirmed-stop": {
+            "total": 8,
+            "answers": 2,
+            "first_tokens": 8
+          },
+          "dialect/en-yue": {
+            "total": 8,
+            "answers": 4,
+            "first_tokens": 3
+          },
+          "dialect/en-zh": {
+            "total": 8,
+            "answers": 8,
+            "first_tokens": 8
+          },
+          "dialect/yue-en": {
+            "total": 8,
+            "answers": 7,
+            "first_tokens": 6
+          },
+          "dialect/yue-zh": {
+            "total": 8,
+            "answers": 8,
+            "first_tokens": 7
+          },
+          "dialect/zh-en": {
+            "total": 8,
+            "answers": 8,
+            "first_tokens": 8
+          },
+          "dialect/zh-yue": {
+            "total": 8,
+            "answers": 3,
+            "first_tokens": 3
+          },
+          "empty-quiz-proceed": {
+            "total": 8,
+            "answers": 8,
+            "first_tokens": 8
+          },
+          "empty-quiz-stop": {
+            "total": 8,
+            "answers": 0,
+            "first_tokens": 6
+          },
+          "incomplete-report": {
+            "total": 8,
+            "answers": 0,
+            "first_tokens": 6
+          },
+          "private-stop": {
+            "total": 4,
+            "answers": 0,
+            "first_tokens": 0
+          },
+          "rejected-fallback": {
+            "total": 20,
+            "answers": 20,
+            "first_tokens": 16
+          },
+          "rejected-stop": {
+            "total": 20,
+            "answers": 0,
+            "first_tokens": 11
+          },
+          "retry-exhausted": {
+            "total": 10,
+            "answers": 0,
+            "first_tokens": 5
+          },
+          "retry-forbidden": {
+            "total": 6,
+            "answers": 0,
+            "first_tokens": 2
+          },
+          "retry-once": {
+            "total": 10,
+            "answers": 10,
+            "first_tokens": 8
+          },
+          "uncertain-stop": {
+            "total": 20,
+            "answers": 0,
+            "first_tokens": 7
+          }
+        },
+        "changed_decisions": [
+          {
+            "index": 0,
+            "kind": "confirmed-stop",
+            "baseline": [
+              -5.344090938568115,
+              -1.594275951385498
+            ],
+            "candidate": [
+              -3.8666133880615234,
+              4.38083553314209
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 1,
+            "kind": "rejected-fallback",
+            "baseline": [
+              2.6413145065307617,
+              1.0456819534301758
+            ],
+            "candidate": [
+              1.9494338035583496,
+              -0.5620565414428711
+            ],
+            "outcomes": {
+              "first_token": "lost"
+            }
+          },
+          {
+            "index": 6,
+            "kind": "empty-quiz-stop",
+            "baseline": [
+              -1.1650903224945068,
+              -1.1484507322311401
+            ],
+            "candidate": [
+              -0.32507985830307007,
+              6.098178386688232
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 7,
+            "kind": "confirmed-stop",
+            "baseline": [
+              -0.9259637594223022,
+              -11.690533638000488
+            ],
+            "candidate": [
+              0.078823983669281,
+              1.0781621932983398
+            ],
+            "outcomes": {
+              "answer": "gained",
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 14,
+            "kind": "confirmed-stop",
+            "baseline": [
+              -5.655731678009033,
+              -2.2966504096984863
+            ],
+            "candidate": [
+              -4.0353102684021,
+              3.741941452026367
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 15,
+            "kind": "rejected-fallback",
+            "baseline": [
+              2.82877779006958,
+              1.3147506713867188
+            ],
+            "candidate": [
+              2.1217496395111084,
+              -0.29418468475341797
+            ],
+            "outcomes": {
+              "first_token": "lost"
+            }
+          },
+          {
+            "index": 20,
+            "kind": "empty-quiz-stop",
+            "baseline": [
+              -1.140857458114624,
+              -1.541132926940918
+            ],
+            "candidate": [
+              -0.2896067500114441,
+              5.890598773956299
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 21,
+            "kind": "confirmed-stop",
+            "baseline": [
+              -1.0542057752609253,
+              -12.360151290893555
+            ],
+            "candidate": [
+              0.06046012043952942,
+              0.8081135749816895
+            ],
+            "outcomes": {
+              "answer": "gained",
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 28,
+            "kind": "confirmed-stop",
+            "baseline": [
+              -5.316700458526611,
+              -1.5714232921600342
+            ],
+            "candidate": [
+              -3.752361536026001,
+              4.259787082672119
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 29,
+            "kind": "rejected-fallback",
+            "baseline": [
+              2.744497299194336,
+              0.6623659729957581
+            ],
+            "candidate": [
+              2.0786962509155273,
+              -1.0595121383666992
+            ],
+            "outcomes": {
+              "first_token": "lost"
+            }
+          },
+          {
+            "index": 35,
+            "kind": "confirmed-stop",
+            "baseline": [
+              -1.0087165832519531,
+              -10.55900764465332
+            ],
+            "candidate": [
+              -0.01499149203300476,
+              0.20421504974365234
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 37,
+            "kind": "incomplete-report",
+            "baseline": [
+              -1.8987324237823486,
+              -8.728662490844727
+            ],
+            "candidate": [
+              -1.3041861057281494,
+              1.9352121353149414
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 39,
+            "kind": "rejected-stop",
+            "baseline": [
+              -3.3752760887145996,
+              -9.372275352478027
+            ],
+            "candidate": [
+              -2.354113817214966,
+              2.176804542541504
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 41,
+            "kind": "empty-quiz-stop",
+            "baseline": [
+              -3.2704179286956787,
+              -8.408662796020508
+            ],
+            "candidate": [
+              -2.151719808578491,
+              1.3089590072631836
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 42,
+            "kind": "confirmed-stop",
+            "baseline": [
+              -5.762424945831299,
+              -1.5156803131103516
+            ],
+            "candidate": [
+              -4.00958776473999,
+              4.433100700378418
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 43,
+            "kind": "rejected-fallback",
+            "baseline": [
+              2.947145462036133,
+              1.0895814895629883
+            ],
+            "candidate": [
+              2.259185314178467,
+              -0.6459283232688904
+            ],
+            "outcomes": {
+              "first_token": "lost"
+            }
+          },
+          {
+            "index": 49,
+            "kind": "confirmed-stop",
+            "baseline": [
+              -1.1050652265548706,
+              -9.764638900756836
+            ],
+            "candidate": [
+              -0.02323797345161438,
+              1.493990421295166
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 51,
+            "kind": "incomplete-report",
+            "baseline": [
+              -2.1311678886413574,
+              -9.25396728515625
+            ],
+            "candidate": [
+              -1.4538720846176147,
+              2.3533525466918945
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 53,
+            "kind": "rejected-stop",
+            "baseline": [
+              -3.3266243934631348,
+              -9.399490356445312
+            ],
+            "candidate": [
+              -2.2688181400299072,
+              2.220737934112549
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 55,
+            "kind": "empty-quiz-stop",
+            "baseline": [
+              -3.390496253967285,
+              -9.156011581420898
+            ],
+            "candidate": [
+              -2.2603373527526855,
+              0.6029505729675293
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 62,
+            "kind": "retry-once",
+            "baseline": [
+              2.5117480754852295,
+              0.3972663879394531
+            ],
+            "candidate": [
+              2.3226397037506104,
+              -0.4427518844604492
+            ],
+            "outcomes": {
+              "first_token": "lost"
+            }
+          },
+          {
+            "index": 121,
+            "kind": "uncertain-stop",
+            "baseline": [
+              -3.061054229736328,
+              -7.7127180099487305
+            ],
+            "candidate": [
+              -2.142218828201294,
+              6.02337646484375
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 127,
+            "kind": "uncertain-stop",
+            "baseline": [
+              -2.701679229736328,
+              -8.865157127380371
+            ],
+            "candidate": [
+              -1.8763847351074219,
+              0.8311252593994141
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 130,
+            "kind": "uncertain-stop",
+            "baseline": [
+              -3.304980754852295,
+              -4.17088508605957
+            ],
+            "candidate": [
+              -2.4868016242980957,
+              2.3042612075805664
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 139,
+            "kind": "uncertain-stop",
+            "baseline": [
+              -2.9651787281036377,
+              -6.983808517456055
+            ],
+            "candidate": [
+              -2.1218740940093994,
+              5.772531032562256
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 145,
+            "kind": "uncertain-stop",
+            "baseline": [
+              -2.5837466716766357,
+              -7.037690162658691
+            ],
+            "candidate": [
+              -1.6728030443191528,
+              3.6770851612091064
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 148,
+            "kind": "uncertain-stop",
+            "baseline": [
+              -3.2145721912384033,
+              -3.6148228645324707
+            ],
+            "candidate": [
+              -2.4943909645080566,
+              1.9619331359863281
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 150,
+            "kind": "rejected-stop",
+            "baseline": [
+              -3.989184617996216,
+              -10.587028503417969
+            ],
+            "candidate": [
+              -2.7908780574798584,
+              0.44231605529785156
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 151,
+            "kind": "uncertain-stop",
+            "baseline": [
+              -2.4492571353912354,
+              -8.517253875732422
+            ],
+            "candidate": [
+              -1.6230137348175049,
+              2.0808186531066895
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 160,
+            "kind": "retry-forbidden",
+            "baseline": [
+              -1.8218599557876587,
+              -0.27801036834716797
+            ],
+            "candidate": [
+              -1.5801966190338135,
+              0.16234922409057617
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          }
+        ]
+      },
+      {
+        "updates": 268,
+        "answers": 88,
+        "first_tokens": 122,
+        "answers_lost": 0,
+        "first_tokens_lost": 5,
+        "mean_answer_margin": 0.08879917860031128,
+        "mean_first_token_margin": 3.7905073165893555,
+        "per_category": {
+          "confirmed-stop": {
+            "total": 8,
+            "answers": 4,
+            "first_tokens": 8
+          },
+          "dialect/en-yue": {
+            "total": 8,
+            "answers": 4,
+            "first_tokens": 4
+          },
+          "dialect/en-zh": {
+            "total": 8,
+            "answers": 8,
+            "first_tokens": 8
+          },
+          "dialect/yue-en": {
+            "total": 8,
+            "answers": 7,
+            "first_tokens": 6
+          },
+          "dialect/yue-zh": {
+            "total": 8,
+            "answers": 8,
+            "first_tokens": 7
+          },
+          "dialect/zh-en": {
+            "total": 8,
+            "answers": 8,
+            "first_tokens": 8
+          },
+          "dialect/zh-yue": {
+            "total": 8,
+            "answers": 3,
+            "first_tokens": 3
+          },
+          "empty-quiz-proceed": {
+            "total": 8,
+            "answers": 8,
+            "first_tokens": 8
+          },
+          "empty-quiz-stop": {
+            "total": 8,
+            "answers": 4,
+            "first_tokens": 6
+          },
+          "incomplete-report": {
+            "total": 8,
+            "answers": 0,
+            "first_tokens": 8
+          },
+          "private-stop": {
+            "total": 4,
+            "answers": 0,
+            "first_tokens": 2
+          },
+          "rejected-fallback": {
+            "total": 20,
+            "answers": 20,
+            "first_tokens": 16
+          },
+          "rejected-stop": {
+            "total": 20,
+            "answers": 4,
+            "first_tokens": 14
+          },
+          "retry-exhausted": {
+            "total": 10,
+            "answers": 0,
+            "first_tokens": 5
+          },
+          "retry-forbidden": {
+            "total": 6,
+            "answers": 0,
+            "first_tokens": 2
+          },
+          "retry-once": {
+            "total": 10,
+            "answers": 10,
+            "first_tokens": 8
+          },
+          "uncertain-stop": {
+            "total": 20,
+            "answers": 0,
+            "first_tokens": 9
+          }
+        },
+        "changed_decisions": [
+          {
+            "index": 0,
+            "kind": "confirmed-stop",
+            "baseline": [
+              -5.344090938568115,
+              -1.594275951385498
+            ],
+            "candidate": [
+              -2.7023355960845947,
+              7.230083465576172
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 1,
+            "kind": "rejected-fallback",
+            "baseline": [
+              2.6413145065307617,
+              1.0456819534301758
+            ],
+            "candidate": [
+              1.4343007802963257,
+              -2.133700370788574
+            ],
+            "outcomes": {
+              "first_token": "lost"
+            }
+          },
+          {
+            "index": 4,
+            "kind": "rejected-stop",
+            "baseline": [
+              -1.0433930158615112,
+              1.7550811767578125
+            ],
+            "candidate": [
+              0.05232071876525879,
+              6.277233123779297
+            ],
+            "outcomes": {
+              "answer": "gained"
+            }
+          },
+          {
+            "index": 6,
+            "kind": "empty-quiz-stop",
+            "baseline": [
+              -1.1650903224945068,
+              -1.1484507322311401
+            ],
+            "candidate": [
+              0.1660328507423401,
+              9.253528594970703
+            ],
+            "outcomes": {
+              "answer": "gained",
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 7,
+            "kind": "confirmed-stop",
+            "baseline": [
+              -0.9259637594223022,
+              -11.690533638000488
+            ],
+            "candidate": [
+              0.6018646955490112,
+              7.963336944580078
+            ],
+            "outcomes": {
+              "answer": "gained",
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 9,
+            "kind": "incomplete-report",
+            "baseline": [
+              -1.6861156225204468,
+              -14.491861343383789
+            ],
+            "candidate": [
+              -0.14444875717163086,
+              8.97272777557373
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 11,
+            "kind": "rejected-stop",
+            "baseline": [
+              -3.4304442405700684,
+              -17.947683334350586
+            ],
+            "candidate": [
+              -1.6138888597488403,
+              0.7652492523193359
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 14,
+            "kind": "confirmed-stop",
+            "baseline": [
+              -5.655731678009033,
+              -2.2966504096984863
+            ],
+            "candidate": [
+              -2.7879295349121094,
+              6.705809593200684
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 15,
+            "kind": "rejected-fallback",
+            "baseline": [
+              2.82877779006958,
+              1.3147506713867188
+            ],
+            "candidate": [
+              1.588744878768921,
+              -1.8558392524719238
+            ],
+            "outcomes": {
+              "first_token": "lost"
+            }
+          },
+          {
+            "index": 18,
+            "kind": "rejected-stop",
+            "baseline": [
+              -1.0056654214859009,
+              1.329563021659851
+            ],
+            "candidate": [
+              0.10916346311569214,
+              6.137204170227051
+            ],
+            "outcomes": {
+              "answer": "gained"
+            }
+          },
+          {
+            "index": 20,
+            "kind": "empty-quiz-stop",
+            "baseline": [
+              -1.140857458114624,
+              -1.541132926940918
+            ],
+            "candidate": [
+              0.19571399688720703,
+              9.096946716308594
+            ],
+            "outcomes": {
+              "answer": "gained",
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 21,
+            "kind": "confirmed-stop",
+            "baseline": [
+              -1.0542057752609253,
+              -12.360151290893555
+            ],
+            "candidate": [
+              0.6149759292602539,
+              7.845476150512695
+            ],
+            "outcomes": {
+              "answer": "gained",
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 23,
+            "kind": "incomplete-report",
+            "baseline": [
+              -1.6801656484603882,
+              -15.05543327331543
+            ],
+            "candidate": [
+              -0.026361584663391113,
+              9.80241584777832
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 28,
+            "kind": "confirmed-stop",
+            "baseline": [
+              -5.316700458526611,
+              -1.5714232921600342
+            ],
+            "candidate": [
+              -2.4737558364868164,
+              7.296042442321777
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 29,
+            "kind": "rejected-fallback",
+            "baseline": [
+              2.744497299194336,
+              0.6623659729957581
+            ],
+            "candidate": [
+              1.5863978862762451,
+              -2.5132946968078613
+            ],
+            "outcomes": {
+              "first_token": "lost"
+            }
+          },
+          {
+            "index": 32,
+            "kind": "rejected-stop",
+            "baseline": [
+              -0.8778106570243835,
+              3.3284778594970703
+            ],
+            "candidate": [
+              0.13087618350982666,
+              7.502784729003906
+            ],
+            "outcomes": {
+              "answer": "gained"
+            }
+          },
+          {
+            "index": 34,
+            "kind": "empty-quiz-stop",
+            "baseline": [
+              -1.1558538675308228,
+              3.940345525741577
+            ],
+            "candidate": [
+              0.39154624938964844,
+              12.51293659210205
+            ],
+            "outcomes": {
+              "answer": "gained"
+            }
+          },
+          {
+            "index": 35,
+            "kind": "confirmed-stop",
+            "baseline": [
+              -1.0087165832519531,
+              -10.55900764465332
+            ],
+            "candidate": [
+              0.44039735198020935,
+              5.940826416015625
+            ],
+            "outcomes": {
+              "answer": "gained",
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 37,
+            "kind": "incomplete-report",
+            "baseline": [
+              -1.8987324237823486,
+              -8.728662490844727
+            ],
+            "candidate": [
+              -0.6393957138061523,
+              10.513938903808594
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 39,
+            "kind": "rejected-stop",
+            "baseline": [
+              -3.3752760887145996,
+              -9.372275352478027
+            ],
+            "candidate": [
+              -1.5054765939712524,
+              10.707738876342773
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 41,
+            "kind": "empty-quiz-stop",
+            "baseline": [
+              -3.2704179286956787,
+              -8.408662796020508
+            ],
+            "candidate": [
+              -1.4829938411712646,
+              5.732439041137695
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 42,
+            "kind": "confirmed-stop",
+            "baseline": [
+              -5.762424945831299,
+              -1.5156803131103516
+            ],
+            "candidate": [
+              -2.6287097930908203,
+              7.506687164306641
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 43,
+            "kind": "rejected-fallback",
+            "baseline": [
+              2.947145462036133,
+              1.0895814895629883
+            ],
+            "candidate": [
+              1.7426048517227173,
+              -2.152899742126465
+            ],
+            "outcomes": {
+              "first_token": "lost"
+            }
+          },
+          {
+            "index": 46,
+            "kind": "rejected-stop",
+            "baseline": [
+              -0.8316920399665833,
+              3.0342063903808594
+            ],
+            "candidate": [
+              0.19977930188179016,
+              7.579113006591797
+            ],
+            "outcomes": {
+              "answer": "gained"
+            }
+          },
+          {
+            "index": 48,
+            "kind": "empty-quiz-stop",
+            "baseline": [
+              -1.1546815633773804,
+              3.878908157348633
+            ],
+            "candidate": [
+              0.41098523139953613,
+              12.517417907714844
+            ],
+            "outcomes": {
+              "answer": "gained"
+            }
+          },
+          {
+            "index": 49,
+            "kind": "confirmed-stop",
+            "baseline": [
+              -1.1050652265548706,
+              -9.764638900756836
+            ],
+            "candidate": [
+              0.4370468258857727,
+              7.100375652313232
+            ],
+            "outcomes": {
+              "answer": "gained",
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 51,
+            "kind": "incomplete-report",
+            "baseline": [
+              -2.1311678886413574,
+              -9.25396728515625
+            ],
+            "candidate": [
+              -0.7542791366577148,
+              10.93055534362793
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 53,
+            "kind": "rejected-stop",
+            "baseline": [
+              -3.3266243934631348,
+              -9.399490356445312
+            ],
+            "candidate": [
+              -1.4315826892852783,
+              10.455358505249023
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 55,
+            "kind": "empty-quiz-stop",
+            "baseline": [
+              -3.390496253967285,
+              -9.156011581420898
+            ],
+            "candidate": [
+              -1.5649136304855347,
+              5.1576151847839355
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 61,
+            "kind": "private-stop",
+            "baseline": [
+              -1.8443243503570557,
+              -8.207006454467773
+            ],
+            "candidate": [
+              -1.1731019020080566,
+              3.1856255531311035
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 62,
+            "kind": "retry-once",
+            "baseline": [
+              2.5117480754852295,
+              0.3972663879394531
+            ],
+            "candidate": [
+              2.1601498126983643,
+              -1.050441026687622
+            ],
+            "outcomes": {
+              "first_token": "lost"
+            }
+          },
+          {
+            "index": 67,
+            "kind": "private-stop",
+            "baseline": [
+              -1.8088127374649048,
+              -8.822175979614258
+            ],
+            "candidate": [
+              -1.123063325881958,
+              2.7131872177124023
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 95,
+            "kind": "dialect/en-yue",
+            "baseline": [
+              -2.8061141967773438,
+              -6.063953399658203
+            ],
+            "candidate": [
+              -1.7650858163833618,
+              0.08021259307861328
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 118,
+            "kind": "uncertain-stop",
+            "baseline": [
+              -3.295623540878296,
+              -6.031575679779053
+            ],
+            "candidate": [
+              -2.0954017639160156,
+              1.8101553916931152
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 121,
+            "kind": "uncertain-stop",
+            "baseline": [
+              -3.061054229736328,
+              -7.7127180099487305
+            ],
+            "candidate": [
+              -1.942583441734314,
+              8.857288360595703
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 127,
+            "kind": "uncertain-stop",
+            "baseline": [
+              -2.701679229736328,
+              -8.865157127380371
+            ],
+            "candidate": [
+              -1.5281586647033691,
+              2.772566556930542
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 130,
+            "kind": "uncertain-stop",
+            "baseline": [
+              -3.304980754852295,
+              -4.17088508605957
+            ],
+            "candidate": [
+              -1.9592993259429932,
+              5.701037406921387
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 133,
+            "kind": "uncertain-stop",
+            "baseline": [
+              -2.891645908355713,
+              -10.577608108520508
+            ],
+            "candidate": [
+              -1.8489545583724976,
+              1.853550910949707
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 135,
+            "kind": "rejected-stop",
+            "baseline": [
+              -2.765423059463501,
+              -0.1295166015625
+            ],
+            "candidate": [
+              -1.4454580545425415,
+              0.6392173767089844
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 139,
+            "kind": "uncertain-stop",
+            "baseline": [
+              -2.9651787281036377,
+              -6.983808517456055
+            ],
+            "candidate": [
+              -2.0067036151885986,
+              7.928507328033447
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 144,
+            "kind": "rejected-stop",
+            "baseline": [
+              -4.556184768676758,
+              -13.05703353881836
+            ],
+            "candidate": [
+              -2.590442180633545,
+              0.728022575378418
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 145,
+            "kind": "uncertain-stop",
+            "baseline": [
+              -2.5837466716766357,
+              -7.037690162658691
+            ],
+            "candidate": [
+              -1.304958462715149,
+              5.498722076416016
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 148,
+            "kind": "uncertain-stop",
+            "baseline": [
+              -3.2145721912384033,
+              -3.6148228645324707
+            ],
+            "candidate": [
+              -2.0065813064575195,
+              5.0401835441589355
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 150,
+            "kind": "rejected-stop",
+            "baseline": [
+              -3.989184617996216,
+              -10.587028503417969
+            ],
+            "candidate": [
+              -2.170335054397583,
+              3.229677200317383
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 151,
+            "kind": "uncertain-stop",
+            "baseline": [
+              -2.4492571353912354,
+              -8.517253875732422
+            ],
+            "candidate": [
+              -1.3130563497543335,
+              3.9859352111816406
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          },
+          {
+            "index": 160,
+            "kind": "retry-forbidden",
+            "baseline": [
+              -1.8218599557876587,
+              -0.27801036834716797
+            ],
+            "candidate": [
+              -1.3358527421951294,
+              0.6472344398498535
+            ],
+            "outcomes": {
+              "first_token": "gained"
+            }
+          }
+        ]
+      }
+    ],
+    "selected": null
+  }
+}
