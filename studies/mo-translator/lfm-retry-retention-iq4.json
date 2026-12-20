@@ -1652,6 +1652,45 @@
             }
           }
         ]
+      },
+      "standalone_clip_translation": {
+        "changed_prompts": {
+          "clip-cantonese/en-yue/mcp": 3,
+          "clip-cantonese/en-yue/web": 3,
+          "clip-cantonese/zh-yue/mcp": 3,
+          "clip-cantonese/zh-yue/web": 3
+        },
+        "checkpoints": [
+          {
+            "answers": 191,
+            "answers_lost": 0,
+            "cantonese_targets": {
+              "answers": 23,
+              "first_tokens": 21,
+              "total": 52
+            },
+            "first_tokens": 258,
+            "first_tokens_lost": 1,
+            "updates": 321
+          },
+          {
+            "answers": 200,
+            "answers_lost": 0,
+            "cantonese_targets": {
+              "answers": 24,
+              "first_tokens": 21,
+              "total": 52
+            },
+            "first_tokens": 261,
+            "first_tokens_lost": 6,
+            "updates": 643
+          }
+        ],
+        "receipt_sha256": "dcf5800a7b4ebe279974683fd23e7c3c253194f6a2c49895757687f2effaf242",
+        "selected": null,
+        "training_rows": 643,
+        "training_sha256": "cfa514caed248b83fe52def82fbd19a97b7a66058146c433776876f4695bb4f3",
+        "translation_request_sha256": "2875b0edce21c68dad30089e43c8c96df6e3ccbc6b1657ce9d0d218c2facac0f"
       }
     }
   },
@@ -1930,6 +1969,169 @@
           "median_ms": 722.5
         }
       }
+    }
+  },
+  "clip_caption_site_workflows": {
+    "app": "340e633631613458f652d88d4e924e9ebf98b419",
+    "localized_guide": {
+      "app": "6fe2fbe7cf59cab492a7d0c28618aea448abd9db",
+      "candidate": {
+        "preview-move/followup": true,
+        "preview-move/guidance": true,
+        "trace-pitch/followup": false,
+        "trace-pitch/guidance": false,
+        "transcript-reader/followup": false,
+        "transcript-reader/guidance": false
+      },
+      "gains": [],
+      "losses": [],
+      "stock": {
+        "preview-move/followup": true,
+        "preview-move/guidance": true,
+        "trace-pitch/followup": false,
+        "trace-pitch/guidance": false,
+        "transcript-reader/followup": false,
+        "transcript-reader/guidance": false
+      }
+    },
+    "receipt_sha256": "218a2b8eab582ac1ca85016938c8b380003f8b63d34c959b3476c17ca3803b00",
+    "review_receipts": {
+      "app": "91b76e6d72dc6cef3f971a94bc28f006d3e65411",
+      "candidate": {
+        "complete_conversations": 0,
+        "completion_tokens": 967,
+        "followup_calls": 3,
+        "followup_writes": 0,
+        "median_turn_ms": 771.0,
+        "passed": 1,
+        "turns": {
+          "zh-Hans/app/recall": true,
+          "zh-Hans/app/save": false,
+          "zh-Hans/mcp/recall": false,
+          "zh-Hans/mcp/save": false,
+          "zh-Hant/app/recall": false,
+          "zh-Hant/app/save": false,
+          "zh-Hant/mcp/recall": false,
+          "zh-Hant/mcp/save": false
+        }
+      },
+      "lost": [
+        "zh-Hans/mcp/recall",
+        "zh-Hans/mcp/save"
+      ],
+      "stock": {
+        "complete_conversations": 1,
+        "completion_tokens": 1097,
+        "followup_calls": 3,
+        "followup_writes": 0,
+        "median_turn_ms": 951.5,
+        "passed": 3,
+        "turns": {
+          "zh-Hans/app/recall": true,
+          "zh-Hans/app/save": false,
+          "zh-Hans/mcp/recall": true,
+          "zh-Hans/mcp/save": true,
+          "zh-Hant/app/recall": false,
+          "zh-Hant/app/save": false,
+          "zh-Hant/mcp/recall": false,
+          "zh-Hant/mcp/save": false
+        }
+      }
+    },
+    "runtime": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+    "threads": {
+      "baseline": {
+        "bounded": true,
+        "calls": 12,
+        "median_ms": 360.5,
+        "passed": 12,
+        "requests": 24,
+        "steps": [
+          "app/reading",
+          "app/save",
+          "app/recall",
+          "app/correct",
+          "app/note",
+          "app/guide",
+          "mcp/reading",
+          "mcp/save",
+          "mcp/recall",
+          "mcp/correct",
+          "mcp/note",
+          "mcp/export"
+        ],
+        "tokens": 37031
+      },
+      "candidate": {
+        "bounded": true,
+        "calls": 12,
+        "median_ms": 434.5,
+        "passed": 12,
+        "requests": 24,
+        "steps": [
+          "app/reading",
+          "app/save",
+          "app/recall",
+          "app/correct",
+          "app/note",
+          "app/guide",
+          "mcp/reading",
+          "mcp/save",
+          "mcp/recall",
+          "mcp/correct",
+          "mcp/note",
+          "mcp/export"
+        ],
+        "tokens": 36863
+      },
+      "cleared": false,
+      "efficient": false,
+      "lost": []
+    },
+    "weights": {
+      "candidate": "3040de1e15abef94465e2b0a7b6fca43b72192c39e5b0bce9ddfb975e91d350f",
+      "stock": "832b275b8a5429b956da1692019871edc87addb08424a0b16e9c3c075e466498"
+    },
+    "workflows": {
+      "baseline": {
+        "app": {
+          "calls": 18,
+          "effects": 12,
+          "median_ms": 453.5,
+          "passed": 12,
+          "requests": 30,
+          "tokens": 656
+        },
+        "mcp": {
+          "calls": 18,
+          "effects": 12,
+          "median_ms": 428.5,
+          "passed": 12,
+          "requests": 30,
+          "tokens": 609
+        }
+      },
+      "candidate": {
+        "app": {
+          "calls": 18,
+          "effects": 12,
+          "median_ms": 460.5,
+          "passed": 12,
+          "requests": 30,
+          "tokens": 647
+        },
+        "mcp": {
+          "calls": 18,
+          "effects": 12,
+          "median_ms": 426.5,
+          "passed": 12,
+          "requests": 30,
+          "tokens": 599
+        }
+      },
+      "cleared": false,
+      "efficient": false,
+      "lost": []
     }
   }
 }

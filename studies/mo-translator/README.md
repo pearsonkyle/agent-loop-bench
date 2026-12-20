@@ -789,3 +789,16 @@ The update-321 LFM caption checkpoint also matched the deployed decoder
 on all six uncached native 32K cases. Median elapsed time went from 13.13
 to 14.24 seconds. Both arms passed 11 of 12 recovery cases with zero
 repeats. These measurements use the same request hashes and runtime.
+
+Replacing the prompts for 12 of the caption examples with BaoBao’s
+standalone translation prompt kept the answer targets and all 352
+development cases fixed. At the final update, the checkpoint still
+preferred 24 of 52 Cantonese-target answers and lost six previously
+correct first-token decisions across development. It cleared the
+full-strength export gate at neither checkpoint.
+
+The earlier caption checkpoint at 18% strength passed all 24 basic app
+and MCP workflows and all 12 threaded steps, matching the deployed
+decoder. Median time on the threaded steps rose from 361 to 435 ms.
+In the separate review-receipt probe, it lost both Simplified Chinese MCP
+save and recall turns, falling from 3/8 to 1/8 overall.
