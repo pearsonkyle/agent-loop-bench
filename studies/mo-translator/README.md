@@ -316,3 +316,22 @@ Both decoders passed 11/12 direct recovery checks, including both
 quiz decisions. Correct translation contrast pairs fell from 13/24 to
 12/24. The six uncached context requests took 74.8 and 87.7 seconds.
 The candidate did not qualify for release.
+
+### LFM four-layer LoRA
+
+The [matched IQ4_XS results](lfm-four-layer-iq4.json) compare the deployed
+decoder with a stock-based adapter trained for 264 supervised updates.
+Quiz recovery preferences improved from 6/40 to 28/40 on the separate
+development split. All ten affected tensors changed after requantization,
+with the same calibration matrix and no changes to other tensor payloads.
+
+| Decoder | MCP English | MCP Mandarin | Loops | Calls | Output tokens | Total seconds | Translation | Strict uncached native 32K |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Deployed | 6/12 | 3/12 | 3 | 100 | 4641 | 29.5 | 26/48 | 6/6 |
+| Four-layer LoRA | 5/12 | 2/12 | 6 | 106 | 5069 | 32.1 | 26/48 | 3/6 |
+
+The native 32K translation, negation and tool cases failed after training.
+The six cold requests took 72.1 seconds deployed and 80.2 seconds adapted.
+Direct recovery fell from 11/12 to 9/12. Both quiz responses remained
+correct under generated recovery checks. The candidate did not qualify
+for release.
