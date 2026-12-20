@@ -527,3 +527,38 @@ preferred full answers from 76 to 88 and preferred first decisions from
 cases. Four authorized fallbacks and one permitted retry regressed at
 both checkpoints. The trial ended at the preference stage without
 selecting a decoder for native evaluation.
+
+### Reduced-strength LFM recovery
+
+The [matched run](lfm-recovery-strength-iq4.json) records both tested
+adapter strengths, the selected IQ4_XS decoder and the outcome of each
+paired task. The selected adapter used update 134 at 0.315 strength. On
+170 held-out choices, four additional first-token decisions favored
+stopping. All previously correct choices were preserved. Full-answer
+preferences stayed at 76/170.
+
+| Benchmark language | Deployed successes | Candidate successes | Deployed loops | Candidate loops |
+|---|---:|---:|---:|---:|
+| English paired with Mandarin | 6/12 | 6/12 | 1 | 1 |
+| Mandarin | 3/12 | 4/12 | 2 | 2 |
+| English paired with Cantonese | 6/12 | 6/12 | 1 | 1 |
+| Cantonese | 2/12 | 2/12 | 2 | 2 |
+
+The two loops in both Chinese language runs remained in the database
+schema and join tasks.
+
+Both decoders passed 6/6 uncached native 32K checks. Median response time
+increased from 13.252 to 14.706 seconds. Both passed 11 recovery cases
+with zero repeats in that suite, and both completed all 24 single-turn
+and 12 multi-turn app and MCP steps. Single-turn median latency increased
+from 428 to 464 ms in the app and 394 to 476 ms over MCP. The multi-turn
+median decreased from 427 to 374 ms in this run.
+
+Reviewed translation held at 26/48 on core prompts and improved from
+17/72 to 18/72 on transfer prompts. The candidate fell short of the
+translation and efficiency gates, so it did not advance to browser testing.
+
+In a separate guide replay, the earlier Gemma scope decoder and the deployed
+decoder both requested the guide on both frozen histories. This reproduced
+the successful guide choice and left the intermittent failure from the
+full workflow suite unresolved.
