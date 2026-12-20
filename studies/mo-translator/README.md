@@ -813,3 +813,9 @@ On the matched Cantonese MCP benchmark, the 18% caption checkpoint kept
 2/12 successful Cantonese tasks and reduced loops from two to one.
 Cantonese tool calls fell from 56 to 51. English held at 6/12 with one
 loop, and English tool calls went from 51 to 52.
+
+The standalone-prompt trial's 18% adapter qualified for private native
+testing with no protected development losses. It matched the earlier
+caption adapter on core translation (26/48), transfer (18/72), and
+English and Mandarin Loop Bench success (6/12 and 4/12). Both adapters
+scored zero on English-to-Cantonese and Mandarin-to-Cantonese translation.
