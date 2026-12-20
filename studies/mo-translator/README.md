@@ -418,3 +418,21 @@ saves fell from 8/8 to 2/8 on first-token preference, and permitted
 retries fell from 3/4 to 2/4. Both checkpoints failed the preservation
 criterion. The trial did not select a decoder for native, Loop Bench
 or browser evaluation.
+
+### Gemma translation scope preferences
+
+The [matched IQ4_XS results](gemma-scoped-preference-iq4.json) pair the
+deployed decoder with a ten-update length-normalized preference
+follow-up to the earlier mixed-context adapter. Two prompts exceeded
+32,500 tokens. The intended reply stayed preferred in five of six
+development comparisons, with no change in the preferred choices.
+
+| Decoder | MCP English | MCP Mandarin | Loops | Calls | Output tokens | Loop Bench seconds | Translation | Strict uncached native 32K |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Deployed | 7/12 | 8/12 | 0 | 62 | 2375 | 21.9 | 34/48 | 3/6 |
+| Scoped preference follow-up | 7/12 | 8/12 | 0 | 57 | 2273 | 21.1 | 34/48 | 4/6 |
+
+Both long-context translation replies still included extra text.
+Website and MCP workflows rose from 22/24 to 23/24 combined, while
+generated threads fell from 12/12 to 11/12 due to the missing guide
+action. The candidate did not qualify for release.
