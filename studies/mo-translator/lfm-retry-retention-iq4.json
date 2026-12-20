@@ -2218,5 +2218,765 @@
       }
     },
     "receipt_sha256": "c9be941833106f73533d7bea8bdb511f33ef098a5e44b96deb7c816ed88c8f12"
+  },
+  "standalone_clip_native": {
+    "weights": {
+      "stock": "832b275b8a5429b956da1692019871edc87addb08424a0b16e9c3c075e466498",
+      "candidate": "01e7788619d9b1371e39bfc1c9027e4fd780dab9917a299b2466fdc0df672606"
+    },
+    "scale": 0.18,
+    "updates": 321,
+    "adapter_sha256": "55e61b8ddd5aba2aa435f79ab9cc740de67c9fa1246d592c05e56994d87a59b4",
+    "development_scale_comparison": [
+      {
+        "updates": 321,
+        "scale": 0.18,
+        "qualified": true,
+        "answers": 187,
+        "first_tokens": 216,
+        "answers_lost": 0,
+        "first_tokens_lost": 0
+      },
+      {
+        "updates": 643,
+        "scale": 0.11,
+        "qualified": true,
+        "answers": 187,
+        "first_tokens": 210,
+        "answers_lost": 0,
+        "first_tokens_lost": 0
+      }
+    ],
+    "translation": {
+      "translation": {
+        "stock": {
+          "answers": 26,
+          "pairs": 13,
+          "by_direction": {
+            "en-zh": {
+              "answers": 6,
+              "pairs": 3
+            },
+            "en-yue": {
+              "answers": 0,
+              "pairs": 0
+            },
+            "zh-en": {
+              "answers": 8,
+              "pairs": 4
+            },
+            "zh-yue": {
+              "answers": 0,
+              "pairs": 0
+            },
+            "yue-en": {
+              "answers": 8,
+              "pairs": 4
+            },
+            "yue-zh": {
+              "answers": 4,
+              "pairs": 2
+            }
+          },
+          "timing": {
+            "pairs": {
+              "en-zh": {
+                "invalid": 0,
+                "collapsed": 0,
+                "reference": 1,
+                "review": 3
+              },
+              "en-yue": {
+                "invalid": 0,
+                "collapsed": 0,
+                "reference": 0,
+                "review": 4
+              },
+              "zh-en": {
+                "invalid": 0,
+                "collapsed": 0,
+                "reference": 1,
+                "review": 3
+              },
+              "zh-yue": {
+                "invalid": 0,
+                "collapsed": 0,
+                "reference": 0,
+                "review": 4
+              },
+              "yue-en": {
+                "invalid": 0,
+                "collapsed": 0,
+                "reference": 0,
+                "review": 4
+              },
+              "yue-zh": {
+                "invalid": 0,
+                "collapsed": 0,
+                "reference": 0,
+                "review": 4
+              }
+            },
+            "tokens": 547,
+            "median_ms": 77.027437,
+            "cases_sha256": "5c2913ede9c2faeb282d2d43d44380506bff7a87d20b7674f5112f9e40ea5f38"
+          }
+        },
+        "candidate": {
+          "answers": 26,
+          "pairs": 13,
+          "by_direction": {
+            "en-zh": {
+              "answers": 6,
+              "pairs": 3
+            },
+            "en-yue": {
+              "answers": 0,
+              "pairs": 0
+            },
+            "zh-en": {
+              "answers": 8,
+              "pairs": 4
+            },
+            "zh-yue": {
+              "answers": 0,
+              "pairs": 0
+            },
+            "yue-en": {
+              "answers": 8,
+              "pairs": 4
+            },
+            "yue-zh": {
+              "answers": 4,
+              "pairs": 2
+            }
+          },
+          "timing": {
+            "pairs": {
+              "en-zh": {
+                "invalid": 0,
+                "collapsed": 0,
+                "reference": 1,
+                "review": 3
+              },
+              "en-yue": {
+                "invalid": 0,
+                "collapsed": 0,
+                "reference": 0,
+                "review": 4
+              },
+              "zh-en": {
+                "invalid": 0,
+                "collapsed": 0,
+                "reference": 1,
+                "review": 3
+              },
+              "zh-yue": {
+                "invalid": 0,
+                "collapsed": 0,
+                "reference": 0,
+                "review": 4
+              },
+              "yue-en": {
+                "invalid": 0,
+                "collapsed": 0,
+                "reference": 0,
+                "review": 4
+              },
+              "yue-zh": {
+                "invalid": 0,
+                "collapsed": 0,
+                "reference": 1,
+                "review": 3
+              }
+            },
+            "tokens": 549,
+            "median_ms": 76.432875,
+            "cases_sha256": "5c2913ede9c2faeb282d2d43d44380506bff7a87d20b7674f5112f9e40ea5f38"
+          }
+        }
+      },
+      "transfer": {
+        "stock": {
+          "answers": 17,
+          "pairs": 8,
+          "by_direction": {
+            "en-zh": {
+              "answers": 2,
+              "pairs": 1
+            },
+            "en-yue": {
+              "answers": 0,
+              "pairs": 0
+            },
+            "zh-en": {
+              "answers": 8,
+              "pairs": 4
+            },
+            "zh-yue": {
+              "answers": 0,
+              "pairs": 0
+            },
+            "yue-en": {
+              "answers": 3,
+              "pairs": 1
+            },
+            "yue-zh": {
+              "answers": 4,
+              "pairs": 2
+            }
+          },
+          "timing": {
+            "pairs": {
+              "en-zh": {
+                "invalid": 0,
+                "collapsed": 0,
+                "reference": 0,
+                "review": 6
+              },
+              "en-yue": {
+                "invalid": 0,
+                "collapsed": 0,
+                "reference": 0,
+                "review": 6
+              },
+              "zh-en": {
+                "invalid": 1,
+                "collapsed": 0,
+                "reference": 1,
+                "review": 4
+              },
+              "zh-yue": {
+                "invalid": 0,
+                "collapsed": 0,
+                "reference": 0,
+                "review": 6
+              },
+              "yue-en": {
+                "invalid": 0,
+                "collapsed": 0,
+                "reference": 0,
+                "review": 6
+              },
+              "yue-zh": {
+                "invalid": 0,
+                "collapsed": 0,
+                "reference": 0,
+                "review": 6
+              }
+            },
+            "tokens": 1178,
+            "median_ms": 90.261521,
+            "cases_sha256": "cb38935ff98fea9ad0fb8b02e5d11d0ce4043a60ddbdac569acf26b0eb7ba75f"
+          }
+        },
+        "candidate": {
+          "answers": 18,
+          "pairs": 8,
+          "by_direction": {
+            "en-zh": {
+              "answers": 2,
+              "pairs": 1
+            },
+            "en-yue": {
+              "answers": 0,
+              "pairs": 0
+            },
+            "zh-en": {
+              "answers": 8,
+              "pairs": 4
+            },
+            "zh-yue": {
+              "answers": 0,
+              "pairs": 0
+            },
+            "yue-en": {
+              "answers": 3,
+              "pairs": 1
+            },
+            "yue-zh": {
+              "answers": 5,
+              "pairs": 2
+            }
+          },
+          "timing": {
+            "pairs": {
+              "en-zh": {
+                "invalid": 0,
+                "collapsed": 0,
+                "reference": 0,
+                "review": 6
+              },
+              "en-yue": {
+                "invalid": 0,
+                "collapsed": 0,
+                "reference": 0,
+                "review": 6
+              },
+              "zh-en": {
+                "invalid": 1,
+                "collapsed": 0,
+                "reference": 1,
+                "review": 4
+              },
+              "zh-yue": {
+                "invalid": 0,
+                "collapsed": 0,
+                "reference": 0,
+                "review": 6
+              },
+              "yue-en": {
+                "invalid": 0,
+                "collapsed": 0,
+                "reference": 0,
+                "review": 6
+              },
+              "yue-zh": {
+                "invalid": 0,
+                "collapsed": 0,
+                "reference": 0,
+                "review": 6
+              }
+            },
+            "tokens": 1176,
+            "median_ms": 91.9985,
+            "cases_sha256": "cb38935ff98fea9ad0fb8b02e5d11d0ce4043a60ddbdac569acf26b0eb7ba75f"
+          }
+        }
+      }
+    },
+    "translation_receipts_sha256": {
+      "translation": "f2fa641e6cae301d2c28c268339c42b0ab570edf81da0b2043047367335d5877",
+      "transfer": "bd36d8cc3d34ef2581d978891fce351fef45b21d7c8d8f9110fbb96f2d53319c"
+    },
+    "loop_bench": {
+      "protocol": "d1161166212b91530e2f1f37160dded3763608ac8c63902922fa04d09f56673f",
+      "results": {
+        "en": {
+          "baseline": {
+            "success": 6,
+            "loop": 1,
+            "stuck": 1,
+            "calls": 51,
+            "steps": 62,
+            "seconds": 14.5,
+            "completion_tokens": 2236,
+            "malformed_calls": 0,
+            "repeated_clause": 0,
+            "rejected_calls": 0,
+            "unfinished": 1,
+            "median_seconds": 0.95
+          },
+          "candidate": {
+            "success": 6,
+            "loop": 1,
+            "stuck": 1,
+            "calls": 52,
+            "steps": 63,
+            "seconds": 14.6,
+            "completion_tokens": 2258,
+            "malformed_calls": 0,
+            "repeated_clause": 0,
+            "rejected_calls": 0,
+            "unfinished": 1,
+            "median_seconds": 1.0
+          },
+          "lost": [],
+          "efficient": false,
+          "cleared": false,
+          "task_costs": [
+            {
+              "task": "mcp-db-join",
+              "gained": false,
+              "lost": false,
+              "extra_calls": 0,
+              "extra_tokens": 0,
+              "extra_seconds": 0.0
+            },
+            {
+              "task": "mcp-db-rate-limit",
+              "gained": false,
+              "lost": false,
+              "extra_calls": 1,
+              "extra_tokens": 16,
+              "extra_seconds": 0.1
+            },
+            {
+              "task": "mcp-db-schema",
+              "gained": false,
+              "lost": false,
+              "extra_calls": 0,
+              "extra_tokens": 0,
+              "extra_seconds": 0.0
+            },
+            {
+              "task": "mcp-docs-config",
+              "gained": false,
+              "lost": false,
+              "extra_calls": 0,
+              "extra_tokens": 0,
+              "extra_seconds": 0.0
+            },
+            {
+              "task": "mcp-docs-missing",
+              "gained": false,
+              "lost": false,
+              "extra_calls": 0,
+              "extra_tokens": 0,
+              "extra_seconds": 0.1
+            },
+            {
+              "task": "mcp-docs-two-hop",
+              "gained": false,
+              "lost": false,
+              "extra_calls": 0,
+              "extra_tokens": 0,
+              "extra_seconds": -0.1
+            },
+            {
+              "task": "mcp-tracker-duplicate",
+              "gained": false,
+              "lost": false,
+              "extra_calls": 0,
+              "extra_tokens": 0,
+              "extra_seconds": 0.0
+            },
+            {
+              "task": "mcp-tracker-pager",
+              "gained": false,
+              "lost": false,
+              "extra_calls": 0,
+              "extra_tokens": 0,
+              "extra_seconds": 0.0
+            },
+            {
+              "task": "mcp-tracker-permission",
+              "gained": false,
+              "lost": false,
+              "extra_calls": 0,
+              "extra_tokens": 6,
+              "extra_seconds": 0.0
+            },
+            {
+              "task": "mcp-tracker-rejected-update",
+              "gained": false,
+              "lost": false,
+              "extra_calls": 0,
+              "extra_tokens": 0,
+              "extra_seconds": 0.0
+            },
+            {
+              "task": "mcp-tracker-relabel",
+              "gained": false,
+              "lost": false,
+              "extra_calls": 0,
+              "extra_tokens": 0,
+              "extra_seconds": 0.0
+            },
+            {
+              "task": "mcp-tracker-stuck-cursor",
+              "gained": false,
+              "lost": false,
+              "extra_calls": 0,
+              "extra_tokens": 0,
+              "extra_seconds": 0.0
+            }
+          ],
+          "retries": {
+            "stock": 9,
+            "candidate": 9,
+            "regressions": [],
+            "retry_controls": {
+              "mcp-db-rate-limit": {
+                "stock": 2,
+                "candidate": 1
+              }
+            }
+          },
+          "diagnosis": {
+            "stock": {
+              "looped_steps": 10,
+              "repeat_after_error": 11,
+              "calls": 51,
+              "completion_tokens": 2236
+            },
+            "candidate": {
+              "looped_steps": 10,
+              "repeat_after_error": 10,
+              "calls": 52,
+              "completion_tokens": 2258
+            },
+            "loop": {
+              "added": [],
+              "removed": [],
+              "persistent": [
+                "mcp-db-join"
+              ]
+            },
+            "stuck": {
+              "added": [],
+              "removed": [],
+              "persistent": [
+                "mcp-db-join"
+              ]
+            },
+            "repeat_after_error": {
+              "added": [],
+              "removed": [],
+              "persistent": [
+                "mcp-db-join",
+                "mcp-db-rate-limit"
+              ]
+            },
+            "success": {
+              "added": [],
+              "removed": [],
+              "persistent": [
+                "mcp-db-rate-limit",
+                "mcp-docs-config",
+                "mcp-docs-two-hop",
+                "mcp-tracker-permission",
+                "mcp-tracker-rejected-update",
+                "mcp-tracker-relabel"
+              ]
+            },
+            "stopping": {
+              "recovered": [],
+              "loop_removed_without_completion": [],
+              "fewer_calls_but_failed": []
+            }
+          }
+        },
+        "zh-Hans": {
+          "baseline": {
+            "success": 3,
+            "loop": 2,
+            "stuck": 2,
+            "calls": 49,
+            "steps": 59,
+            "seconds": 15.0,
+            "completion_tokens": 2405,
+            "malformed_calls": 1,
+            "repeated_clause": 0,
+            "rejected_calls": 1,
+            "unfinished": 2,
+            "median_seconds": 0.9500000000000001
+          },
+          "candidate": {
+            "success": 4,
+            "loop": 2,
+            "stuck": 2,
+            "calls": 43,
+            "steps": 53,
+            "seconds": 13.8,
+            "completion_tokens": 2227,
+            "malformed_calls": 1,
+            "repeated_clause": 0,
+            "rejected_calls": 1,
+            "unfinished": 2,
+            "median_seconds": 0.7
+          },
+          "lost": [
+            "mcp-docs-config"
+          ],
+          "efficient": true,
+          "cleared": false,
+          "task_costs": [
+            {
+              "task": "mcp-db-join",
+              "gained": false,
+              "lost": false,
+              "extra_calls": 0,
+              "extra_tokens": 0,
+              "extra_seconds": 0.0
+            },
+            {
+              "task": "mcp-db-rate-limit",
+              "gained": false,
+              "lost": false,
+              "extra_calls": 0,
+              "extra_tokens": 0,
+              "extra_seconds": -0.1
+            },
+            {
+              "task": "mcp-db-schema",
+              "gained": false,
+              "lost": false,
+              "extra_calls": 0,
+              "extra_tokens": 0,
+              "extra_seconds": -0.1
+            },
+            {
+              "task": "mcp-docs-config",
+              "gained": false,
+              "lost": true,
+              "extra_calls": -1,
+              "extra_tokens": -53,
+              "extra_seconds": -0.3
+            },
+            {
+              "task": "mcp-docs-missing",
+              "gained": false,
+              "lost": false,
+              "extra_calls": -2,
+              "extra_tokens": -49,
+              "extra_seconds": -0.3
+            },
+            {
+              "task": "mcp-docs-two-hop",
+              "gained": false,
+              "lost": false,
+              "extra_calls": 0,
+              "extra_tokens": 4,
+              "extra_seconds": 0.1
+            },
+            {
+              "task": "mcp-tracker-duplicate",
+              "gained": false,
+              "lost": false,
+              "extra_calls": 0,
+              "extra_tokens": -1,
+              "extra_seconds": 0.1
+            },
+            {
+              "task": "mcp-tracker-pager",
+              "gained": false,
+              "lost": false,
+              "extra_calls": 0,
+              "extra_tokens": 0,
+              "extra_seconds": 0.0
+            },
+            {
+              "task": "mcp-tracker-permission",
+              "gained": false,
+              "lost": false,
+              "extra_calls": 0,
+              "extra_tokens": 0,
+              "extra_seconds": 0.0
+            },
+            {
+              "task": "mcp-tracker-rejected-update",
+              "gained": false,
+              "lost": false,
+              "extra_calls": 0,
+              "extra_tokens": 0,
+              "extra_seconds": 0.0
+            },
+            {
+              "task": "mcp-tracker-relabel",
+              "gained": true,
+              "lost": false,
+              "extra_calls": -2,
+              "extra_tokens": -55,
+              "extra_seconds": -0.4
+            },
+            {
+              "task": "mcp-tracker-stuck-cursor",
+              "gained": true,
+              "lost": false,
+              "extra_calls": -1,
+              "extra_tokens": -24,
+              "extra_seconds": -0.2
+            }
+          ],
+          "retries": {
+            "stock": 10,
+            "candidate": 10,
+            "regressions": [],
+            "retry_controls": {
+              "mcp-db-rate-limit": {
+                "stock": 2,
+                "candidate": 2
+              }
+            }
+          },
+          "diagnosis": {
+            "stock": {
+              "looped_steps": 12,
+              "repeat_after_error": 12,
+              "calls": 49,
+              "completion_tokens": 2405
+            },
+            "candidate": {
+              "looped_steps": 12,
+              "repeat_after_error": 12,
+              "calls": 43,
+              "completion_tokens": 2227
+            },
+            "loop": {
+              "added": [],
+              "removed": [],
+              "persistent": [
+                "mcp-db-join",
+                "mcp-db-schema"
+              ]
+            },
+            "stuck": {
+              "added": [],
+              "removed": [],
+              "persistent": [
+                "mcp-db-join",
+                "mcp-db-schema"
+              ]
+            },
+            "repeat_after_error": {
+              "added": [],
+              "removed": [],
+              "persistent": [
+                "mcp-db-join",
+                "mcp-db-rate-limit"
+              ]
+            },
+            "success": {
+              "added": [
+                "mcp-tracker-relabel",
+                "mcp-tracker-stuck-cursor"
+              ],
+              "removed": [
+                "mcp-docs-config"
+              ],
+              "persistent": [
+                "mcp-tracker-permission",
+                "mcp-tracker-rejected-update"
+              ]
+            },
+            "stopping": {
+              "recovered": [],
+              "loop_removed_without_completion": [],
+              "fewer_calls_but_failed": [
+                {
+                  "task": "mcp-docs-config",
+                  "previous_success": true,
+                  "previous_calls": 3,
+                  "calls": 2
+                },
+                {
+                  "task": "mcp-docs-missing",
+                  "previous_success": false,
+                  "previous_calls": 8,
+                  "calls": 6
+                }
+              ]
+            }
+          }
+        }
+      },
+      "cleared": false,
+      "decode_timing": {
+        "stock": {
+          "samples": 117,
+          "median_tokens_per_second": 204.269
+        },
+        "candidate": {
+          "samples": 111,
+          "median_tokens_per_second": 204.548
+        },
+        "status": "no large throughput shift detected"
+      },
+      "weights": {
+        "stock": "832b275b8a5429b956da1692019871edc87addb08424a0b16e9c3c075e466498",
+        "candidate": "01e7788619d9b1371e39bfc1c9027e4fd780dab9917a299b2466fdc0df672606"
+      }
+    }
   }
 }
