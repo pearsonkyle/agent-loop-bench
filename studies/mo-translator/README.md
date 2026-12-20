@@ -668,3 +668,30 @@ and lost an English-to-Cantonese switch in the app. Median switch
 latency rose from 268 to 277 ms. Unrequested tool calls fell from one
 to zero. The total of three correct switches in twelve conversations
 left the candidate short of the release requirement.
+
+### LFM retry and Cantonese follow-up
+
+The [paired retention results](lfm-retry-retention-iq4.json) compare the
+deployed decoder with update 309 at 0.18 adapter strength. The reduced
+adapter gained two full-answer and seven first-token preferences across
+352 development cases, with no loss of a previously correct decision.
+
+| Benchmark | Deployed | Candidate |
+|---|---:|---:|
+| English Loop Bench successes | 6/12 | 6/12 |
+| Mandarin Loop Bench successes | 3/12 | 4/12 |
+| Core translation | 26/48 | 26/48 |
+| Transfer translation | 17/72 | 19/72 |
+| Simulated dictionary retry decisions | 15/30 | 16/30 |
+| Tool calls after a required stop | 7 | 6 |
+
+Mandarin tool calls fell from 49 to 43 and its loops stayed at two.
+The candidate lost the previously correct Mandarin configuration lookup.
+English loops stayed at one, and calls increased from 51 to 52.
+The dictionary gain was a Mandarin MCP reply that stopped after exhausting
+the requested retry budget. This test simulates provider failures using
+the app's lookup schema. It measures a model decision given a tool history.
+
+Both arms scored zero for English-to-Cantonese and Mandarin-to-Cantonese
+in the core and transfer suites. The candidate did not clear the
+translation or Loop Bench gates.
