@@ -717,3 +717,24 @@ The English-language commands and fixture passages were identical between
 arms. The routing change isolates the original passage and the requested
 target. Both models still lost details or used the wrong register in
 some translations.
+
+### Gemma excerpt training at 32K
+
+[Six excerpt-only updates](gemma-isolated-excerpts-iq4.json) improved the
+Gemma preference score from 289 to 290 out of 340 over the retained adapter.
+The private IQ4_XS export passed four of six uncached 32K cases, up from
+three for the deployed decoder. It retrieved the final fact and kept the
+correct tool call. Both long translation cases still failed the strict
+output check. The candidate included unrelated context or echoed the
+source alongside the translation. Median native elapsed time was
+8.09 seconds for the candidate and 8.14 seconds for the deployed decoder.
+
+| Held-out translation | Deployed | Candidate |
+|---|---:|---:|
+| Core answers | 34/48 | 39/48 |
+| Core pairs | 16/24 | 18/24 |
+| Transfer answers | 33/72 | 36/72 |
+| Transfer pairs | 12/36 | 15/36 |
+| English to Cantonese transfer answers | 5/12 | 4/12 |
+
+The candidate fell short of the translation gate and was withheld.

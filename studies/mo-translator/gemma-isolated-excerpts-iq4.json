@@ -1,0 +1,304 @@
+{
+  "status": "Diagnostic weights withheld. Held-out translation gates failed.",
+  "weights": {
+    "stock": "24b8afc69e20ef4a98ca4291c8756e56689fa0082473772a9ef599d3b8414958",
+    "candidate": "2c2d6db221bca36aaf1d81707ea0db97530c1c2323ddd49dd2959badc7913856"
+  },
+  "development": {
+    "context": 32768,
+    "updates": 6,
+    "parent_adapter_sha256": "544f3d1a62cdccc5be8b9fea6386df49f664ea4ef6eabb97762c9b354d3719c8",
+    "trained_adapter_sha256": "0ef1147b23f74ef3aa9de441251818cb183b6191d2bd6c82d828f1d0c18cf5ca",
+    "export_adapter_sha256": "110bb34f0f9ac33edf8458c73dc3a749297ba9ad623f2121e89ccb41620175be",
+    "preference_counts": {
+      "previous": 289,
+      "trained": 290,
+      "total": 340
+    },
+    "protected_losses": 0
+  },
+  "native_32k": {
+    "runtime_sha256": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+    "report_sha256": "cded778ded220147280899a5833d294525218c468f21f777d7034fe7d2a7ba7f",
+    "rows": [
+      {
+        "case": "begin",
+        "request_sha256": "5aa06198c9e83fda8647cc5d74b4edb3ae3c4f82ff0e2694128b56d1a730fe89",
+        "prompt_tokens": 32608,
+        "cached_tokens": 0,
+        "stock": {
+          "strict": true,
+          "elapsed_ms": 7754
+        },
+        "candidate": {
+          "strict": true,
+          "elapsed_ms": 7772
+        }
+      },
+      {
+        "case": "middle",
+        "request_sha256": "937f4c34a506ff90ece835f4e72a1660a6049bca2fb2c9027543b08f5c27fc2c",
+        "prompt_tokens": 32607,
+        "cached_tokens": 0,
+        "stock": {
+          "strict": true,
+          "elapsed_ms": 7788
+        },
+        "candidate": {
+          "strict": true,
+          "elapsed_ms": 7762
+        }
+      },
+      {
+        "case": "end",
+        "request_sha256": "159432884b4c047cb6177f7b46f184f3c27cbfaf3f5d0e7a3452303f14a6b976",
+        "prompt_tokens": 32608,
+        "cached_tokens": 0,
+        "stock": {
+          "strict": false,
+          "elapsed_ms": 7924
+        },
+        "candidate": {
+          "strict": true,
+          "elapsed_ms": 7895
+        }
+      },
+      {
+        "case": "translation",
+        "request_sha256": "36cdb676e740e10b479915e06c8ece604087004a6e72e2a604f726623a00f157",
+        "prompt_tokens": 32609,
+        "cached_tokens": 0,
+        "stock": {
+          "strict": false,
+          "elapsed_ms": 8746
+        },
+        "candidate": {
+          "strict": false,
+          "elapsed_ms": 8733
+        }
+      },
+      {
+        "case": "negation",
+        "request_sha256": "b893492edeb2690ca3c2bcdb1ba770dbd905ee49edb5e6dde0a7c1949b0e041e",
+        "prompt_tokens": 32608,
+        "cached_tokens": 0,
+        "stock": {
+          "strict": false,
+          "elapsed_ms": 8486
+        },
+        "candidate": {
+          "strict": false,
+          "elapsed_ms": 8348
+        }
+      },
+      {
+        "case": "tool",
+        "request_sha256": "a32b24b99c3f35c48575c8c7ab1817b690d9155bbf9d315f360dbb61a782b3b4",
+        "prompt_tokens": 32614,
+        "cached_tokens": 0,
+        "stock": {
+          "strict": true,
+          "elapsed_ms": 8346
+        },
+        "candidate": {
+          "strict": true,
+          "elapsed_ms": 8289
+        }
+      }
+    ],
+    "summary": {
+      "stock": {
+        "strict": 3,
+        "total": 6,
+        "median_elapsed_ms": 8135.0
+      },
+      "candidate": {
+        "strict": 4,
+        "total": 6,
+        "median_elapsed_ms": 8092.0
+      }
+    }
+  },
+  "translation": {
+    "core": {
+      "total": 48,
+      "cases": "68958bbda59b081c05c7cc061443857aad5559e3e57c8184a772c44c4fb4927d",
+      "stock": {
+        "answers": 34,
+        "pairs": 16,
+        "by_direction": {
+          "en-zh": {
+            "answers": 8,
+            "pairs": 4
+          },
+          "en-yue": {
+            "answers": 7,
+            "pairs": 3
+          },
+          "zh-en": {
+            "answers": 8,
+            "pairs": 4
+          },
+          "zh-yue": {
+            "answers": 5,
+            "pairs": 2
+          },
+          "yue-en": {
+            "answers": 6,
+            "pairs": 3
+          },
+          "yue-zh": {
+            "answers": 0,
+            "pairs": 0
+          }
+        },
+        "outcomes": {
+          "correct": 30,
+          "language": 10,
+          "verbatim": 4,
+          "format": 3,
+          "time": 1
+        },
+        "timing": {
+          "median_ms": 101.541479,
+          "tokens": 519,
+          "cases_sha256": "5c2913ede9c2faeb282d2d43d44380506bff7a87d20b7674f5112f9e40ea5f38"
+        }
+      },
+      "candidate": {
+        "answers": 39,
+        "pairs": 18,
+        "by_direction": {
+          "en-zh": {
+            "answers": 8,
+            "pairs": 4
+          },
+          "en-yue": {
+            "answers": 8,
+            "pairs": 4
+          },
+          "zh-en": {
+            "answers": 8,
+            "pairs": 4
+          },
+          "zh-yue": {
+            "answers": 5,
+            "pairs": 2
+          },
+          "yue-en": {
+            "answers": 7,
+            "pairs": 3
+          },
+          "yue-zh": {
+            "answers": 3,
+            "pairs": 1
+          }
+        },
+        "outcomes": {
+          "correct": 35,
+          "verbatim": 4,
+          "format": 1,
+          "language": 8
+        },
+        "timing": {
+          "median_ms": 100.4554375,
+          "tokens": 514,
+          "cases_sha256": "5c2913ede9c2faeb282d2d43d44380506bff7a87d20b7674f5112f9e40ea5f38"
+        }
+      },
+      "report_sha256": "29cdf46bd4f31300b49352cb0718cfd5b00514af84e8cb5103e6be4640447c7a"
+    },
+    "transfer": {
+      "total": 72,
+      "cases": "d69ca94c1e4b7ae7c5f767d2a269325b4db1d86a4c36da1ed170aec573761304",
+      "stock": {
+        "answers": 33,
+        "pairs": 12,
+        "by_direction": {
+          "en-zh": {
+            "answers": 6,
+            "pairs": 2
+          },
+          "en-yue": {
+            "answers": 5,
+            "pairs": 2
+          },
+          "zh-en": {
+            "answers": 9,
+            "pairs": 4
+          },
+          "zh-yue": {
+            "answers": 6,
+            "pairs": 2
+          },
+          "yue-en": {
+            "answers": 6,
+            "pairs": 2
+          },
+          "yue-zh": {
+            "answers": 1,
+            "pairs": 0
+          }
+        },
+        "outcomes": {
+          "correct": 31,
+          "verbatim": 2,
+          "language": 20,
+          "quantity": 7,
+          "meaning": 6,
+          "ownership": 1,
+          "time": 5
+        },
+        "timing": {
+          "median_ms": 96.938604,
+          "tokens": 861,
+          "cases_sha256": "cb38935ff98fea9ad0fb8b02e5d11d0ce4043a60ddbdac569acf26b0eb7ba75f"
+        }
+      },
+      "candidate": {
+        "answers": 36,
+        "pairs": 15,
+        "by_direction": {
+          "en-zh": {
+            "answers": 7,
+            "pairs": 3
+          },
+          "en-yue": {
+            "answers": 4,
+            "pairs": 2
+          },
+          "zh-en": {
+            "answers": 10,
+            "pairs": 4
+          },
+          "zh-yue": {
+            "answers": 8,
+            "pairs": 4
+          },
+          "yue-en": {
+            "answers": 6,
+            "pairs": 2
+          },
+          "yue-zh": {
+            "answers": 1,
+            "pairs": 0
+          }
+        },
+        "outcomes": {
+          "correct": 33,
+          "verbatim": 3,
+          "quantity": 9,
+          "meaning": 9,
+          "language": 13,
+          "time": 5
+        },
+        "timing": {
+          "median_ms": 99.585125,
+          "tokens": 863,
+          "cases_sha256": "cb38935ff98fea9ad0fb8b02e5d11d0ce4043a60ddbdac569acf26b0eb7ba75f"
+        }
+      },
+      "report_sha256": "df3b930347cf2962b1af398fe1e20d82e7cc338b2078293878ba97f364f0bd77"
+    }
+  }
+}
