@@ -335,3 +335,27 @@ The six cold requests took 72.1 seconds deployed and 80.2 seconds adapted.
 Direct recovery fell from 11/12 to 9/12. Both quiz responses remained
 correct under generated recovery checks. The candidate did not qualify
 for release.
+
+### Gemma mixed-context training
+
+The [matched IQ4_XS results](gemma-mixed-context-iq4.json) compare the
+deployed decoder with a stock-based adapter trained for 22 supervised
+updates on short and long documents. Five training inputs reached
+approximately 32,550 tokens. The same calibration matrix changed the
+twelve intended tensors during requantization.
+
+| Decoder | MCP English | MCP Mandarin | Loops | Tool calls | Output tokens | Loop Bench seconds | Translation | Strict uncached native 32K |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Deployed | 7/12 | 8/12 | 0 | 62 | 2375 | 21.4 | 34/48 | 3/6 |
+| Mixed context | 7/12 | 8/12 | 0 | 57 | 2246 | 20.1 | 34/48 | 4/6 |
+
+The candidate recovered the end-of-document fact. The two long
+translation requests still returned extra text. Exact semantic review
+scores stayed at 34/48, with 16/24 contrasts fully correct. The 32K
+results are native Metal measurements with zero cached prompt tokens.
+
+The pinned website harness improved from 22/24 to 23/24 on single
+workflows, with median app time rising from 493 to 523 ms and median
+MCP time from 524 to 564 ms. Generated conversation threads fell from
+12/12 to 11/12 after the assistant omitted the in-app guide action.
+The candidate did not qualify for release.
