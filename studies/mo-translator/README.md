@@ -634,3 +634,20 @@ in one of twelve. Neither completed both translations correctly in any
 conversation. Both made 27 unrequested tool calls across the 24 turns, all
 in app mode, and fell back to tool receipts three times. Median switch
 latency was 303 ms for the deployed decoder and 340 ms for the candidate.
+
+### Cantonese MCP with the schema follow-up decoders
+
+The [paired Cantonese benchmark](cantonese-schema-iq4.json) reuses the
+same decoder weights tested in the schema follow-ups. Both arms used
+the same twelve tasks, prompts, seeds and 32K native runtime.
+
+| Model | Cantonese successes, deployed → candidate | Loops, deployed → candidate | Calls, deployed → candidate |
+|---|---:|---:|---:|
+| Gemma | 6/12 → 6/12 | 0 → 0 | 30 → 31 |
+| LFM | 2/12 → 2/12 | 2 → 2 | 56 → 59 |
+
+Both candidates solved the same individual English and Cantonese tasks
+as their deployed counterparts. On Cantonese prompts, Gemma used 1,446
+output tokens versus 1,398 and LFM used 2,513 versus 2,453. Cantonese
+median latency was 0.9 seconds in all four arms. Both LFM decoders hit
+the turn limit on the Cantonese database join and schema tasks.
