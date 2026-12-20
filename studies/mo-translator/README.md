@@ -651,3 +651,20 @@ as their deployed counterparts. On Cantonese prompts, Gemma used 1,446
 output tokens versus 1,398 and LFM used 2,513 versus 2,453. Cantonese
 median latency was 0.9 seconds in all four arms. Both LFM decoders hit
 the turn limit on the Cantonese database join and schema tasks.
+
+### Gemma translation target switches
+
+The [reviewed switch results](gemma-translation-switch-iq4.json) compare
+the deployed decoder with the retained strength-0.32 schema follow-up
+using the same 12 two-turn conversations as the LFM switch evaluation.
+
+| Surface | Correct first translations, deployed → candidate | Correct switches, deployed → candidate | Clean threads, deployed → candidate |
+|---|---:|---:|---:|
+| App | 3/6 → 3/6 | 2/6 → 1/6 | 2/6 → 1/6 |
+| MCP | 1/6 → 1/6 | 1/6 → 2/6 | 0/6 → 0/6 |
+
+The candidate gained one English-to-Simplified-Mandarin switch in MCP
+and lost an English-to-Cantonese switch in the app. Median switch
+latency rose from 268 to 277 ms. Unrequested tool calls fell from one
+to zero. The total of three correct switches in twelve conversations
+left the candidate short of the release requirement.

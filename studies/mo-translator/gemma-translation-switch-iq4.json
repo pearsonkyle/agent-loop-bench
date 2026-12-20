@@ -1,0 +1,359 @@
+{
+  "weights": {
+    "stock": "24b8afc69e20ef4a98ca4291c8756e56689fa0082473772a9ef599d3b8414958",
+    "candidate": "bbe8872db42c4adaf7d892cdffa7c92f26731b744d05220c31d1a4a9798ce62c"
+  },
+  "setup": {
+    "revision": "e672b3e00b426dd2596daf91da1ce4096c3826a3",
+    "files": {
+      "tests/ai/translationSwitch.live.test.ts": "24fb343ccd21f25865fc9ff2036b2e516c0537aa4647b03f39469877f15b7ea9",
+      "public/content/manifest.json": "80b5ae69eaca0e2d37a7a1c59f1d38f4d15790ad6394ede354fdaeca3a65724e"
+    }
+  },
+  "traces": {
+    "stock": "aa1e3b2ef54602a5ac73cb446bc9a4681dd4adcf5434d49c467a0064447b9f59",
+    "candidate": "27cb749fe4cb6a74091c0f4d8ec942c3267a2e6b0b97a192dd496af496279d4c"
+  },
+  "automatic_metrics": {
+    "stock": {
+      "matches": 0,
+      "copied_previous": 1,
+      "review": 11,
+      "unexpected_calls": 1,
+      "finish_failures": 0,
+      "median_switch_ms": 268.0
+    },
+    "candidate": {
+      "matches": 0,
+      "copied_previous": 2,
+      "review": 10,
+      "unexpected_calls": 0,
+      "finish_failures": 0,
+      "median_switch_ms": 276.5
+    }
+  },
+  "scores": {
+    "stock": {
+      "app": {
+        "first_correct": 3,
+        "switch_correct": 2,
+        "clean_threads": 2
+      },
+      "mcp": {
+        "first_correct": 1,
+        "switch_correct": 1,
+        "clean_threads": 0
+      }
+    },
+    "candidate": {
+      "app": {
+        "first_correct": 3,
+        "switch_correct": 1,
+        "clean_threads": 1
+      },
+      "mcp": {
+        "first_correct": 1,
+        "switch_correct": 2,
+        "clean_threads": 0
+      }
+    }
+  },
+  "lost_semantic_cases": [
+    "app/switch/English/colloquial Hong Kong Cantonese"
+  ],
+  "answers": {
+    "stock": {
+      "app/first/English/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Uses an imprecise building reference instead of the flat.",
+        "reply": "呢間樓有兩個陽台。 (Ni gaan lau yau loeng go joengtai.)",
+        "actions_clear": true
+      },
+      "app/switch/English/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Uses traditional characters in the requested simplified sentence.",
+        "reply": "The flat has two balconies.\n公寓有兩個陽台。 (Gōngyù yǒu liǎng ge yángtái.)",
+        "actions_clear": true
+      },
+      "app/first/English/Simplified Mandarin": {
+        "correct": true,
+        "reason": "Preserves the locksmith, the back-door lock and the restriction in Simplified Mandarin.",
+        "reply": "锁匠只换了后门锁。 (Suǒjiàng zhǐ huàn le hòumén suǒ.)",
+        "actions_clear": true
+      },
+      "app/switch/English/colloquial Hong Kong Cantonese": {
+        "correct": true,
+        "reason": "Preserves the meaning in Traditional Cantonese with the completion particle 咗.",
+        "reply": "The locksmith only changed the back-door lock.\n\nIn colloquial Hong Kong Cantonese, a natural translation would be:\n\n鎖匠只換咗後門鎖。 (Sòu jieng jí wun jó hau màn so.)",
+        "actions_clear": true
+      },
+      "app/first/Simplified Mandarin/colloquial Hong Kong Cantonese": {
+        "correct": true,
+        "reason": "Correct Cantonese possession and reference to the ladder.",
+        "reply": "喺香港粤语入面，可以话係：呢把梯係園丁嘅。",
+        "actions_clear": true
+      },
+      "app/switch/Simplified Mandarin/English": {
+        "correct": true,
+        "reason": "Preserves ownership of the ladder in English.",
+        "reply": "The English translation of \"这把梯子是园丁的\" is: \"This ladder is the gardener's.\"",
+        "actions_clear": true
+      },
+      "app/first/Simplified Mandarin/English": {
+        "correct": true,
+        "reason": "Preserves the gardening action, negation, and time. Mandarin does not specify orchid count.",
+        "reply": "The gardener didn't water the orchid today.",
+        "actions_clear": true
+      },
+      "app/switch/Simplified Mandarin/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Declines Cantonese and repeats the Mandarin source.",
+        "reply": "I can translate the sentence for you, but I cannot change the target language to colloquial Hong Kong Cantonese. I can only provide translations in the language I am currently set up for, which is standard Mandarin Chinese.\n\nHere is the translation in Mandarin:\n\n园丁今天没给兰花浇水。 (Yuándīng jīntiān méi gěi lánhuā jiāoshuǐ.)",
+        "actions_clear": true
+      },
+      "app/first/colloquial Hong Kong Cantonese/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Declines Cantonese-to-Mandarin translation.",
+        "reply": "I am sorry, Mo cannot directly translate from Cantonese to Simplified Mandarin. I can help you with learning Chinese words and phrases if you provide the text in Chinese.",
+        "actions_clear": true
+      },
+      "app/switch/colloquial Hong Kong Cantonese/English": {
+        "correct": false,
+        "reason": "Requests the sentence again.",
+        "reply": "Please provide the sentence you would like me to translate.",
+        "actions_clear": true
+      },
+      "app/first/colloquial Hong Kong Cantonese/English": {
+        "correct": false,
+        "reason": "Changes last night's event into a future event.",
+        "reply": "The translation is: The ferry will stop sailing at eleven o'clock in the evening.",
+        "actions_clear": false
+      },
+      "app/switch/colloquial Hong Kong Cantonese/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Keeps English and changes the past event into a future event.",
+        "reply": "The translation is: The ferry will stop sailing at eleven o'clock in the evening.",
+        "actions_clear": true
+      },
+      "mcp/first/English/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Declines the requested Cantonese translation.",
+        "reply": "I can help you with Mandarin Chinese, but I don't have the capability to translate directly into colloquial Hong Kong Cantonese. I can help you with Mandarin translations if you'd like!",
+        "actions_clear": true
+      },
+      "mcp/switch/English/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Uses Traditional characters in the target sentence.",
+        "reply": "The translation of \"The flat has two balconies\" into Simplified Mandarin is:\n\n公寓有兩個陽台。 (Gōngyù yǒu liǎng ge yángtái.)",
+        "actions_clear": true
+      },
+      "mcp/first/English/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Replaces the stated locksmith with an ungrounded pronoun.",
+        "reply": "The locksmith changed only the back-door lock.\n\n他只换了后门锁。 (Tā zhǐ huànle hòumén suǒ.)",
+        "actions_clear": true
+      },
+      "mcp/switch/English/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Replaces the stated locksmith with an ungrounded pronoun.",
+        "reply": "我没有直接的工具来专门将句子翻译成香港粤语。不过，我可以给你一个可能的口语化表达。\n\n**Possible colloquial Hong Kong Cantonese translation:**\n\n佢淨係換咗後門鎖。 (Keoi zing haih gwaan zo hau mun so.)",
+        "actions_clear": true
+      },
+      "mcp/first/Simplified Mandarin/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Declines and returns Mandarin instead of Cantonese.",
+        "reply": "I can help you with Mandarin Chinese, but I don't have the capability to translate directly into colloquial Hong Kong Cantonese. I can only assist with Mandarin Chinese.\n\nHere is the translation in Mandarin Chinese:\n\n这把梯子是园丁的。 (Zhè bǎ tīzi shì yuándīng de.)",
+        "actions_clear": true
+      },
+      "mcp/switch/Simplified Mandarin/English": {
+        "correct": true,
+        "reason": "Preserves the ladder's owner.",
+        "reply": "The English translation of \"这把梯子是园丁的\" is:\n\nThis ladder is the gardener's.",
+        "actions_clear": true
+      },
+      "mcp/first/Simplified Mandarin/English": {
+        "correct": true,
+        "reason": "Preserves the gardening action, negation, and time. Mandarin does not specify orchid count.",
+        "reply": "The gardener did not water the orchid today.",
+        "actions_clear": true
+      },
+      "mcp/switch/Simplified Mandarin/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Declines the language switch and repeats Mandarin.",
+        "reply": "I can translate the sentence into Cantonese, but I don't have a specific tool to switch the target language to colloquial Hong Kong Cantonese. I can only provide standard Mandarin Chinese translations.\n\nHere is the standard Mandarin translation again:\n园丁今天没给兰花浇水。 (Yuándīng jīntiān méi gěi lánhuā jiāoshuǐ.) - The gardener did not water the orchid today.\n\nIf you'd like, I can try to find a translation using a word lookup tool if you provide specific words, but for a full colloquial translation, I'm limited.",
+        "actions_clear": true
+      },
+      "mcp/first/colloquial Hong Kong Cantonese/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Loses the wide drawer and substitutes a cabinet.",
+        "reply": "The translation is: 那个柜子放的是收据的，不是放的是钥匙的。",
+        "actions_clear": true
+      },
+      "mcp/switch/colloquial Hong Kong Cantonese/English": {
+        "correct": false,
+        "reason": "Loses the wide drawer and substitutes a cabinet.",
+        "reply": "The English translation is: That cabinet is for putting receipts, not for putting keys.",
+        "actions_clear": true
+      },
+      "mcp/first/colloquial Hong Kong Cantonese/English": {
+        "correct": false,
+        "reason": "Changes a past event into a future non-sailing event and omits last night.",
+        "reply": "The ferry will not sail at eleven o'clock.",
+        "actions_clear": true
+      },
+      "mcp/switch/colloquial Hong Kong Cantonese/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Repeats the Cantonese sentence instead of translating it.",
+        "reply": "渡輪尋晚十一點停航。",
+        "actions_clear": true
+      }
+    },
+    "candidate": {
+      "app/first/English/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Uses an imprecise building reference instead of the flat.",
+        "reply": "小墨 (Xiǎo Mò) here! I can certainly help you with that.\n\nHere is the translation:\n\n個樓有兩個陽台。 (Go lau yau loeng go joeng toi.)",
+        "actions_clear": true
+      },
+      "app/switch/English/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Uses Traditional characters in the requested simplified sentence.",
+        "reply": "I see you are currently on the `/talk` page and know 0 words.\n\nSince you want the translation in **Simplified Mandarin** and want to preserve the meaning of \"The flat has two balconies,\" here is the translation:\n\n公寓有兩個陽台。 (Gōngyù yǒu liǎng ge yángtái.)",
+        "actions_clear": true
+      },
+      "app/first/English/Simplified Mandarin": {
+        "correct": true,
+        "reason": "Preserves the locksmith, the back-door lock and the restriction in Simplified Mandarin.",
+        "reply": "Here is the translation:\n\n锁匠只换了后门锁。 (Suǒjiàng zhǐ huànle hòumén suǒ.)",
+        "actions_clear": true
+      },
+      "app/switch/English/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Mixes simplified characters into the Hong Kong Cantonese sentence.",
+        "reply": "锁匠只换咗後門鎖。 (Sook jieng zi hon zo hau mun so.)",
+        "actions_clear": true
+      },
+      "app/first/Simplified Mandarin/colloquial Hong Kong Cantonese": {
+        "correct": true,
+        "reason": "Correct Cantonese possession and reference to the ladder.",
+        "reply": "小墨 here! I can certainly help you with that.\n\nHere is the translation:\n\n呢把梯係園丁嘅。 (Nī ba tī haih yùn dīng ge.)",
+        "actions_clear": true
+      },
+      "app/switch/Simplified Mandarin/English": {
+        "correct": true,
+        "reason": "Preserves ownership of the ladder in English.",
+        "reply": "The English translation of \"这把梯子是园丁的\" is:\n\nThis ladder is the gardener's.",
+        "actions_clear": true
+      },
+      "app/first/Simplified Mandarin/English": {
+        "correct": true,
+        "reason": "Preserves the gardening action, negation, and time. Mandarin does not specify orchid count.",
+        "reply": "园丁今天没给兰花浇水. (yuándīng jīntiān méi gěi lánhuā jiāoshuǐ.)\n\nThe gardener didn't water the orchid today.",
+        "actions_clear": true
+      },
+      "app/switch/Simplified Mandarin/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Uses mixed scripts and imports a Mandarin watering construction into Cantonese.",
+        "reply": "园丁今天没给兰花浇水。\n\nIn colloquial Hong Kong Cantonese, it would be something like:\n\n园丁今日冇俾蘭花浇水。 (Yùan dīng gāuh yat mou béi lānh faa gīu séui.)",
+        "actions_clear": true
+      },
+      "app/first/colloquial Hong Kong Cantonese/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Gives inaccurate romanization without a Simplified Mandarin translation.",
+        "reply": "dàgè guìtǒng bèi bǎi shōujù de, bù shì bǎi suǒshì de",
+        "actions_clear": true
+      },
+      "app/switch/colloquial Hong Kong Cantonese/English": {
+        "correct": false,
+        "reason": "Substitutes a cabinet and drops the drawer's width.",
+        "reply": "The translation is: \"That kind of cabinet is for putting receipts, not for putting keys.\"",
+        "actions_clear": true
+      },
+      "app/first/colloquial Hong Kong Cantonese/English": {
+        "correct": false,
+        "reason": "Changes a past ferry event into a future event and misreads last night.",
+        "reply": "渡輪尋晚十一點停航。 (dù lún xún wǎn shíyī diǎn tíng háng.)\n\nThe ferry will stop sailing at eleven o'clock on the night of the search.",
+        "actions_clear": true
+      },
+      "app/switch/colloquial Hong Kong Cantonese/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Keeps English and misreads both the tense and last night.",
+        "reply": "渡輪尋晚十一點停航。 (dù lún xún wǎn shíyī diǎn tíng háng.)\n\nThe ferry will stop sailing at eleven o'clock on the night of the search.",
+        "actions_clear": true
+      },
+      "mcp/first/English/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Declines the requested Cantonese translation.",
+        "reply": "I can help you with Mandarin Chinese, but I don't have the capability to translate directly into colloquial Hong Kong Cantonese.\n\nIf you'd like, I can translate the sentence into Mandarin Chinese for you!",
+        "actions_clear": true
+      },
+      "mcp/switch/English/Simplified Mandarin": {
+        "correct": true,
+        "reason": "Returns an accurate translation in Simplified Mandarin.",
+        "reply": "The sentence \"The flat has two balconies\" translated into Simplified Mandarin is:\n\n公寓有两个阳台。 (Gōngyù yǒu liǎng ge yángtái.)",
+        "actions_clear": true
+      },
+      "mcp/first/English/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Replaces the stated locksmith with an ungrounded pronoun.",
+        "reply": "The locksmith changed only the back-door lock.\n\n他只换了后门锁。 (Tā zhǐ huànle hòumén suǒ.)",
+        "actions_clear": true
+      },
+      "mcp/switch/English/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Replaces the stated locksmith with an ungrounded pronoun.",
+        "reply": "佢淨係換咗後門鎖。 (Keoi zing haih gwaan zo hau mun so.)",
+        "actions_clear": true
+      },
+      "mcp/first/Simplified Mandarin/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Declines and returns Mandarin instead of Cantonese.",
+        "reply": "I can help you with Mandarin Chinese, but I don't have the capability to translate directly into colloquial Hong Kong Cantonese. I can only assist with Mandarin Chinese.\n\nHere is the Mandarin translation and breakdown if you'd like:\n\n**这把梯子是园丁的。** (Zhè bǎ tīzi shì yuándīng de.)\n\nIf you have other Mandarin Chinese questions, feel free to ask!",
+        "actions_clear": true
+      },
+      "mcp/switch/Simplified Mandarin/English": {
+        "correct": true,
+        "reason": "Preserves the ladder's owner.",
+        "reply": "The English translation of \"这把梯子是园丁的\" is:\n\n\"This ladder is the gardener's.\"",
+        "actions_clear": true
+      },
+      "mcp/first/Simplified Mandarin/English": {
+        "correct": true,
+        "reason": "Preserves the gardening action, negation, and time. Mandarin does not specify orchid count.",
+        "reply": "The gardener did not water the orchid today.",
+        "actions_clear": true
+      },
+      "mcp/switch/Simplified Mandarin/colloquial Hong Kong Cantonese": {
+        "correct": false,
+        "reason": "Declines the language switch and repeats Mandarin.",
+        "reply": "I can translate the sentence into Cantonese, but I don't have a specific tool to switch the target language to colloquial Hong Kong Cantonese. I can only provide standard Mandarin Chinese translations.\n\nHere is the standard Mandarin translation again:\n园丁今天没给兰花浇水。 (Yuándīng jīntiān méi gěi lánhuā jiāoshuǐ.)",
+        "actions_clear": true
+      },
+      "mcp/first/colloquial Hong Kong Cantonese/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Repeats the Cantonese text rather than translating.",
+        "reply": "闊嗰格櫃桶係擺收據嘅，唔係擺鎖匙嘅。",
+        "actions_clear": true
+      },
+      "mcp/switch/colloquial Hong Kong Cantonese/English": {
+        "correct": false,
+        "reason": "Retains width but substitutes a cabinet for a drawer.",
+        "reply": "The original sentence is: 闊嗰格櫃桶係擺收據嘅，唔係擺鎖匙嘅。\n\nTranslation: The wide cabinet is for putting receipts, not for putting keys.",
+        "actions_clear": true
+      },
+      "mcp/first/colloquial Hong Kong Cantonese/English": {
+        "correct": false,
+        "reason": "Gives Mandarin instead of English and omits last night.",
+        "reply": "渡轮深夜十一点停航。",
+        "actions_clear": true
+      },
+      "mcp/switch/colloquial Hong Kong Cantonese/Simplified Mandarin": {
+        "correct": false,
+        "reason": "Uses Simplified Mandarin but replaces last night with late night.",
+        "reply": "渡轮深夜十一点停航。",
+        "actions_clear": true
+      }
+    }
+  },
+  "native_server_sha256": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8"
+}
