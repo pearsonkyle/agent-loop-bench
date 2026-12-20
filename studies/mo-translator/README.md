@@ -769,3 +769,11 @@ checkpoints each preferred 24 of 52 correct Cantonese-target answers.
 With the new captions, the final checkpoint lost six previously correct
 first-token decisions across development. The earlier run lost seven.
 Neither full checkpoint qualified for export.
+
+The update-321 caption checkpoint at 18% strength advanced to diagnostics.
+Its core translation score was 26/48, equal to deployed LFM, and transfer
+rose from 17/72 to 18/72. Both scored zero on English-to-Cantonese and
+Mandarin-to-Cantonese. Loop Bench was unchanged at 6/12 in English and
+improved from 3/12 to 4/12 in Mandarin. Mandarin tool calls fell from
+49 to 43 and loops stayed at two. The Mandarin configuration task
+regressed. The checkpoint failed the translation and Loop Bench gates.
