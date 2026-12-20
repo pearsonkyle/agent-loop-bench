@@ -754,3 +754,10 @@ pin both model packages. The decoder and projector hashes in each site
 match Hugging Face's file metadata at the pinned revisions. The combined
 downloads are about 2.98 GB for Gemma and 1.26 GB for LFM. This verifies
 the published artifacts used as baselines for the comparisons above.
+
+The [output-boundary follow-up](gemma-32k-output-boundary.json) rejected
+answers that surrounded the correct translation with copied source text
+or adjacent details. It retained 4/6 uncached 32K passes, equal to the
+excerpt-only candidate and above the deployed model's 3/6. Both long
+translation responses still included extra text. The median native time
+was approximately 8.10 seconds, in line with the excerpt-only candidate.

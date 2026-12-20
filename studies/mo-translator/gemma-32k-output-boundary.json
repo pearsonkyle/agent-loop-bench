@@ -1,0 +1,151 @@
+{
+  "intervention": "Same six training passages and preferred completions. Rejected answers contain copied source text or neighboring details around a correct translation.",
+  "status": "withheld after native translation comparison",
+  "weights": {
+    "stock": "24b8afc69e20ef4a98ca4291c8756e56689fa0082473772a9ef599d3b8414958",
+    "excerpt_only": "2c2d6db221bca36aaf1d81707ea0db97530c1c2323ddd49dd2959badc7913856",
+    "extra_text": "10ffcabc6d4bc3d69ba68f6c4d53a6663b6a39291922d341958161b9de782c3a"
+  },
+  "development": {
+    "qualified": true,
+    "scope": "Paired development preferences for private export eligibility",
+    "target": {
+      "guide": {
+        "before": 56,
+        "after": 56,
+        "total": 60
+      },
+      "translation": {
+        "before": 87,
+        "after": 88,
+        "total": 120
+      },
+      "schema": {
+        "before": 18,
+        "after": 18,
+        "total": 18
+      }
+    },
+    "protected_losses": [],
+    "previous": 289,
+    "trained": 290,
+    "protected_reference_total": 340,
+    "total": 340,
+    "adapter_sha256": "7b2a19990537633eea28d808ffe38a950b9076514ffc348f920cb99bbf1b6878"
+  },
+  "server_sha256": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+  "trace_receipts": {
+    "excerpt_only": "a82f1d0c46e41e2a41a6d92be6cd17ca7db0ef86afa38690328cd00a5fe0f3b0",
+    "extra_text": "f0726a9a291a1f3d85c95bfc6c7dfc61fb31ccabcaca24196355904fab4afa08"
+  },
+  "cases": [
+    {
+      "case": "begin",
+      "request_sha256": "5aa06198c9e83fda8647cc5d74b4edb3ae3c4f82ff0e2694128b56d1a730fe89",
+      "prompt_tokens": 32608,
+      "passes": {
+        "stock": true,
+        "excerpt_only": true,
+        "extra_text": true
+      },
+      "elapsed_ms": {
+        "stock": 7754,
+        "excerpt_only": 7772,
+        "extra_text": 7781
+      }
+    },
+    {
+      "case": "middle",
+      "request_sha256": "937f4c34a506ff90ece835f4e72a1660a6049bca2fb2c9027543b08f5c27fc2c",
+      "prompt_tokens": 32607,
+      "passes": {
+        "stock": true,
+        "excerpt_only": true,
+        "extra_text": true
+      },
+      "elapsed_ms": {
+        "stock": 7788,
+        "excerpt_only": 7762,
+        "extra_text": 7763
+      }
+    },
+    {
+      "case": "end",
+      "request_sha256": "159432884b4c047cb6177f7b46f184f3c27cbfaf3f5d0e7a3452303f14a6b976",
+      "prompt_tokens": 32608,
+      "passes": {
+        "stock": false,
+        "excerpt_only": true,
+        "extra_text": true
+      },
+      "elapsed_ms": {
+        "stock": 7924,
+        "excerpt_only": 7895,
+        "extra_text": 7918
+      }
+    },
+    {
+      "case": "translation",
+      "request_sha256": "36cdb676e740e10b479915e06c8ece604087004a6e72e2a604f726623a00f157",
+      "prompt_tokens": 32609,
+      "passes": {
+        "stock": false,
+        "excerpt_only": false,
+        "extra_text": false
+      },
+      "elapsed_ms": {
+        "stock": 8746,
+        "excerpt_only": 8733,
+        "extra_text": 8640
+      }
+    },
+    {
+      "case": "negation",
+      "request_sha256": "b893492edeb2690ca3c2bcdb1ba770dbd905ee49edb5e6dde0a7c1949b0e041e",
+      "prompt_tokens": 32608,
+      "passes": {
+        "stock": false,
+        "excerpt_only": false,
+        "extra_text": false
+      },
+      "elapsed_ms": {
+        "stock": 8486,
+        "excerpt_only": 8348,
+        "extra_text": 8332
+      }
+    },
+    {
+      "case": "tool",
+      "request_sha256": "a32b24b99c3f35c48575c8c7ab1817b690d9155bbf9d315f360dbb61a782b3b4",
+      "prompt_tokens": 32614,
+      "passes": {
+        "stock": true,
+        "excerpt_only": true,
+        "extra_text": true
+      },
+      "elapsed_ms": {
+        "stock": 8346,
+        "excerpt_only": 8289,
+        "extra_text": 8272
+      }
+    }
+  ],
+  "strict_failures": {
+    "translation": "Correct target passage with a source-language heading, echoed text and unrelated data.",
+    "negation": "Correct target sentence with an extra source sentence and translation label."
+  },
+  "summary": {
+    "stock": {
+      "passes": 3,
+      "median_ms": 8135.0
+    },
+    "excerpt_only": {
+      "passes": 4,
+      "median_ms": 8092.0
+    },
+    "extra_text": {
+      "passes": 4,
+      "median_ms": 8095.0
+    }
+  }
+}
