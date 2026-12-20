@@ -1,0 +1,60 @@
+{
+  "checked_at": "2026-12-20T13:55:28.788268+00:00",
+  "hosting": {
+    "github_pages": {
+      "origin": "https://pearsonkyle.github.io/learn-chinese-for-free/",
+      "revision": "845902dd51c72da6ac242bcece2403257423fabb",
+      "browser_chunks": {
+        "assets/index-CYOxK35f.js": "573ff3dedfd6dbe06281893d5a3d26a74b66fa639b7ee46ec0d69703dde48eb1"
+      }
+    },
+    "hugging_face_space": {
+      "origin": "https://pearsonkyle-learn-chinese-for-free.static.hf.space/",
+      "revision": "845902dd51c72da6ac242bcece2403257423fabb",
+      "browser_chunks": {
+        "assets/index-Db5V-cNH.js": "afbf87f15695ab8e3c38137fda3204df20757d46bfd89b9bd1031444ab69ad01"
+      }
+    }
+  },
+  "weights": {
+    "gemma": {
+      "repo": "pearsonkyle/gemma4-e2b-translator-iq4-xs-gguf",
+      "revision": "0d669e0ad9493a3d92ac761c4ba7fa8ea14fe7b5",
+      "files": [
+        {
+          "role": "model",
+          "path": "Gemma-4-E2B-it-IQ4_XS.gguf",
+          "size": 2624106176,
+          "sha256": "24b8afc69e20ef4a98ca4291c8756e56689fa0082473772a9ef599d3b8414958"
+        },
+        {
+          "role": "mmproj",
+          "path": "mmproj-Gemma-4-E2B-it-IQ4_XS-A5.gguf",
+          "size": 356814688,
+          "sha256": "4f600a6e367306c56d535860e03618931a5cea458d12ba4fb3357259d0ea9788"
+        }
+      ],
+      "bytes": 2980920864
+    },
+    "lfm": {
+      "repo": "pearsonkyle/lfm3-omni-2b-translator-iq4-xs-gguf",
+      "revision": "8686526f3ef31dd1e9667ed6fbb8e5a0bb16919b",
+      "files": [
+        {
+          "role": "model",
+          "path": "LFM3-Omni-2B-IQ4_XS.gguf",
+          "size": 1003802816,
+          "sha256": "832b275b8a5429b956da1692019871edc87addb08424a0b16e9c3c075e466498"
+        },
+        {
+          "role": "mmproj",
+          "path": "mmproj-LFM3-Omni-2B-IQ4_XS.gguf",
+          "size": 255818272,
+          "sha256": "03b0a5aa1903c2e33b3743363fb4f9df0a18a013d2386f98230e8fbba8681829"
+        }
+      ],
+      "bytes": 1259621088
+    }
+  },
+  "same_site_revision": true
+}

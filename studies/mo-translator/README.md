@@ -747,3 +747,10 @@ from 723 to 96 ms and LFM's from 907 to 84 ms. Unrequested tool calls
 dropped from 3 to zero for Gemma and from 39 to zero for LFM. The same
 deployed weights ran in both arms. Errors in terminology, time and
 language variety remain.
+
+The [deployment receipt](published-baseline-hosts.json) records the live
+GitHub Pages and Hugging Face Space revisions and the browser chunks that
+pin both model packages. The decoder and projector hashes in each site
+match Hugging Face's file metadata at the pinned revisions. The combined
+downloads are about 2.98 GB for Gemma and 1.26 GB for LFM. This verifies
+the published artifacts used as baselines for the comparisons above.
