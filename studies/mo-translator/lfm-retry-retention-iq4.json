@@ -3086,6 +3086,169 @@
         }
       },
       "receipt_sha256": "81f06285d593569612c559772457359c6757049b5802c4cdae389d1efdccbf9b"
+    },
+    "site_workflows": {
+      "app": "340e633631613458f652d88d4e924e9ebf98b419",
+      "weights": {
+        "stock": "832b275b8a5429b956da1692019871edc87addb08424a0b16e9c3c075e466498",
+        "candidate": "01e7788619d9b1371e39bfc1c9027e4fd780dab9917a299b2466fdc0df672606"
+      },
+      "runtime": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+      "workflows": {
+        "baseline": {
+          "app": {
+            "passed": 12,
+            "effects": 12,
+            "calls": 18,
+            "requests": 30,
+            "tokens": 655,
+            "median_ms": 479.0
+          },
+          "mcp": {
+            "passed": 12,
+            "effects": 12,
+            "calls": 18,
+            "requests": 30,
+            "tokens": 609,
+            "median_ms": 463.0
+          }
+        },
+        "candidate": {
+          "app": {
+            "passed": 12,
+            "effects": 12,
+            "calls": 18,
+            "requests": 30,
+            "tokens": 648,
+            "median_ms": 490.5
+          },
+          "mcp": {
+            "passed": 12,
+            "effects": 12,
+            "calls": 18,
+            "requests": 30,
+            "tokens": 599,
+            "median_ms": 445.0
+          }
+        },
+        "efficient": false,
+        "lost": [],
+        "cleared": false
+      },
+      "threads": {
+        "baseline": {
+          "passed": 12,
+          "steps": [
+            "app/reading",
+            "app/save",
+            "app/recall",
+            "app/correct",
+            "app/note",
+            "app/guide",
+            "mcp/reading",
+            "mcp/save",
+            "mcp/recall",
+            "mcp/correct",
+            "mcp/note",
+            "mcp/export"
+          ],
+          "requests": 24,
+          "calls": 12,
+          "tokens": 37040,
+          "median_ms": 374.0,
+          "bounded": true
+        },
+        "candidate": {
+          "passed": 12,
+          "steps": [
+            "app/reading",
+            "app/save",
+            "app/recall",
+            "app/correct",
+            "app/note",
+            "app/guide",
+            "mcp/reading",
+            "mcp/save",
+            "mcp/recall",
+            "mcp/correct",
+            "mcp/note",
+            "mcp/export"
+          ],
+          "requests": 24,
+          "calls": 12,
+          "tokens": 36869,
+          "median_ms": 353.5,
+          "bounded": true
+        },
+        "efficient": true,
+        "lost": [],
+        "cleared": true
+      },
+      "localized_guide": {
+        "app": "6fe2fbe7cf59cab492a7d0c28618aea448abd9db",
+        "stock": {
+          "transcript-reader/guidance": false,
+          "transcript-reader/followup": false,
+          "trace-pitch/guidance": false,
+          "trace-pitch/followup": false,
+          "preview-move/guidance": true,
+          "preview-move/followup": true
+        },
+        "candidate": {
+          "transcript-reader/guidance": false,
+          "transcript-reader/followup": false,
+          "trace-pitch/guidance": false,
+          "trace-pitch/followup": false,
+          "preview-move/guidance": true,
+          "preview-move/followup": true
+        },
+        "losses": [],
+        "gains": []
+      },
+      "review_receipts": {
+        "app": "91b76e6d72dc6cef3f971a94bc28f006d3e65411",
+        "lost": [
+          "zh-Hans/mcp/recall",
+          "zh-Hans/mcp/save"
+        ],
+        "stock": {
+          "turns": {
+            "zh-Hans/app/save": false,
+            "zh-Hans/app/recall": true,
+            "zh-Hant/app/save": false,
+            "zh-Hant/app/recall": false,
+            "zh-Hans/mcp/save": true,
+            "zh-Hans/mcp/recall": true,
+            "zh-Hant/mcp/save": false,
+            "zh-Hant/mcp/recall": false
+          },
+          "passed": 3,
+          "complete_conversations": 1,
+          "followup_writes": 0,
+          "followup_calls": 3,
+          "completion_tokens": 1097,
+          "median_turn_ms": 916.0
+        },
+        "candidate": {
+          "turns": {
+            "zh-Hans/app/save": false,
+            "zh-Hans/app/recall": true,
+            "zh-Hant/app/save": false,
+            "zh-Hant/app/recall": false,
+            "zh-Hans/mcp/save": false,
+            "zh-Hans/mcp/recall": false,
+            "zh-Hant/mcp/save": false,
+            "zh-Hant/mcp/recall": false
+          },
+          "passed": 1,
+          "complete_conversations": 0,
+          "followup_writes": 0,
+          "followup_calls": 3,
+          "completion_tokens": 967,
+          "median_turn_ms": 801.0
+        }
+      },
+      "receipt_sha256": "269d807bf289762f1fecac96d4a02a47236e64258b50de3e4ab65e033df5c16b"
     }
   },
   "focused_continuation_development": {

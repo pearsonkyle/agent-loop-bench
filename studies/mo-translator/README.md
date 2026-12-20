@@ -827,6 +827,9 @@ testing with no protected development losses. It matched the earlier
 caption adapter on core translation (26/48), transfer (18/72), and
 English and Mandarin Loop Bench success (6/12 and 4/12). Both adapters
 scored zero on English-to-Cantonese and Mandarin-to-Cantonese translation.
+The standalone-prompt adapter matched stock on all 24 main app and MCP
+workflows and all 12 threaded steps. The separate review-receipt test
+fell from 3/8 to 1/8 after both Simplified Chinese MCP turns regressed.
 
 The focused LFM continuation started from the retained retry adapter.
 Across the same 352 development cases, preferred answers rose from 187
