@@ -185,9 +185,33 @@ def build_board(results: Path | str, generated: str | None = None) -> dict:
     _assign_ranks(entries, recs)
     generated = generated or dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     present = sorted({s["suite"] for e in entries for s in e["suites"]})
-    return {"name": BOARD_NAME, "generated_utc": generated, "edition": load_json(results / submit.EDITION_FILE),
-            "min_samples": MIN_SAMPLES, "entries": entries,
-            "extra_suites": {name: EXTRA_SUITES.get(name, "") for name in present}}
+    board = {"name": BOARD_NAME, "generated_utc": generated, "edition": load_json(results / submit.EDITION_FILE),
+             "min_samples": MIN_SAMPLES, "entries": entries,
+             "extra_suites": {name: EXTRA_SUITES.get(name, "") for name in present}}
+    external = results / HARNESS_BOARD_FILE
+    if external.is_file():
+        board["harness_board"] = check_harness_board(load_json(external))
+    return board
+
+
+HARNESS_BOARD_FILE = "_external/harness-leaderboard.json"
+
+
+def check_harness_board(summary: dict) -> dict:
+    """Check the shape of ``alb harness-board summary`` output before it reaches the Space."""
+    from agent_loop_bench.atif import _NAME
+
+    rate_keys = ("tool_loop", "stuck", "pass")
+    for b in summary.get("benchmarks", []):
+        if not _NAME.match(str(b)):
+            raise ValueError(f"{HARNESS_BOARD_FILE}: unexpected benchmark name {b!r}")
+    for row in summary.get("harnesses", []):
+        if not _NAME.match(str(row.get("harness"))):
+            raise ValueError(f"{HARNESS_BOARD_FILE}: unexpected harness name {row.get('harness')!r}")
+        for bench, cell in row.get("cells", {}).items():
+            if bench not in summary["benchmarks"] or any(not isinstance(cell.get(k), dict) for k in rate_keys):
+                raise ValueError(f"{HARNESS_BOARD_FILE}: malformed cell {row['harness']}/{bench}")
+    return summary
 
 
 def _how(x: dict) -> dict:
