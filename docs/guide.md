@@ -44,7 +44,8 @@ stopped.
 
 Harness dependencies: `pip install -e '.[openai-agents,mini-swe]'` installs the OpenAI Agents SDK
 and mini-swe-agent; pi is `npm i -g @mariozechner/pi-coding-agent` (or point `--pi-cli` / `PI_CLI` at
-its `cli.js`). The `bare` harness needs nothing.
+its `cli.js`). squishy is `pip install squishy` (or set `SQUISHY_CLI` to the command that starts
+it). The `bare` harness needs nothing.
 
 > **The agent runs shell commands.** Every harness executes what the model writes. Run it in a
 > throwaway container or VM: a looping model has already filled a disk and exhausted a pid limit

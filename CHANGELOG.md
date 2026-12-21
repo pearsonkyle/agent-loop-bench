@@ -16,6 +16,11 @@ Edition 0.1: scores and ranks are unchanged.
   33,128 trials of 25 harnesses on Terminal-Bench 2.1 and DeepSWE v1.1 (that board's release
   v0.1.20, attempt 1). Method and limits: [docs/harness-loops.md](docs/harness-loops.md).
 - The page switch wraps on narrow screens instead of overflowing.
+- New harness `squishy`: the [squishy](https://github.com/pearsonkyle/squishy) CLI, run as
+  `squishy --yolo --no-sessions -m <prompt>` with the attempt's turn cap, context window and reply
+  cap. Found with `python -m squishy`, or set `SQUISHY_CLI` to a command line. Each attempt gets its
+  own `HOME`, and proxy and CA-bundle variables are dropped because the endpoint is the local
+  logging proxy and the attempt's sandbox can hide the bundle file. No MCP support.
 
 ## 0.8.0
 
