@@ -4,14 +4,15 @@ Weight-space programming means changing a few weights by hand (scaling what sing
 write, or removing one direction) instead of training, and keeping the edit if a measurement
 improves. Published work reports that edits this small remove repetition loops in small models.
 This note records what happened when we tried to reproduce one such result and to extend the
-method to the three small models we benchmark.
+method to the small models we benchmark.
 
 **Short answer.** In our tests no edit reduced looping beyond what an edit of the same size at
-random positions does, on any of the three models, for either kind of loop. We did not
+random positions does, on any of the four models, for either kind of loop. We did not
 reproduce the published Gemma 4 E2B result. We tested nothing larger than Gemma 4 E4B, so this
 says nothing about models above about 5B parameters.
 
-Models: Ternary Bonsai 2 2B (Q2_0), Gemma 4 E2B and E4B (QAT Q4_0 GGUF). Everything ran on 4 CPU
+Models: Ternary Bonsai 2 2B (Q2_0), Gemma 4 E2B and E4B (QAT Q4_0 GGUF), and, in section 7,
+LFM3-1.7B (QAD Q4_0 GGUF). Everything ran on 4 CPU
 cores through llama.cpp. Intervals are 95%, from resampling whole prompts or tasks.
 
 ## Two kinds of loop
@@ -253,9 +254,64 @@ The edit does not help in agent tasks. It solves about as many tasks, and it loo
 though it recovers from those loops as often as the unedited model. The entry is on the board as
 `gemma-4-e2b-qat-q4_0-published-edit` and on the Space's Edits page.
 
+## 7. LFM3-1.7B: guided neuron edits and patching against repeated tool calls
+
+LFM3-1.7B (Liquid's QAD Q4_0) loops more than any other text model on the board: in the ranked
+setting it repeats itself in 36% of attempts and stays stuck in 26%. Its 24 layers mix 13
+short-convolution blocks with 11 attention blocks, so it is also a different architecture from
+the three models above. Both tests below use its recommended sampling (temperature 0.1,
+top_k 50), where it loops most.
+
+**Steps.** From its recorded ranked runs we rendered 40 pairs of agent steps from 10 tasks: a
+futile step (every available tool call had already been made, and the model repeated one)
+and a productive step from the same session.
+
+### Guided edits with random controls
+
+The tasks were split in half. On the dev half we took, per layer, the direction from the mean
+productive state to the mean futile state (residual at the last prompt token). For each MLP
+neuron we scored how much its output column in `ffn_down` writes along that direction, and
+zeroed the top 3 or top 10 per layer in one band of six layers. Each guided edit has a control
+that zeroes the same number of random neurons in the same layers. All edits were scored on the
+held-out half: 18 futile steps × 3 seeds = 54 replies per condition. Intervals are 95%
+bootstrap intervals over tasks.
+
+| Layers | Neurons per layer | Guided: repeat / new call | Random: repeat / new call | New calls, guided − random |
+|---|---|---|---|---|
+| unedited | | 93% / 7% | | |
+| 0–5 | 3 | 100% / 0% | 98% / 2% | −2 (−6 to 0) |
+| 0–5 | 10 | 96% / 4% | 98% / 2% | +2 (0 to +6) |
+| 6–11 | 3 | 100% / 0% | 93% / 7% | −7 (−18 to 0) |
+| 6–11 | 10 | 93% / 7% | 98% / 2% | +6 (0 to +18) |
+| 12–17 | 3 | 91% / 9% | 94% / 6% | +4 (0 to +9) |
+| 12–17 | 10 | 89% / 11% | 93% / 7% | +4 (0 to +9) |
+| 18–23 | 3 | 93% / 7% | 98% / 2% | +6 (0 to +18) |
+| 18–23 | 10 | 96% / 4% | 91% / 9% | −6 (−12 to 0) |
+
+No edit stopped LFM3 repeating: every condition repeats on 89–100% of replies, and no reply in
+any condition ended without a tool call. The largest guided gain over its control is 4 to 6
+points, within the spread of the random controls themselves (−6 to +2 against the unedited
+model), and two of the eight guided edits did worse than their control.
+
+### Activation patching
+
+As in section 4, we overwrote the residual at the last prompt token of a futile step, one layer
+at a time (layers 4, 7, 11, 14, 18 and 22 of 24), with the residual from the productive step of
+the same session ("same"), from another session's productive step ("other"), or from another
+futile step (the control). 20 pairs from 7 tasks.
+
+Unpatched, the model repeats on 19 of 20 steps. Under every patch at every layer it repeats on
+19 or 20 of 20, and no patch differs from the control by more than one step (5 points, interval
+0 to +18). Unlike Gemma 4 E2B, no layer even turns repeats into replies without a tool call.
+
+**Conclusion.** In LFM3-1.7B we found no layer whose state, and no set of MLP neurons whose
+weights, move the model away from repeating a call at a futile step. For this model the change
+that does cut looping is in sampling: temperature 0.7 to 1.0 halved its loop rate without
+losing solved tasks ([lfm3-sampling.md](lfm3-sampling.md)).
+
 ## What this does and does not show
 
-- In our setup the method did not work on any of the three models, including the one case
+- In our setup the method did not work on any of the four models, including the one case
   where a specific published edit could be tested directly.
 - A direction or a set of neurons that separates looping from non-looping states was readable
   in every model. Editing along it did not change behaviour more than a random edit. Readable
@@ -274,6 +330,8 @@ Limits, each of which could explain a failed reproduction:
 - Base rates are low on E2B (12 of 64), so only a large effect would be visible. The paper's
   claim (to zero) is large enough that we would expect to see it.
 - One seed set, 64 generations per condition, reasoning off only.
+- LFM3-1.7B was tested only at temperature 0.1 and only on futile steps, with one direction
+  per layer from 14 dev pairs.
 - Nothing above E4B was run, so whether the method works on larger models is open.
 - Other published weight-space results (for example removing a direction from two layers of a
   0.8B model to stop reasoning loops) were not tested.
