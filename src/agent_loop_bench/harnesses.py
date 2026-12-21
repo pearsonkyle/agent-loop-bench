@@ -8,6 +8,7 @@ in -- a short system prompt, a handful of tools, clipped tool output:
 ``openai-agents``          OpenAI Agents SDK ``Agent`` with four function tools
 ``openai-agents-sandbox``  OpenAI Agents SDK ``SandboxAgent`` with the ``Shell`` capability
 ``mini-swe``               mini-swe-agent ``DefaultAgent`` on a local environment (bash only)
+``squishy``               the squishy CLI (``squishy --yolo -m``); trims and folds history for small windows
 
 Each adapter is ``run(prompt, workspace, base_url, cfg) -> HarnessResult`` plus ``available()``.
 Heavy SDKs are imported inside ``run``. The base URL is the logging proxy's, which also enforces
@@ -499,6 +500,53 @@ def run_mini_swe(prompt: str, ws: Path, base_url: str, cfg: HarnessConfig) -> Ha
     return HarnessResult(exit_, status, final=str(info.get("submission") or "")[:20000])
 
 
+# -------------------------------------------------------------------------------------------------
+# squishy
+# -------------------------------------------------------------------------------------------------
+def _squishy_command() -> list[str] | None:
+    """``$SQUISHY_CLI`` (a command line), else ``python -m squishy`` when squishy is importable."""
+    spec = os.environ.get("SQUISHY_CLI")
+    if spec:
+        return spec.split()
+    import importlib.util
+    return [sys.executable, "-m", "squishy"] if importlib.util.find_spec("squishy") else None
+
+
+def run_squishy(prompt: str, ws: Path, base_url: str, cfg: HarnessConfig) -> HarnessResult:
+    cmd = _squishy_command()
+    if cmd is None:
+        return HarnessResult("error", "squishy not found (pip install squishy, or set SQUISHY_CLI)")
+    home = tempfile.mkdtemp(prefix="squishy-home-", dir=ws.parent)  # no sessions or config leak between attempts
+    env = shell_env()
+    # The endpoint is the local logging proxy: drop proxy and CA-bundle settings, whose files the
+    # attempt's sandbox may hide (httpx refuses to start when SSL_CERT_FILE names a missing file).
+    for key in [k for k in env if "PROXY" in k.upper() or k.upper().endswith(("SSL_CERT_FILE", "CA_BUNDLE"))]:
+        env.pop(key)
+    env.update(HOME=home, SQUISHY_API_KEY=cfg.api_key, NO_COLOR="1", TERM="dumb")
+    cmd = [*cmd, "--yolo", "--no-sessions", "--base-url", base_url, "--model", cfg.model,
+           "--max-turns", str(cfg.max_turns + 2), "--context-window", str(cfg.context_window),
+           "--max-tokens", str(cfg.max_tokens), "-m", prompt]
+    try:
+        with subprocess.Popen(wrap_command(cmd, ws), cwd=ws, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, start_new_session=True) as p:
+            try:
+                out, err = p.communicate(timeout=cfg.attempt_timeout)
+            except subprocess.TimeoutExpired:
+                with contextlib.suppress(ProcessLookupError):
+                    os.killpg(p.pid, signal.SIGKILL)
+                out, err = p.communicate()
+                return HarnessResult("timeout", final=out.decode("utf-8", "replace")[-20000:])
+        text, errtext = out.decode("utf-8", "replace"), err.decode("utf-8", "replace")
+        if "max turns (" in text[-2000:]:  # squishy exits 0 at its turn cap
+            return HarnessResult("turn_cap", "ran out of turns", final=text[-20000:])
+        if p.returncode == 0:
+            return HarnessResult("finished", final=text[-20000:], extra={"stderr": errtext[-4000:]})
+        return HarnessResult("error", f"squishy exited with code {p.returncode}: {errtext[-1500:]}",
+                             final=text[-20000:])
+    finally:
+        shutil.rmtree(home, ignore_errors=True)
+
+
 HARNESSES: dict[str, Harness] = {h.name: h for h in (
     Harness("bare", run_bare, lambda cfg: None, "built-in reference loop (no dependencies)", mcp=True),
     Harness("pi", run_pi, lambda cfg: None if _pi_command(cfg) else
@@ -509,6 +557,8 @@ HARNESSES: dict[str, Harness] = {h.name: h for h in (
     Harness("openai-agents-sandbox", run_openai_agents_sandbox, _sdk_available("agents.sandbox"),
             "OpenAI Agents SDK, SandboxAgent + Shell"),
     Harness("mini-swe", run_mini_swe, _sdk_available("minisweagent"), "mini-swe-agent, bash only"),
+    Harness("squishy", run_squishy, lambda cfg: None if _squishy_command() else
+            "squishy not found (pip install squishy, or set SQUISHY_CLI)", "squishy coding agent CLI"),
 )}
 DEFAULT_HARNESSES = ("pi", "openai-agents", "mini-swe")
 

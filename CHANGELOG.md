@@ -3,6 +3,16 @@
 The package version follows semantic versioning. The *edition* (`results/edition.json`) is
 separate: it changes only when scores stop being comparable.
 
+## 0.9.0
+
+Edition 0.1: scores and ranks are unchanged.
+
+- New harness `squishy`: the [squishy](https://github.com/pearsonkyle/squishy) CLI, run as
+  `squishy --yolo --no-sessions -m <prompt>` with the attempt's turn cap, context window and reply
+  cap. Found with `python -m squishy`, or set `SQUISHY_CLI` to a command line. Each attempt gets its
+  own `HOME`, and proxy and CA-bundle variables are dropped because the endpoint is the local
+  logging proxy and the attempt's sandbox can hide the bundle file. No MCP support.
+
 ## 0.8.0
 
 Edition 0.1: scores and ranks are unchanged.
