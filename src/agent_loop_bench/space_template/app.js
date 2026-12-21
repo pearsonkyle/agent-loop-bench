@@ -323,7 +323,55 @@ function renderEdits(data) {
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 
-const PAGES = { methodology: renderMethodology, edits: renderEdits };
+// --- loops by harness (from another board's public trajectories) ---------------------------------
+const BENCH_NAMES = { "terminal-bench-2.1": "Terminal-Bench 2.1", "deep-swe": "DeepSWE v1.1" };
+const hbSort = { key: "tool_loop", bench: null, asc: false };
+
+function renderHarnesses(data) {
+  const hb = data.harness_board;
+  document.getElementById("hb-empty").hidden = Boolean(hb);
+  if (!hb) return;
+  const src = hb.source || {};
+  document.getElementById("meta").replaceChildren(  // this page's own counts, not the board's
+    t("hb_from"), " ", link(src.url, src.name) || src.name || "", src.release ? ` ${src.release}` : "",
+    ` · ${num(hb.n_trials)} ${t("hb_trials")} · ${hb.harnesses.length} ${t("hb_harnesses")}`);
+  const order = Object.keys(BENCH_NAMES);
+  const rank = (b) => (order.includes(b) ? order.indexOf(b) : order.length);
+  const benches = [...hb.benchmarks].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+  hbSort.bench = hbSort.bench || benches[0];
+  const metrics = [["tool_loop", "hb_c_loop", true], ["stuck", "hb_c_stuck", true], ["pass", "hb_c_pass", false]];
+  const value = (row, key, bench) => ((row.cells[bench] || {})[key] || {}).rate ?? -1;
+  const rows = [...hb.harnesses].sort((a, b) => {
+    const d = value(a, hbSort.key, hbSort.bench) - value(b, hbSort.key, hbSort.bench);
+    return (hbSort.asc ? d : -d) || a.harness.localeCompare(b.harness);
+  });
+  const sortBtn = (key, bench, label) => {
+    const on = hbSort.key === key && hbSort.bench === bench;
+    const btn = h("button", { type: "button", class: on ? "on" : null, "aria-pressed": on ? "true" : "false" },
+      label, on ? (hbSort.asc ? " ↑" : " ↓") : "");
+    btn.addEventListener("click", () => {
+      hbSort.asc = on ? !hbSort.asc : false;
+      hbSort.key = key; hbSort.bench = bench;
+      renderHarnesses(data);
+    });
+    return btn;
+  };
+  const head1 = h("tr", {}, h("th", { rowspan: 2, text: t("hb_c_harness") }),
+    benches.map((b) => h("th", { colspan: metrics.length, translate: "no", text: BENCH_NAMES[b] || b })));
+  const head2 = h("tr", {}, benches.flatMap((b) => metrics.map(([k, label]) => h("th", {}, sortBtn(k, b, t(label))))));
+  const body = h("tbody", {}, rows.map((r) => h("tr", {},
+    h("td", { translate: "no" }, h("strong", { text: r.harness })),
+    benches.flatMap((b) => metrics.map(([k, , lower]) => {
+      const c = r.cells[b];
+      return h("td", {}, c ? meter(c[k], lower) : "–");
+    })))));
+  document.getElementById("hb-table").replaceChildren(h("thead", {}, head1, head2), body);
+  document.getElementById("hb-notes").replaceChildren(
+    ...["hb_n1", "hb_n2", "hb_n3", "hb_n4", "hb_n5"].map((k) => h("li", { text: t(k, { attempt: src.attempt || "1" }) })),
+    h("li", {}, t("hb_data"), " ", link(src.data, src.data) || ""));
+}
+
+const PAGES = { methodology: renderMethodology, edits: renderEdits, harnesses: renderHarnesses };
 
 fetch("data/index.json")
   .then((r) => { if (!r.ok) throw new Error(`data/index.json: HTTP ${r.status}`); return r.json(); })
