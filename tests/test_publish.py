@@ -496,3 +496,32 @@ def test_the_space_has_an_edits_page(results: Path, tmp_path: Path) -> None:
         assert 'href="edits.html"' in (out / name).read_text(), name
     js = (out / "app.js").read_text()
     assert "renderEdits" in js and "innerHTML" not in js
+
+
+def _harness_summary() -> dict:
+    from agent_loop_bench import atif
+
+    recs = [{"harness": "pi", "benchmark": "tb", "model": "m", "effort": "high", "scored": True,
+             "tool_loop": i == 0, "stuck": False, "verdict": "pass", "wasted_frac": 0.0} for i in range(4)]
+    return atif.summarize(recs, source={"name": "Harness Leaderboard", "release": "v0.1.20"})
+
+
+def test_board_carries_the_external_harness_summary(results: Path, tmp_path: Path) -> None:
+    assert "harness_board" not in _board(results)
+    (results / "_external").mkdir()
+    (results / "_external" / "harness-leaderboard.json").write_text(json.dumps(_harness_summary()))
+    assert submit.validate(results) == []  # the underscore folder is not a model
+    board = _board(results)
+    assert board["harness_board"]["harnesses"][0]["harness"] == "pi"
+    out = publish.write_space(board, tmp_path / "space")
+    assert (out / "harnesses.html").is_file()
+    assert json.loads((out / "data" / "index.json").read_text())["harness_board"]["n_trials"] == 4
+
+
+def test_board_rejects_a_malformed_harness_summary(results: Path) -> None:
+    bad = _harness_summary()
+    bad["harnesses"][0]["harness"] = "<img src=x>"
+    (results / "_external").mkdir()
+    (results / "_external" / "harness-leaderboard.json").write_text(json.dumps(bad))
+    with pytest.raises(ValueError):
+        _board(results)

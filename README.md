@@ -102,6 +102,12 @@ The figure and tables above are generated from [`results/`](results/README.md) b
   looping to 14–18% at the same pass rate; repetition, presence, frequency and DRY penalties at
   0.1 do not help. Turning reasoning on raises its pass rate to 64–71%. One sample per setting
   in the sweep, so provisional: [docs/lfm3-sampling.md](docs/lfm3-sampling.md).
+- **The harness changes how often a model loops.** Scoring the 33,128 public trajectories of the
+  [Harness Leaderboard](https://huggingface.co/spaces/harness-hub/harness-leaderboard) (7 larger
+  models, 25 harnesses, attempt 1) with this detector: on Terminal-Bench 2.1, tool-call loops range
+  from 0% of trials (Oppi, Goose, OpenHands SDK) to 20% (Antigravity), and on DeepSWE from 0% to 26%.
+  Trials with a loop pass less often (41% against 63% on Terminal-Bench). Table on the Space's
+  Harnesses page; method in [docs/harness-loops.md](docs/harness-loops.md).
 - **Tool use through MCP did not make these models loop.** On the opt-in `mcp` suite Bonsai,
   Gemma 4 E2B and E4B solved 5, 7 and 9 of 12 tasks and none looped; the failures are wrong
   answers. On the `repo` suite they solved 0, 1 and 3 of 8. One sample per task, so provisional;
