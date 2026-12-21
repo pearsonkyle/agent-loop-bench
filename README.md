@@ -117,7 +117,8 @@ The figure and tables above are generated from [`results/`](results/README.md) b
   not reproduced: 11 of 64 long-list generations loop with it, 12 without, 10 and 17 with two
   random edits of the same shape. A guided search on Bonsai, which loops in 40 of 64, found an
   edit that beats random edits but not the unedited model (38 of 64). Guided edits and run-time
-  steering against loops across agent turns were nulls on E2B and E4B as well. Nothing larger
+  steering against loops across agent turns were nulls on E2B and E4B as well, and guided edits
+  and patching were nulls on LFM3-1.7B, where higher temperature is what cuts looping. Nothing larger
   than E4B was tested. On the full benchmark the edited E2B solves 46% (39/84) against 50% for
   the unedited model (-4 points, -12 to +4) and loops more often, 15% (13/84) against 7% (+8
   points, +1 to +15), with 1 stuck attempt each. Method, tables and limits: [docs/weight-edits.md](docs/weight-edits.md).
