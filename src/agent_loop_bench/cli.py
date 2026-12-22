@@ -12,7 +12,7 @@
     traps      write the loop-trap task suite to a directory
     suite      write one of the built-in suites (traps, mcp, repo) to a directory and check it
     harnesses  list the harnesses and whether each can run here
-    harness-board  score the Harness Leaderboard's public trajectories for loops (scan, summary)
+    harness-board  score the Harness Leaderboard's public trajectories for loops (scan, summary), or your own Harbor run (local)
 
 Examples
     # any OpenAI-compatible server: llama-server, vLLM, Ollama, LM Studio, or a hosted API
@@ -377,6 +377,15 @@ def cmd_publish(a: argparse.Namespace) -> int:
 def cmd_harness_board(a: argparse.Namespace) -> int:
     from agent_loop_bench import atif
 
+    if a.action == "local":
+        from agent_loop_bench import harbor_jobs
+
+        source = {"name": a.name or "local Harbor run", "hardware": a.hardware, "note": a.note}
+        summary = harbor_jobs.summarize(harbor_jobs.scan([Path(j) for j in a.scans]), source)
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out).write_text(json.dumps(harbor_jobs.check(summary), indent=1, sort_keys=True) + "\n")
+        print(f"{summary['n_trials']} trials, {len(summary['rows'])} model x harness rows -> {a.out}")
+        return 0
     if a.action == "scan":
         added = atif.scan(a.trials, a.out, attempt=a.attempt, workers=a.workers)
         print(f"scored {added} trial(s) into {a.out}")
@@ -551,13 +560,17 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(fn=cmd_publish)
 
     p = sub.add_parser("harness-board", help="score the Harness Leaderboard's public trajectories for loops")
-    p.add_argument("action", choices=["scan", "summary"])
-    p.add_argument("scans", nargs="*", help="summary: the JSON-lines files written by scan")
+    p.add_argument("action", choices=["scan", "summary", "local"])
+    p.add_argument("scans", nargs="*", help="summary: the JSON-lines files written by scan; "
+                   "local: Harbor job folders of your own run")
     p.add_argument("--trials", help="scan: the board's trials.csv.gz (results/ folder of its public bucket)")
     p.add_argument("--out", required=True, help="scan: JSON lines to append to; summary: the JSON to write")
     p.add_argument("--attempt", default="1", help="which attempt of each task to score (default 1)")
     p.add_argument("--release", default="", help="summary: the board release the trials come from")
     p.add_argument("--workers", type=int, default=8)
+    p.add_argument("--name", help="local: what the run was, e.g. 'Terminal-Bench 2.1, 7 tasks'")
+    p.add_argument("--hardware", help="local: where it ran, e.g. '4 CPU cores'")
+    p.add_argument("--note", help="local: one line on the setup")
     p.set_defaults(fn=cmd_harness_board)
 
     p = sub.add_parser("traps", help="write the loop-trap task suite")

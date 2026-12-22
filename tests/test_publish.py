@@ -525,3 +525,24 @@ def test_board_rejects_a_malformed_harness_summary(results: Path) -> None:
     (results / "_external" / "harness-leaderboard.json").write_text(json.dumps(bad))
     with pytest.raises(ValueError):
         _board(results)
+
+
+def test_board_carries_the_local_harness_runs(results: Path, tmp_path: Path) -> None:
+    from test_harbor_jobs import step, trial
+
+    from agent_loop_bench import harbor_jobs
+
+    assert "harness_runs" not in _board(results)
+    jobs = tmp_path / "jobs"
+    trial(jobs / "a", "fix-git", model="m", harness="pi", reward=1.0, exc=None, steps=[step(1, "ls", "x")])
+    trial(jobs / "b", "fix-git", model="m", harness="squishy", reward=0.0, exc=None, steps=[step(1, "ls", "x")])
+    summary = harbor_jobs.summarize(harbor_jobs.scan(sorted(jobs.iterdir())), {"name": "local"})
+    (results / "_external").mkdir(exist_ok=True)
+    (results / publish.LOCAL_RUNS_FILE).write_text(json.dumps(summary))
+    assert submit.validate(results) == []
+    board = _board(results)
+    assert board["harness_runs"]["n_trials"] == 2
+    out = publish.write_space(board, tmp_path / "space")
+    assert json.loads((out / "data" / "index.json").read_text())["harness_runs"]["rows"]
+    html = (out / "harnesses.html").read_text()
+    assert 'id="hr-table"' in html

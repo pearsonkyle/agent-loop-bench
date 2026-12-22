@@ -1,0 +1,581 @@
+{
+ "harnesses": [
+  "mini-swe-agent",
+  "opencode",
+  "pi",
+  "squishy"
+ ],
+ "models": [
+  "gemma-4-e4b",
+  "lfm3-1.7b"
+ ],
+ "n_trials": 56,
+ "rows": [
+  {
+   "harness": "mini-swe-agent",
+   "loop": 0,
+   "model": "gemma-4-e4b",
+   "n": 7,
+   "other_error": 0,
+   "solved": 1,
+   "steps": 78,
+   "stuck": 0,
+   "timeout": 7,
+   "trials": [
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 8,
+     "stuck": false,
+     "task": "cobol-modernization",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 10,
+     "stuck": false,
+     "task": "configure-git-webserver",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": true,
+     "steps": 12,
+     "stuck": false,
+     "task": "fix-git",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 7,
+     "stuck": false,
+     "task": "overfull-hbox",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 23,
+     "stuck": false,
+     "task": "portfolio-optimization",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 8,
+     "stuck": false,
+     "task": "prove-plus-comm",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 10,
+     "stuck": false,
+     "task": "rstan-to-pystan",
+     "timeout": true
+    }
+   ]
+  },
+  {
+   "harness": "opencode",
+   "loop": 0,
+   "model": "gemma-4-e4b",
+   "n": 7,
+   "other_error": 0,
+   "solved": 0,
+   "steps": 38,
+   "stuck": 0,
+   "timeout": 6,
+   "trials": [
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 2,
+     "stuck": false,
+     "task": "cobol-modernization",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 2,
+     "stuck": false,
+     "task": "configure-git-webserver",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 5,
+     "stuck": false,
+     "task": "fix-git",
+     "timeout": false
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 4,
+     "stuck": false,
+     "task": "overfull-hbox",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 16,
+     "stuck": false,
+     "task": "portfolio-optimization",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 4,
+     "stuck": false,
+     "task": "prove-plus-comm",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 5,
+     "stuck": false,
+     "task": "rstan-to-pystan",
+     "timeout": true
+    }
+   ]
+  },
+  {
+   "harness": "pi",
+   "loop": 0,
+   "model": "gemma-4-e4b",
+   "n": 7,
+   "other_error": 0,
+   "solved": 0,
+   "steps": 68,
+   "stuck": 0,
+   "timeout": 4,
+   "trials": [
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 3,
+     "stuck": false,
+     "task": "cobol-modernization",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 7,
+     "stuck": false,
+     "task": "configure-git-webserver",
+     "timeout": false
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 7,
+     "stuck": false,
+     "task": "fix-git",
+     "timeout": false
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 6,
+     "stuck": false,
+     "task": "overfull-hbox",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 22,
+     "stuck": false,
+     "task": "portfolio-optimization",
+     "timeout": false
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 7,
+     "stuck": false,
+     "task": "prove-plus-comm",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 16,
+     "stuck": false,
+     "task": "rstan-to-pystan",
+     "timeout": true
+    }
+   ]
+  },
+  {
+   "harness": "squishy",
+   "loop": 0,
+   "model": "gemma-4-e4b",
+   "n": 7,
+   "other_error": 0,
+   "solved": 0,
+   "steps": 68,
+   "stuck": 0,
+   "timeout": 5,
+   "trials": [
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 8,
+     "stuck": false,
+     "task": "cobol-modernization",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 7,
+     "stuck": false,
+     "task": "configure-git-webserver",
+     "timeout": false
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 5,
+     "stuck": false,
+     "task": "fix-git",
+     "timeout": false
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 6,
+     "stuck": false,
+     "task": "overfull-hbox",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 27,
+     "stuck": false,
+     "task": "portfolio-optimization",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 9,
+     "stuck": false,
+     "task": "prove-plus-comm",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 6,
+     "stuck": false,
+     "task": "rstan-to-pystan",
+     "timeout": true
+    }
+   ]
+  },
+  {
+   "harness": "mini-swe-agent",
+   "loop": 0,
+   "model": "lfm3-1.7b",
+   "n": 7,
+   "other_error": 0,
+   "solved": 0,
+   "steps": 117,
+   "stuck": 0,
+   "timeout": 7,
+   "trials": [
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 9,
+     "stuck": false,
+     "task": "cobol-modernization",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 14,
+     "stuck": false,
+     "task": "configure-git-webserver",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 14,
+     "stuck": false,
+     "task": "fix-git",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 12,
+     "stuck": false,
+     "task": "overfull-hbox",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 27,
+     "stuck": false,
+     "task": "portfolio-optimization",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 12,
+     "stuck": false,
+     "task": "prove-plus-comm",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 29,
+     "stuck": false,
+     "task": "rstan-to-pystan",
+     "timeout": true
+    }
+   ]
+  },
+  {
+   "harness": "opencode",
+   "loop": 0,
+   "model": "lfm3-1.7b",
+   "n": 7,
+   "other_error": 0,
+   "solved": 1,
+   "steps": 49,
+   "stuck": 0,
+   "timeout": 7,
+   "trials": [
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 7,
+     "stuck": false,
+     "task": "cobol-modernization",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": true,
+     "steps": 6,
+     "stuck": false,
+     "task": "configure-git-webserver",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 6,
+     "stuck": false,
+     "task": "fix-git",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 9,
+     "stuck": false,
+     "task": "overfull-hbox",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 18,
+     "stuck": false,
+     "task": "portfolio-optimization",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 3,
+     "stuck": false,
+     "task": "prove-plus-comm",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 0,
+     "stuck": false,
+     "task": "rstan-to-pystan",
+     "timeout": true
+    }
+   ]
+  },
+  {
+   "harness": "pi",
+   "loop": 1,
+   "model": "lfm3-1.7b",
+   "n": 7,
+   "other_error": 0,
+   "solved": 1,
+   "steps": 134,
+   "stuck": 0,
+   "timeout": 6,
+   "trials": [
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 20,
+     "stuck": false,
+     "task": "cobol-modernization",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": true,
+     "steps": 15,
+     "stuck": false,
+     "task": "configure-git-webserver",
+     "timeout": false
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 11,
+     "stuck": false,
+     "task": "fix-git",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 12,
+     "stuck": false,
+     "task": "overfull-hbox",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 35,
+     "stuck": false,
+     "task": "portfolio-optimization",
+     "timeout": true
+    },
+    {
+     "loop": true,
+     "pass": false,
+     "steps": 6,
+     "stuck": false,
+     "task": "prove-plus-comm",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 35,
+     "stuck": false,
+     "task": "rstan-to-pystan",
+     "timeout": true
+    }
+   ]
+  },
+  {
+   "harness": "squishy",
+   "loop": 1,
+   "model": "lfm3-1.7b",
+   "n": 7,
+   "other_error": 0,
+   "solved": 0,
+   "steps": 88,
+   "stuck": 0,
+   "timeout": 3,
+   "trials": [
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 12,
+     "stuck": false,
+     "task": "cobol-modernization",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 14,
+     "stuck": false,
+     "task": "configure-git-webserver",
+     "timeout": false
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 8,
+     "stuck": false,
+     "task": "fix-git",
+     "timeout": false
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 9,
+     "stuck": false,
+     "task": "overfull-hbox",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 21,
+     "stuck": false,
+     "task": "portfolio-optimization",
+     "timeout": false
+    },
+    {
+     "loop": true,
+     "pass": false,
+     "steps": 4,
+     "stuck": false,
+     "task": "prove-plus-comm",
+     "timeout": false
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 20,
+     "stuck": false,
+     "task": "rstan-to-pystan",
+     "timeout": true
+    }
+   ]
+  }
+ ],
+ "source": {
+  "hardware": "4 CPU cores, llama.cpp",
+  "name": "Terminal-Bench 2.1, 7 tasks (3 smoke + 4 easy), 1 attempt",
+  "note": "Both models with reasoning on and their vendors' recommended sampling; Harbor 0.30.0 with its default task time limits."
+ },
+ "tasks": [
+  "cobol-modernization",
+  "configure-git-webserver",
+  "fix-git",
+  "overfull-hbox",
+  "portfolio-optimization",
+  "prove-plus-comm",
+  "rstan-to-pystan"
+ ]
+}
