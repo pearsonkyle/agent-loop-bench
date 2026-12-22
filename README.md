@@ -108,6 +108,11 @@ The figure and tables above are generated from [`results/`](results/README.md) b
   from 0% of trials (Oppi, Goose, OpenHands SDK) to 20% (Antigravity), and on DeepSWE from 0% to 26%.
   Trials with a loop pass less often (41% against 63% on Terminal-Bench). Table on the Space's
   Harnesses page; method in [docs/harness-loops.md](docs/harness-loops.md).
+- **Small models on Terminal-Bench 2.1 run out of time before they loop.** Gemma 4 E4B and
+  LFM3-1.7B in pi, mini-swe-agent, opencode and squishy, 7 tasks each on 4 CPU cores: Gemma solved
+  1 of 28 trials and LFM3 2 of 28, and 2 of 56 trials looped (both recovered). Most trials hit the time limit
+  after 2 to 35 steps; pi and mini-swe-agent fit two to three times as many steps as opencode.
+  Details in [docs/harness-loops.md](docs/harness-loops.md#our-own-runs-small-models-on-terminal-bench-21).
 - **Tool use through MCP did not make these models loop.** On the opt-in `mcp` suite Bonsai,
   Gemma 4 E2B and E4B solved 5, 7 and 9 of 12 tasks and none looped; the failures are wrong
   answers. On the `repo` suite they solved 0, 1 and 3 of 8. One sample per task, so provisional;

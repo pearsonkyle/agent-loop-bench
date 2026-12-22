@@ -191,10 +191,17 @@ def build_board(results: Path | str, generated: str | None = None) -> dict:
     external = results / HARNESS_BOARD_FILE
     if external.is_file():
         board["harness_board"] = check_harness_board(load_json(external))
+    local = results / LOCAL_RUNS_FILE
+    if local.is_file():
+        from agent_loop_bench import harbor_jobs
+
+        board["harness_runs"] = harbor_jobs.check(load_json(local))
     return board
 
 
 HARNESS_BOARD_FILE = "_external/harness-leaderboard.json"
+#: Our own Harbor runs (``alb harness-board local``), shown under the Harness Leaderboard's numbers.
+LOCAL_RUNS_FILE = "_external/terminal-bench-local.json"
 
 
 def check_harness_board(summary: dict) -> dict:

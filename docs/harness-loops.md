@@ -40,3 +40,49 @@ curl -sLO https://huggingface.co/buckets/harness-hub/harness-leaderboard/resolve
 alb harness-board scan --trials trials.csv.gz --out scan.jsonl      # about 34k trials, resumable
 alb harness-board summary scan.jsonl --release v0.1.20 --out results/_external/harness-leaderboard.json
 ```
+
+## Our own runs: small models on Terminal-Bench 2.1
+
+The Harness Leaderboard only has larger models. To see how the small models on this board behave
+in the same harnesses, we ran Terminal-Bench 2.1 through Harbor here, on 4 CPU cores with
+llama.cpp. The second table on the Harnesses page shows the result
+(`results/_external/terminal-bench-local.json`).
+
+- **Tasks.** The board's 3 smoke tasks (`fix-git`, `overfull-hbox`, `prove-plus-comm`) and the 4
+  easy ones (`cobol-modernization`, `configure-git-webserver`, `portfolio-optimization`,
+  `rstan-to-pystan`), one attempt each, with Harbor's default time limits.
+- **Models.** Gemma 4 E4B QAT Q4_0 (temperature 1.0, top_p 0.95, top_k 64) and LFM3-1.7B QAD Q4_0
+  (temperature 0.1, top_k 50), both with reasoning on, served with a 64K context.
+- **Harnesses.** pi, mini-swe-agent and opencode (Harbor's built-in agents), and
+  [squishy](https://github.com/pearsonkyle/squishy) through the Harbor agent in
+  [`scripts/harbor/squishy_agent.py`](../scripts/harbor/squishy_agent.py).
+
+| Model | Harness | Solved | Looped | Stuck | Hit time limit | Agent steps |
+|---|---|---|---|---|---|---|
+| Gemma 4 E4B | mini-swe-agent | 1 / 7 | 0 | 0 | 7 | 78 |
+| Gemma 4 E4B | opencode | 0 / 7 | 0 | 0 | 6 | 38 |
+| Gemma 4 E4B | pi | 0 / 7 | 0 | 0 | 4 | 68 |
+| Gemma 4 E4B | squishy | 0 / 7 | 0 | 0 | 5 | 68 |
+| LFM3-1.7B | mini-swe-agent | 0 / 7 | 0 | 0 | 7 | 117 |
+| LFM3-1.7B | opencode | 1 / 7 | 0 | 0 | 7 | 49 |
+| LFM3-1.7B | pi | 1 / 7 | 1 | 0 | 6 | 134 |
+| LFM3-1.7B | squishy | 0 / 7 | 1 | 0 | 3 | 88 |
+
+What it shows:
+
+- **Time, not loops, is the limit on a CPU.** Most trials ran out of time after 2 to 35 steps.
+  Loops in this benchmark's own runs usually build up over more turns than that, so two loops in
+  56 trials (both a repeated reply on `prove-plus-comm`, both recovered) is not evidence that these
+  harnesses prevent loops.
+- **Harnesses differ in how many steps fit in the time.** pi and mini-swe-agent got two to three
+  times as many steps out of the same model as opencode, most likely because of how much each one
+  adds to every prompt.
+- **With squishy, LFM3-1.7B often stopped on its own.** It ended 4 of 7 trials itself, after 2 to
+  19 steps, where the other harnesses ran out of time on almost every task; none of those 4 passed.
+  It is one attempt per task, so treat this as a lead.
+
+Two of the three solved trials were marked passing although the model was still working when the
+time ran out. Harbor settings that mattered: mini-swe-agent needs `model.context_window` set for
+a local model (LiteLLM does not know its size), and opencode needs its provider named something
+other than `openai`, or it calls the Responses API. How to rerun it:
+[`scripts/harbor/README.md`](../scripts/harbor/README.md).

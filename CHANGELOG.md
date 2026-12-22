@@ -3,6 +3,18 @@
 The package version follows semantic versioning. The *edition* (`results/edition.json`) is
 separate: it changes only when scores stop being comparable.
 
+## 0.10.0
+
+Edition 0.1: scores and ranks are unchanged.
+
+- `alb harness-board local <job folders>` scores your own Harbor run (new module `harbor_jobs`):
+  one row per model and harness with solved, looped, stuck, timed-out and step counts, and each
+  trial's outcome.
+- The Harnesses page has a second table for our Terminal-Bench 2.1 run: Gemma 4 E4B and
+  LFM3-1.7B in pi, mini-swe-agent, opencode and squishy, 7 tasks, one attempt each
+  (`results/_external/terminal-bench-local.json`).
+- `scripts/harbor/`: a Harbor agent for squishy and the commands used for the run.
+
 ## 0.9.0
 
 Edition 0.1: scores and ranks are unchanged.

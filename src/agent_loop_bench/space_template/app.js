@@ -327,7 +327,32 @@ function renderEdits(data) {
 const BENCH_NAMES = { "terminal-bench-2.1": "Terminal-Bench 2.1", "deep-swe": "DeepSWE v1.1" };
 const hbSort = { key: "tool_loop", bench: null, asc: false };
 
+// Our own Harbor runs: small models, a few tasks, one attempt each.
+function renderLocalRuns(data) {
+  const hr = data.harness_runs;
+  document.getElementById("hr").hidden = !hr;
+  if (!hr) return;
+  const src = hr.source || {};
+  document.getElementById("hr-meta").replaceChildren(
+    [src.name, src.hardware, `${num(hr.n_trials)} ${t("hb_trials")}`].filter(Boolean).join(" · "));
+  const cols = [["solved", "hr_c_solved"], ["loop", "hr_c_loop"], ["stuck", "hb_c_stuck"],
+    ["timeout", "hr_c_timeout"], ["steps", "hr_c_steps"]];
+  const head = h("tr", {}, h("th", { text: t("hr_c_model") }), h("th", { text: t("hb_c_harness") }),
+    cols.map(([, label]) => h("th", { text: t(label) })));
+  const cell = (r, k) => (k === "steps" ? num(r.steps) : `${r[k]} / ${r.n}`);
+  const body = h("tbody", {}, hr.rows.map((r) => h("tr", {},
+    h("td", { translate: "no", text: r.model }), h("td", { translate: "no" }, h("strong", { text: r.harness })),
+    cols.map(([k]) => h("td", { title: k === "solved" ? r.trials.filter((x) => x.pass).map((x) => x.task).join(", ") : null,
+      text: cell(r, k) })))));
+  document.getElementById("hr-table").replaceChildren(h("thead", {}, head), body);
+  document.getElementById("hr-notes").replaceChildren(
+    ...["hr_n1", "hr_n2", "hr_n3"].map((k) => h("li", { text: t(k) })),
+    h("li", {}, t("hr_tasks"), " ", h("span", { translate: "no", text: hr.tasks.join(", ") })),
+    ...(src.note ? [h("li", { text: src.note })] : []));
+}
+
 function renderHarnesses(data) {
+  renderLocalRuns(data);
   const hb = data.harness_board;
   document.getElementById("hb-empty").hidden = Boolean(hb);
   if (!hb) return;
