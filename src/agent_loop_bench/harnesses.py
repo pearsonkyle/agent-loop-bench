@@ -8,6 +8,7 @@ in -- a short system prompt, a handful of tools, clipped tool output:
 ``openai-agents``          OpenAI Agents SDK ``Agent`` with four function tools
 ``openai-agents-sandbox``  OpenAI Agents SDK ``SandboxAgent`` with the ``Shell`` capability
 ``mini-swe``               mini-swe-agent ``DefaultAgent`` on a local environment (bash only)
+``opencode``               the OpenCode CLI (``opencode run``) with a local OpenAI-compatible provider
 ``squishy``               the squishy CLI (``squishy --yolo -m``); trims and folds history for small windows
 
 Each adapter is ``run(prompt, workspace, base_url, cfg) -> HarnessResult`` plus ``available()``.
@@ -485,6 +486,8 @@ def run_mini_swe(prompt: str, ws: Path, base_url: str, cfg: HarnessConfig) -> Ha
     conf = get_config_from_spec(builtin_config_dir / "mini.yaml")
     agent_conf = {k: v for k, v in conf.get("agent", {}).items() if k in ("system_template", "instance_template")}
     model_conf = {**conf.get("model", {}), "model_name": f"openai/{cfg.model}", "cost_tracking": "ignore_errors",
+                  # mini-swe-agent 3.x refuses to start without it for a model LiteLLM does not know
+                  "context_window": cfg.context_window,
                   "model_kwargs": {"api_base": base_url, "api_key": cfg.api_key, "max_tokens": cfg.max_tokens,
                                    "drop_params": True, "timeout": cfg.attempt_timeout}}
     env = LocalEnvironment(cwd=str(ws), env={**conf.get("environment", {}).get("env", {}),
@@ -547,6 +550,96 @@ def run_squishy(prompt: str, ws: Path, base_url: str, cfg: HarnessConfig) -> Har
         shutil.rmtree(home, ignore_errors=True)
 
 
+# -------------------------------------------------------------------------------------------------
+# OpenCode
+# -------------------------------------------------------------------------------------------------
+# Startup side trips that need the internet. Offline, the models.opencode.ai catalogue fetch alone
+# hangs ``opencode run`` until the attempt times out, without one request reaching the model.
+_OPENCODE_OFFLINE = ("OPENCODE_DISABLE_MODELS_FETCH", "OPENCODE_DISABLE_AUTOUPDATE", "OPENCODE_DISABLE_LSP_DOWNLOAD",
+                     "OPENCODE_DISABLE_CLAUDE_CODE", "OPENCODE_DISABLE_DEFAULT_PLUGINS",
+                     "OPENCODE_DISABLE_EXTERNAL_SKILLS")
+
+
+def _opencode_command() -> list[str] | None:
+    """``$OPENCODE_CLI`` (a command line), else ``opencode`` on PATH."""
+    spec = os.environ.get("OPENCODE_CLI")
+    if spec:
+        return spec.split()
+    cli = shutil.which("opencode")
+    return [cli] if cli else None
+
+
+def _opencode_config(base_url: str, cfg: HarnessConfig) -> dict:
+    return {
+        "$schema": "https://opencode.ai/config.json", "autoupdate": False, "share": "disabled",
+        "provider": {"loopbench": {
+            "npm": "@ai-sdk/openai-compatible", "name": "loopbench",
+            "options": {"baseURL": base_url, "apiKey": cfg.api_key},
+            "models": {"model": {"id": cfg.model, "name": cfg.model,
+                                 "limit": {"context": cfg.context_window, "output": cfg.max_tokens}}}}},
+        "model": "loopbench/model",
+        # The title agent spends a tool-less request naming the session before the task starts; it would
+        # count as a turn here and show up in every per-turn number.
+        "agent": {"title": {"disable": True}},
+        # Unattended, like every other harness here: nothing may stop to ask.
+        "permission": {"edit": "allow", "bash": "allow", "webfetch": "deny"},
+    }
+
+
+def _opencode_ending(text: str) -> tuple[str, str]:
+    """(last assistant text, error message) from ``opencode run --format json`` output."""
+    final, error = "", ""
+    for line in text.splitlines():
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(event, dict):
+            continue
+        if event.get("type") == "text":
+            final = str((event.get("part") or {}).get("text") or "") or final
+        elif event.get("type") == "error":
+            err = event.get("error") or {}
+            data = err.get("data") if isinstance(err, dict) else None
+            error = str((data or {}).get("message") or err)[:1500]
+    return final, error
+
+
+def run_opencode(prompt: str, ws: Path, base_url: str, cfg: HarnessConfig) -> HarnessResult:
+    cmd = _opencode_command()
+    if cmd is None:
+        return HarnessResult("error", "opencode not found (npm i -g opencode-ai, or set OPENCODE_CLI)")
+    home = tempfile.mkdtemp(prefix="opencode-home-", dir=ws.parent)  # no sessions or config leak between attempts
+    config = Path(home, "opencode.json")
+    config.write_text(json.dumps(_opencode_config(base_url, cfg)))
+    env = shell_env()
+    for key in [k for k in env if "PROXY" in k.upper() or k.upper().endswith(("SSL_CERT_FILE", "CA_BUNDLE"))]:
+        env.pop(key)
+    env.update(HOME=home, XDG_CONFIG_HOME=f"{home}/.config", XDG_DATA_HOME=f"{home}/.local/share",
+               XDG_CACHE_HOME=f"{home}/.cache", XDG_STATE_HOME=f"{home}/.local/state",
+               OPENCODE_CONFIG=str(config), NO_COLOR="1", TERM="dumb", **dict.fromkeys(_OPENCODE_OFFLINE, "1"))
+    cmd = [*cmd, "run", "--auto", "--format", "json", "-m", "loopbench/model", prompt]
+    try:
+        with subprocess.Popen(wrap_command(cmd, ws), cwd=ws, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, start_new_session=True) as p:
+            try:
+                out, err = p.communicate(timeout=cfg.attempt_timeout)
+            except subprocess.TimeoutExpired:
+                with contextlib.suppress(ProcessLookupError):
+                    os.killpg(p.pid, signal.SIGKILL)
+                out, err = p.communicate()
+                return HarnessResult("timeout", final=_opencode_ending(out.decode("utf-8", "replace"))[0])
+        text, errtext = out.decode("utf-8", "replace"), err.decode("utf-8", "replace")
+        final, error = _opencode_ending(text)
+        if error:
+            return HarnessResult("error", error, final=final)
+        if p.returncode == 0:
+            return HarnessResult("finished", final=final[-20000:], extra={"stderr": errtext[-4000:]})
+        return HarnessResult("error", f"opencode exited with code {p.returncode}: {errtext[-1500:]}", final=final)
+    finally:
+        shutil.rmtree(home, ignore_errors=True)
+
+
 HARNESSES: dict[str, Harness] = {h.name: h for h in (
     Harness("bare", run_bare, lambda cfg: None, "built-in reference loop (no dependencies)", mcp=True),
     Harness("pi", run_pi, lambda cfg: None if _pi_command(cfg) else
@@ -559,6 +652,8 @@ HARNESSES: dict[str, Harness] = {h.name: h for h in (
     Harness("mini-swe", run_mini_swe, _sdk_available("minisweagent"), "mini-swe-agent, bash only"),
     Harness("squishy", run_squishy, lambda cfg: None if _squishy_command() else
             "squishy not found (pip install squishy, or set SQUISHY_CLI)", "squishy coding agent CLI"),
+    Harness("opencode", run_opencode, lambda cfg: None if _opencode_command() else
+            "opencode not found (npm i -g opencode-ai, or set OPENCODE_CLI)", "OpenCode CLI (opencode run)"),
 )}
 DEFAULT_HARNESSES = ("pi", "openai-agents", "mini-swe")
 
