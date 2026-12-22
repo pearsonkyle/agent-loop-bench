@@ -45,7 +45,7 @@ stopped.
 Harness dependencies: `pip install -e '.[openai-agents,mini-swe]'` installs the OpenAI Agents SDK
 and mini-swe-agent; pi is `npm i -g @mariozechner/pi-coding-agent` (or point `--pi-cli` / `PI_CLI` at
 its `cli.js`). squishy is `pip install squishy` (or set `SQUISHY_CLI` to the command that starts
-it). The `bare` harness needs nothing.
+it). OpenCode is `npm i -g opencode-ai` (or set `OPENCODE_CLI`). The `bare` harness needs nothing.
 
 > **The agent runs shell commands.** Every harness executes what the model writes. Run it in a
 > throwaway container or VM: a looping model has already filled a disk and exhausted a pid limit
@@ -64,9 +64,13 @@ first request. The figures below are estimates at 4 characters per token, tool s
 | `mini-swe` | mini-swe-agent `DefaultAgent`, local environment | bash | about 850 tokens |
 | `openai-agents-sandbox` | OpenAI Agents SDK `SandboxAgent` with `Shell` | exec_command, write_stdin | about 5,200 tokens |
 | `bare` | built-in reference loop, standard library only | bash, read_file, write_file, edit_file | about 500 tokens |
+| `opencode` | OpenCode CLI (`opencode run`), local OpenAI-compatible provider | bash, read, edit, write, glob, grep, todowrite, task, skill | about 6,500 tokens (measured) |
 
 The default set is `pi,openai-agents,mini-swe`. The sandbox agent is available but not in the
-default set, because its 5,200-token prompt is a different regime for a small model.
+default set, because its 5,200-token prompt is a different regime for a small model; `opencode` is
+left out for the same reason. Offline, OpenCode hangs at startup fetching its model catalogue; the
+adapter turns that and its other startup downloads off, and disables the title agent so its
+tool-less naming request does not count as a turn.
 
 Only `bare` and `openai-agents` can connect a model to an MCP server, so only they run the
 [`mcp` suite](#opt-in-suites-mcp-and-repo); `alb harnesses` shows this per harness.
@@ -203,7 +207,7 @@ How the tools reach the model depends on the harness:
 |---|---|---|
 | `bare` | yes | `mcp__<server>__<tool>`, in addition to bash, read_file, write_file, edit_file |
 | `openai-agents` | yes, through the SDK's stdio MCP client | `mcp_<server>__<tool>` (the SDK's own prefix; the plain tool name in SDK versions without it), in addition to the four function tools |
-| `pi`, `mini-swe`, `openai-agents-sandbox` | no | |
+| `pi`, `mini-swe`, `openai-agents-sandbox`, `squishy`, `opencode` | no | |
 
 The workspace tools stay available because eight of the tasks ask for an answer written to a
 file. A harness without MCP support is not failed on these tasks: the run prints `unsupported:
