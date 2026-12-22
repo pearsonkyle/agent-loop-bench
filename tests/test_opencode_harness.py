@@ -60,7 +60,7 @@ def test_writes_a_local_provider_and_disables_network_side_trips(tmp_path, monke
 def test_final_text_is_the_last_text_part(tmp_path, monkeypatch):
     lines = [_event("text", text="thinking aloud"), _event("step_finish", reason="tool-calls"),
              _event("text", text="Fixed calc.py."), _event("step_finish", reason="stop")]
-    monkeypatch.setenv("OPENCODE_CLI", _fake_cli(tmp_path, "print(%r)\n" % "\n".join(lines)))
+    monkeypatch.setenv("OPENCODE_CLI", _fake_cli(tmp_path, f"print({chr(10).join(lines)!r})\n"))
     res = run_opencode("x", tmp_path, "http://127.0.0.1:9/v1", HarnessConfig(model="m"))
     assert res.exit == "finished"
     assert res.final == "Fixed calc.py."
@@ -68,7 +68,7 @@ def test_final_text_is_the_last_text_part(tmp_path, monkeypatch):
 
 def test_a_session_error_is_an_error(tmp_path, monkeypatch):
     line = json.dumps({"type": "error", "error": {"name": "APIError", "data": {"message": "boom"}}})
-    monkeypatch.setenv("OPENCODE_CLI", _fake_cli(tmp_path, "print(%r)\n" % line))
+    monkeypatch.setenv("OPENCODE_CLI", _fake_cli(tmp_path, f"print({line!r})\n"))
     res = run_opencode("x", tmp_path, "http://127.0.0.1:9/v1", HarnessConfig(model="m"))
     assert res.exit == "error"
     assert "boom" in res.detail
