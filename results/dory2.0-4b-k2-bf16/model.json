@@ -1,0 +1,14 @@
+{
+ "base_model": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+ "format": "gguf",
+ "id": "dory2.0-4b-k2-bf16",
+ "kind": "looped hybrid (shared block run k=2 times)",
+ "name": "Nemotron Labs Dory2.0-4B (k=2)",
+ "organization": "NVIDIA",
+ "params_b": 4.0,
+ "profile": "none_think-off",
+ "quant": "BF16",
+ "sha256": "9cbc59e3100d768affe4372fb0cc5cbc2ed28c3e19529171aadd254f344ccd17",
+ "weights_file": "NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf",
+ "weights_repo": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF"
+}
