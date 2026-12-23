@@ -19,6 +19,12 @@ Edition 0.1: scores and ranks are unchanged.
 
 Edition 0.1: scores and ranks are unchanged.
 
+- New harness `opencode`: the OpenCode CLI (`opencode run`) against the local endpoint. Offline,
+  OpenCode hangs at startup fetching its model catalogue, so the adapter turns that and its other
+  startup downloads off, and disables the title agent so its naming request is not counted as a turn.
+- `mini-swe` works with mini-swe-agent 3.x, which refuses to start without `model.context_window`
+  for a model LiteLLM does not know.
+
 - `alb harness-board scan` and `alb harness-board summary` score the trajectories that the
   [Harness Leaderboard](https://huggingface.co/spaces/harness-hub/harness-leaderboard) publishes
   (Harbor's ATIF format, new module `atif`) with this benchmark's loop detector, and reduce them to
