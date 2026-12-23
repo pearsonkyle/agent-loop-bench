@@ -27,28 +27,34 @@ Use `--paired-yue` to pair English and Cantonese MCP requests.
 | Rank | Model | Quant | Solved | Coding | Loop traps | Stuck in a loop | Any loop | Did not finish | Memory |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Inkling 2 Mini | IQ2_XXS | 99% [96–100] (83/84) | 100% [82–100] (54/54) | 97% [90–100] (29/30) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 20.6 GB |
-| 2 | Gemma 4 E4B QAT | Q4_0 | 65% [50–80] (55/84) | 57% [37–78] (31/54) | 80% [57–100] (24/30) | 0% [0–12] (0/84) | 8% [2–15] (7/84) | 1% [0–4] (1/84) | 11.7 GB |
-| =3 | Gemma 4 E2B QAT | Q4_0 | 50% [35–68] (42/84) | 50% [28–72] (27/54) | 50% [27–73] (15/30) | 1% [0–4] (1/84) | 7% [2–13] (6/84) | 4% [0–8] (3/84) | 5.7 GB |
-| =3 | Gemma 4 E4B Coder | IQ4_XS | 49% [36–63] (41/84) | 41% [26–57] (22/54) | 63% [37–87] (19/30) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | – |
-| =3 | Gemma 4 E2B QAT, published two-neuron edit | Q4_0 | 46% [32–62] (39/84) | 39% [20–59] (21/54) | 60% [40–83] (18/30) | 1% [0–4] (1/84) | 15% [8–23] (13/84) | 4% [0–8] (3/84) | – |
-| =3 | Gemma 4 E4B Coder | W4A16 | 45% [32–60] (38/84) | 37% [20–56] (20/54) | 60% [37–83] (18/30) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | – |
-| =3 | LFM3-1.7B QAD | Q4_0 | 42% [26–58] (35/84) | 30% [13–48] (16/54) | 63% [33–90] (19/30) | 26% [15–37] (22/84) | 36% [24–49] (30/84) | 55% [38–71] (46/84) | – |
-| =8 | Ternary Bonsai 2 2B | Q2_0 | 25% [12–40] (21/84) | 7% [0–19] (4/54) | 57% [33–80] (17/30) | 4% [0–8] (3/84) | 11% [5–18] (9/84) | 65% [49–81] (55/84) | 2.3 GB |
-| =8 | LFM3-Omni-2B | Q4_0 | 12% [1–24] (10/84) | 0% [0–18] (0/54) | 33% [10–63] (10/30) | 77% [62–90] (65/84) | 77% [62–90] (65/84) | 69% [54–83] (58/84) | – |
+| =2 | Nemotron Labs Dory2.0-4B (k=2) * | BF16 | 68% [50–86] (19/28) | 67% [44–89] (12/18) | 70% [40–100] (7/10) | 0% [0–12] (0/28) | 4% [0–11] (1/28) | 18% [4–32] (5/28) | – |
+| =2 | Nemotron Labs Dory2.0-4B (k=1) * | BF16 | 68% [50–86] (19/28) | 67% [44–89] (12/18) | 70% [40–100] (7/10) | 4% [0–11] (1/28) | 4% [0–11] (1/28) | 29% [14–46] (8/28) | – |
+| =2 | Gemma 4 E4B QAT | Q4_0 | 65% [50–80] (55/84) | 57% [37–78] (31/54) | 80% [57–100] (24/30) | 0% [0–12] (0/84) | 8% [2–15] (7/84) | 1% [0–4] (1/84) | 11.7 GB |
+| =5 | Gemma 4 E2B QAT | Q4_0 | 50% [35–68] (42/84) | 50% [28–72] (27/54) | 50% [27–73] (15/30) | 1% [0–4] (1/84) | 7% [2–13] (6/84) | 4% [0–8] (3/84) | 5.7 GB |
+| =5 | Gemma 4 E4B Coder | IQ4_XS | 49% [36–63] (41/84) | 41% [26–57] (22/54) | 63% [37–87] (19/30) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | – |
+| =5 | Gemma 4 E2B QAT, published two-neuron edit | Q4_0 | 46% [32–62] (39/84) | 39% [20–59] (21/54) | 60% [40–83] (18/30) | 1% [0–4] (1/84) | 15% [8–23] (13/84) | 4% [0–8] (3/84) | – |
+| =5 | Gemma 4 E4B Coder | W4A16 | 45% [32–60] (38/84) | 37% [20–56] (20/54) | 60% [37–83] (18/30) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | – |
+| =5 | LFM3-1.7B QAD | Q4_0 | 42% [26–58] (35/84) | 30% [13–48] (16/54) | 63% [33–90] (19/30) | 26% [15–37] (22/84) | 36% [24–49] (30/84) | 55% [38–71] (46/84) | – |
+| =10 | Ternary Bonsai 2 2B | Q2_0 | 25% [12–40] (21/84) | 7% [0–19] (4/54) | 57% [33–80] (17/30) | 4% [0–8] (3/84) | 11% [5–18] (9/84) | 65% [49–81] (55/84) | 2.3 GB |
+| =10 | LFM3-Omni-2B | Q4_0 | 12% [1–24] (10/84) | 0% [0–18] (0/54) | 33% [10–63] (10/30) | 77% [62–90] (65/84) | 77% [62–90] (65/84) | 69% [54–83] (58/84) | – |
 
 Each cell is the share, its 95% interval in brackets, and the counts behind it. The interval comes from resampling whole tasks; two shares whose intervals overlap are not shown to differ.
+
+\* provisional: fewer than 3 samples per task.
 
 ![Memory needed against how each model's attempts ended](docs/memory.svg)
 
 Memory is the size of the weights plus the server's working memory at the benchmark's context window, as reported with each run.
 
-**In [`results/`](results/README.md):** 9 model(s), 36 run(s), 1,624 attempts. Each run records its sampling settings, server, harness and benchmark version.
+**In [`results/`](results/README.md):** 11 model(s), 38 run(s), 1,680 attempts. Each run records its sampling settings, server, harness and benchmark version.
 
 <details><summary>Every run, by serving settings</summary>
 
 | Model | Profile | Reasoning | Sampling | Solved | Stuck in a loop | Any loop | Did not finish | Benchmark |
 |---|---|---|---|---|---|---|---|---|
 | Inkling 2 Mini | `none_think-off` (ranked) | off | temperature 1.0, top_p 1.0 | 99% [96–100] (83/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0% [0–12] (0/84) | 0.1.0 |
+| Nemotron Labs Dory2.0-4B (k=2) | `none_think-off` (ranked) | off | temperature 1.0, top_p 0.95 | 68% [50–86] (19/28) | 0% [0–12] (0/28) | 4% [0–11] (1/28) | 18% [4–32] (5/28) | 0.10.0 |
+| Nemotron Labs Dory2.0-4B (k=1) | `none_think-off` (ranked) | off | temperature 1.0, top_p 0.95 | 68% [50–86] (19/28) | 4% [0–11] (1/28) | 4% [0–11] (1/28) | 29% [14–46] (8/28) | 0.10.0 |
 | Gemma 4 E4B QAT | `none_think-off` (ranked) | off | temperature 1.0, top_p 0.95, top_k 64 | 65% [50–80] (55/84) | 0% [0–12] (0/84) | 8% [2–15] (7/84) | 1% [0–4] (1/84) | 0.1.0 |
 | Gemma 4 E4B QAT | `none_think-on` | on | temperature 1.0, top_p 0.95, top_k 64 | 71% [54–89] (20/28) | 0% [0–12] (0/28) | 4% [0–11] (1/28) | 0% [0–12] (0/28) | 0.1.0 |
 | Gemma 4 E4B QAT | `presence1.5_think-off` | off | temperature 1.0, top_p 0.95, top_k 64, presence_penalty 1.5 | 61% [43–79] (17/28) | 0% [0–12] (0/28) | 4% [0–11] (1/28) | 0% [0–12] (0/28) | 0.1.0 |
@@ -93,6 +99,12 @@ The figure and tables above are generated from [`results/`](results/README.md) b
 
 ## Findings so far
 
+- **Dory2.0-4B barely loops at either loop count.** NVIDIA's looped 4B model (BF16, the only GGUF
+  published; it needs NVIDIA's llama.cpp fork) solves 19 of 28 tasks at both k=2 and k=1, level
+  with Gemma 4 E4B. At k=2 it loops once and recovers; at k=1 it gets stuck once, on ledger-bash,
+  and runs out of turns more often (8 vs 5 of 28). Its misses are long ledger builds that run out
+  of turns and three traps answered wrongly, not loops. One sample per task, so provisional; the
+  other two k=2 samples are running.
 - **LFM3-Omni-2B loops most.** At Liquid's temperature 0.1, text only, it is stuck in a loop in
   65 of 84 ranked attempts (77%) and solves 10 (12%). Neither penalty nor reasoning helps: every
   other setting is stuck in 20 to 22 of 28 attempts and solves 2 to 6. On the opt-in suites it
