@@ -3,6 +3,16 @@
 The package version follows semantic versioning. The *edition* (`results/edition.json`) is
 separate: it changes only when scores stop being comparable.
 
+## 0.11.0
+
+Edition 0.1: scores and ranks are unchanged.
+
+- New harness `goose`: the goose CLI (`goose run`, developer extension: shell, edit, write, tree,
+  read_image, load_skill) against the local endpoint, through its OpenAI provider. Each attempt
+  gets its own HOME; session naming is off, so its tool-less naming request does not count as a
+  turn. goose's own loop guard (`--max-tool-repetitions`) stays off, because loops are what the
+  benchmark measures. Point `GOOSE_CLI` at the binary if it is not on PATH.
+
 ## 0.10.0
 
 Edition 0.1: scores and ranks are unchanged.
