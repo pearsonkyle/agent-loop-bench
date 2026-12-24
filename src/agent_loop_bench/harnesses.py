@@ -9,6 +9,7 @@ in -- a short system prompt, a handful of tools, clipped tool output:
 ``openai-agents-sandbox``  OpenAI Agents SDK ``SandboxAgent`` with the ``Shell`` capability
 ``mini-swe``               mini-swe-agent ``DefaultAgent`` on a local environment (bash only)
 ``opencode``               the OpenCode CLI (``opencode run``) with a local OpenAI-compatible provider
+``goose``                 the goose CLI (``goose run``) with its default extensions
 ``squishy``               the squishy CLI (``squishy --yolo -m``); trims and folds history for small windows
 
 Each adapter is ``run(prompt, workspace, base_url, cfg) -> HarnessResult`` plus ``available()``.
@@ -640,6 +641,87 @@ def run_opencode(prompt: str, ws: Path, base_url: str, cfg: HarnessConfig) -> Ha
         shutil.rmtree(home, ignore_errors=True)
 
 
+# -------------------------------------------------------------------------------------------------
+# goose
+# -------------------------------------------------------------------------------------------------
+def _goose_command() -> list[str] | None:
+    """``$GOOSE_CLI`` (a command line), else ``goose`` on PATH."""
+    spec = os.environ.get("GOOSE_CLI")
+    if spec:
+        return spec.split()
+    cli = shutil.which("goose")
+    return [cli] if cli else None
+
+
+def _goose_env(base_url: str, cfg: HarnessConfig, home: str) -> dict[str, str]:
+    env = shell_env()
+    for key in [k for k in env if "PROXY" in k.upper() or k.upper().endswith(("SSL_CERT_FILE", "CA_BUNDLE"))]:
+        env.pop(key)
+    scheme, _, rest = base_url.rstrip("/").partition("://")
+    host, _, path = rest.partition("/")
+    env.update(
+        HOME=home, XDG_CONFIG_HOME=f"{home}/.config", XDG_DATA_HOME=f"{home}/.local/share",
+        XDG_STATE_HOME=f"{home}/.local/state", XDG_CACHE_HOME=f"{home}/.cache",
+        GOOSE_PROVIDER="openai", GOOSE_MODEL=cfg.model, OPENAI_HOST=f"{scheme}://{host}",
+        OPENAI_BASE_PATH=f"{path}/chat/completions".lstrip("/"), OPENAI_API_KEY=cfg.api_key,
+        GOOSE_MODE="auto", GOOSE_CONTEXT_LIMIT=str(cfg.context_window), GOOSE_MAX_TOKENS=str(cfg.max_tokens),
+        # The naming request has no tools and no part in the task, yet would be counted as a turn.
+        GOOSE_DISABLE_SESSION_NAMING="true", GOOSE_TELEMETRY_ENABLED="false", GOOSE_DISABLE_KEYRING="1",
+        NO_COLOR="1", TERM="dumb")
+    return env
+
+
+def _goose_ending(text: str) -> tuple[str, str]:
+    """(last assistant message, error) from ``goose run --output-format stream-json``."""
+    final, last_id, error = "", None, ""
+    for line in text.splitlines():
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(event, dict):
+            continue
+        if event.get("type") == "error":
+            error = str(event.get("error"))[:1500]
+        message = event.get("message") if event.get("type") == "message" else None
+        if not isinstance(message, dict) or message.get("role") != "assistant":
+            continue
+        # Streamed: one event per chunk, all carrying the message's id.
+        chunk = "".join(str(c.get("text") or "") for c in message.get("content") or [] if c.get("type") == "text")
+        if chunk:
+            final = final + chunk if message.get("id") == last_id else chunk
+            last_id = message.get("id")
+    return final, error
+
+
+def run_goose(prompt: str, ws: Path, base_url: str, cfg: HarnessConfig) -> HarnessResult:
+    cmd = _goose_command()
+    if cmd is None:
+        return HarnessResult("error", "goose not found (install the release binary, or set GOOSE_CLI)")
+    home = tempfile.mkdtemp(prefix="goose-home-", dir=ws.parent)  # no sessions or config leak between attempts
+    env = _goose_env(base_url, cfg, home)
+    cmd = [*cmd, "run", "--no-session", "--output-format", "stream-json", "-t", prompt]
+    try:
+        with subprocess.Popen(wrap_command(cmd, ws), cwd=ws, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, start_new_session=True) as p:
+            try:
+                out, err = p.communicate(timeout=cfg.attempt_timeout)
+            except subprocess.TimeoutExpired:
+                with contextlib.suppress(ProcessLookupError):
+                    os.killpg(p.pid, signal.SIGKILL)
+                out, err = p.communicate()
+                return HarnessResult("timeout", final=_goose_ending(out.decode("utf-8", "replace"))[0])
+        text, errtext = out.decode("utf-8", "replace"), err.decode("utf-8", "replace")
+        final, error = _goose_ending(text)
+        if error:
+            return HarnessResult("error", error, final=final[-20000:])
+        if p.returncode == 0:
+            return HarnessResult("finished", final=final[-20000:], extra={"stderr": errtext[-4000:]})
+        return HarnessResult("error", f"goose exited with code {p.returncode}: {errtext[-1500:]}", final=final)
+    finally:
+        shutil.rmtree(home, ignore_errors=True)
+
+
 HARNESSES: dict[str, Harness] = {h.name: h for h in (
     Harness("bare", run_bare, lambda cfg: None, "built-in reference loop (no dependencies)", mcp=True),
     Harness("pi", run_pi, lambda cfg: None if _pi_command(cfg) else
@@ -654,6 +736,8 @@ HARNESSES: dict[str, Harness] = {h.name: h for h in (
             "squishy not found (pip install squishy, or set SQUISHY_CLI)", "squishy coding agent CLI"),
     Harness("opencode", run_opencode, lambda cfg: None if _opencode_command() else
             "opencode not found (npm i -g opencode-ai, or set OPENCODE_CLI)", "OpenCode CLI (opencode run)"),
+    Harness("goose", run_goose, lambda cfg: None if _goose_command() else
+            "goose not found (install the release binary, or set GOOSE_CLI)", "goose CLI (goose run)"),
 )}
 DEFAULT_HARNESSES = ("pi", "openai-agents", "mini-swe")
 

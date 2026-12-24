@@ -3,6 +3,13 @@
 The package version follows semantic versioning. The *edition* (`results/edition.json`) is
 separate: it changes only when scores stop being comparable.
 
+## 0.11.0
+
+Edition 0.1: scores and ranks are unchanged.
+
+- New harness `goose`: the goose CLI (`goose run`) with its default extensions against the local
+  endpoint. Session naming is disabled so its request is not counted as a turn.
+
 ## 0.10.0
 
 Edition 0.1: scores and ranks are unchanged.

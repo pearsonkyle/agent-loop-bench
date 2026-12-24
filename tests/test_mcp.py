@@ -418,7 +418,7 @@ def test_harnesses_without_mcp_support_are_reported_not_failed(suite, tmp_path, 
     mcp_task = suite["mcp-docs-config"]
     trap = load_tasks(build_traps(tmp_path / "traps"), only=["trap-big-log"], suite=TRAP_SUITE)[0]
     left_out = runner.unsupported([mcp_task, trap], list(HARNESSES))
-    assert [u["harness"] for u in left_out] == ["pi", "openai-agents-sandbox", "mini-swe", "squishy", "opencode"]
+    assert [u["harness"] for u in left_out] == ["pi", "openai-agents-sandbox", "mini-swe", "squishy", "opencode", "goose"]
     assert all(u["tasks"] == ["mcp-docs-config"] and u["reason"] == "no MCP support" for u in left_out)
     assert runner.unsupported([trap], list(HARNESSES)) == []
 
