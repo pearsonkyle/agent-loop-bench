@@ -21,15 +21,15 @@
 <text x="870" y="130" font-size="10" fill="#55524B" text-anchor="end" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">solved</text>
 <text x="30" y="162" font-size="13" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">=2</text>
 <text x="62" y="157" font-size="14" fill="#232323" text-anchor="start" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Nemotron Labs Dory2.0-4B (k=2)</text>
-<text x="62" y="173" font-size="11" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">BF16 · 1 per task · provisional</text>
+<text x="62" y="173" font-size="11" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">BF16 · 3 per task</text>
 <rect x="290" y="146" width="470" height="26" rx="6" fill="#E4E0D5"/>
-<rect x="291.0" y="146" width="316.9" height="26" rx="4" fill="#3E8E5E"><title>solved: 19 of 28</title></rect>
-<text x="449" y="164" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">19</text>
-<rect x="609.9" y="146" width="65.1" height="26" rx="4" fill="#3B7CF6"><title>wrong result: 4 of 28</title></rect>
-<text x="642" y="164" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">4</text>
-<rect x="677.1" y="146" width="81.9" height="26" rx="4" fill="#FF9D00"><title>ran out of turns or time: 5 of 28</title></rect>
-<text x="718" y="164" font-size="12" fill="#232323" text-anchor="middle" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">5</text>
-<text x="870" y="162" font-size="18" fill="#232323" text-anchor="end" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">68%</text>
+<rect x="291.0" y="146" width="367.3" height="26" rx="4" fill="#3E8E5E"><title>solved: 66 of 84</title></rect>
+<text x="475" y="164" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">66</text>
+<rect x="660.3" y="146" width="42.8" height="26" rx="4" fill="#3B7CF6"><title>wrong result: 8 of 84</title></rect>
+<text x="682" y="164" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">8</text>
+<rect x="705.0" y="146" width="54.0" height="26" rx="4" fill="#FF9D00"><title>ran out of turns or time: 10 of 84</title></rect>
+<text x="732" y="164" font-size="12" fill="#232323" text-anchor="middle" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">10</text>
+<text x="870" y="162" font-size="18" fill="#232323" text-anchor="end" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">79%</text>
 <text x="870" y="176" font-size="10" fill="#55524B" text-anchor="end" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">solved</text>
 <text x="30" y="208" font-size="13" fill="#55524B" text-anchor="start" font-weight="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">=2</text>
 <text x="62" y="203" font-size="14" fill="#232323" text-anchor="start" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Nemotron Labs Dory2.0-4B (k=1)</text>

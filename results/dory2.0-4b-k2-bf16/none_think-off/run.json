@@ -14,7 +14,7 @@
   "max_tokens": 16384,
   "max_turns": 40
  },
- "notes": "Loop count k=2, set with --override-kv dory2.num_loops=int:2,dory2.recurrent_kv_cache_mode=str:per_loop. NVIDIA's default loop count. One sample per task so far (provisional); samples 2 and 3 are running. Needs NVIDIA's llama.cpp fork (shan18/llama.cpp, branch nemotron-academia, commit c7a2009); stock llama.cpp cannot load it yet. Sampling from NVIDIA's model card: temperature 1.0, top_p 0.95, top_k 0, min_p 0. BF16 is the only GGUF NVIDIA publishes.",
+ "notes": "Loop count k=2, set with --override-kv dory2.num_loops=int:2,dory2.recurrent_kv_cache_mode=str:per_loop. NVIDIA's default loop count. Needs NVIDIA's llama.cpp fork (shan18/llama.cpp, branch nemotron-academia, commit c7a2009); stock llama.cpp cannot load it yet. Sampling from NVIDIA's model card: temperature 1.0, top_p 0.95, top_k 0, min_p 0. BF16 is the only GGUF NVIDIA publishes.",
  "samples": 3,
  "sampling": {
   "chat_template_kwargs": {
@@ -32,7 +32,7 @@
  "schema": 1,
  "seed": 0,
  "server": "llama.cpp NVIDIA fork c7a2009",
- "submitted": "2026-12-23",
+ "submitted": "2026-12-24",
  "submitter": "pearsonkyle",
  "tasks": [
   "fresh-s0-codec-bash",
