@@ -3,6 +3,17 @@
 The package version follows semantic versioning. The *edition* (`results/edition.json`) is
 separate: it changes only when scores stop being comparable.
 
+## 0.11.1
+
+Edition 0.1: scores and ranks are unchanged.
+
+- Fix: the `goose`, `opencode` and `squishy` harnesses failed every attempt when installed under
+  `/tmp`, which the attempt sandbox hides. Their install (the program, its virtualenv or
+  `node_modules`, and a symlink to it) now stays readable, as pi's already did.
+- Docs: removed two statements that were no longer true (the proxy passes streamed replies on as
+  they arrive; the `mcp` and `repo` suites have published results).
+- Results: Dory2.0-4B at k=2 now has three samples per task.
+
 ## 0.11.0
 
 Edition 0.1: scores and ranks are unchanged.

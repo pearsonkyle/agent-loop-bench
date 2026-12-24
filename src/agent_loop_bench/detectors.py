@@ -67,7 +67,7 @@ class LoopEvent:
 
 
 def repetition(text: str) -> dict:
-    """Cheap degeneracy signals on one generated text (same rule as ``eval_reasoning_loops.py``).
+    """Cheap degeneracy signals on one generated text.
 
     A loop is 6+ copies of one line of 25+ characters, 10+ repeated 200-character shingles, or a
     2,000-character tail that compresses below 15 % on a text longer than 4,000 characters.
