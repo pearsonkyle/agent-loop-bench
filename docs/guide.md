@@ -65,7 +65,7 @@ first request. The figures below are estimates at 4 characters per token, tool s
 | `openai-agents-sandbox` | OpenAI Agents SDK `SandboxAgent` with `Shell` | exec_command, write_stdin | about 5,200 tokens |
 | `bare` | built-in reference loop, standard library only | bash, read_file, write_file, edit_file | about 500 tokens |
 | `opencode` | OpenCode CLI (`opencode run`), local OpenAI-compatible provider | bash, read, edit, write, glob, grep, todowrite, task, skill | about 6,500 tokens (measured) |
-| `goose` | goose CLI (`goose run`), default extensions | shell, edit, write, tree, analyze, delegate and 11 more | about 4,400 tokens (measured) |
+| `goose` | goose CLI (`goose run`), default extensions | shell, edit, write, tree, analyze, delegate and 11 more | about 3,400 tokens (measured, Gemma 4) |
 
 The default set is `pi,openai-agents,mini-swe`. The sandbox agent is available but not in the
 default set, because its 5,200-token prompt is a different regime for a small model; `opencode` is
