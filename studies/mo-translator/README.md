@@ -863,3 +863,15 @@ rose from 8/22 to 10/22, and Cantonese-to-English first-token decisions
 in the role-and-time cases stayed at 5/8. The checkpoint still lost five
 first-token decisions against its starting adapter and failed export
 qualification.
+
+### Explicit stopping and external recovery trial
+
+An eight-layer preference adapter trained on 150 reviewed pairs, including 50 explicit terminal-stop contrasts, failed protected development on two translation decisions. The earlier 75-update checkpoint was quantized privately and evaluated for diagnostic evidence. It is excluded from the deployed catalog.
+
+| Language | Stock solved | Candidate solved | Detected candidate loops | Calls, stock → candidate |
+|---|---:|---:|---:|---:|
+| English | 6/12 | 6/12 | 1 | 51 → 51 |
+| Simplified Mandarin | 3/12 | 3/12 | 3 | 49 → 57 |
+| Cantonese | 2/12 | 2/12 | 1 | 56 → 45 |
+
+The Mandarin rate-limit retry count rose from 2 to 10 and the schema retry count from 0 to 8. The Cantonese schema retry count rose from 8 to 9. Tool-effect completion in the actual website improved from 5/8 to 7/8, but short translation acceptance fell from 43/120 to 42/120, language switching from 8/24 to 6/24, and unscoped long receipt recall regressed. All six cold 32K probes passed for both. Offline browser text, image and audio smoke checks passed, while the translation fixture failed for both. [Exact paired diagnostic record](lfm-balanced-recovery-trial.json).

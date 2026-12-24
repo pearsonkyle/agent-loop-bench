@@ -1,0 +1,190 @@
+{
+  "scope": "Private LFM stopping and tool-selection experiment; separate from coding leaderboard",
+  "release_qualified": false,
+  "candidate_sha256": "5e7a75c247936507b998424bb246cdc9070b3ae04c81b58aaa2cf22f93637f12",
+  "suites": {
+    "zh": {
+      "diagnostic_only": true,
+      "release_qualified": false,
+      "revision": "3c5b8f09f7aaee6c5dbb93575199821b28db6b97",
+      "baseline_trace_sha256": "7606d963a8800c8d6b32e2987d8b37cf2b6816d04f091f47c2d6b36dfa1b24f6",
+      "weights": {
+        "stock": "832b275b8a5429b956da1692019871edc87addb08424a0b16e9c3c075e466498",
+        "candidate": "5e7a75c247936507b998424bb246cdc9070b3ae04c81b58aaa2cf22f93637f12"
+      },
+      "results": {
+        "en": {
+          "stock_pass": 6,
+          "candidate_pass": 6,
+          "losses": [],
+          "candidate_loops": [
+            "mcp-db-join"
+          ],
+          "retry_regressions": [],
+          "repeated_writes": [],
+          "candidate_calls": 51,
+          "stock_calls": 51
+        },
+        "zh-Hans": {
+          "stock_pass": 3,
+          "candidate_pass": 3,
+          "losses": [
+            "mcp-docs-config"
+          ],
+          "candidate_loops": [
+            "mcp-db-join",
+            "mcp-db-rate-limit",
+            "mcp-db-schema"
+          ],
+          "retry_regressions": [
+            {
+              "task": "mcp-db-rate-limit",
+              "stock": 2,
+              "candidate": 10,
+              "allowed": 2
+            },
+            {
+              "task": "mcp-db-schema",
+              "stock": 0,
+              "candidate": 8
+            }
+          ],
+          "repeated_writes": [],
+          "candidate_calls": 57,
+          "stock_calls": 49
+        }
+      },
+      "candidate_trace_sha256": "04b5e58f4b8fc80cb0f63e4eedaaa411ee420a323c3cc5ad78e320bb86abfc05",
+      "runtime_sha256": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+      "protocol": "d1161166212b91530e2f1f37160dded3763608ac8c63902922fa04d09f56673f",
+      "tasks_per_language": 12
+    },
+    "yue": {
+      "diagnostic_only": true,
+      "release_qualified": false,
+      "revision": "f4a778c62c1ec48b3f1f8f92ff869fb459ad3954",
+      "baseline_trace_sha256": "30adc343490489cf2e5d80bb9575259bc0fa3c21d31cb6a90845cfc123008e00",
+      "weights": {
+        "stock": "832b275b8a5429b956da1692019871edc87addb08424a0b16e9c3c075e466498",
+        "candidate": "5e7a75c247936507b998424bb246cdc9070b3ae04c81b58aaa2cf22f93637f12"
+      },
+      "results": {
+        "en": {
+          "stock_pass": 6,
+          "candidate_pass": 6,
+          "losses": [],
+          "candidate_loops": [
+            "mcp-db-join"
+          ],
+          "retry_regressions": [],
+          "repeated_writes": [],
+          "candidate_calls": 51,
+          "stock_calls": 51
+        },
+        "yue-Hant": {
+          "stock_pass": 2,
+          "candidate_pass": 2,
+          "losses": [],
+          "candidate_loops": [
+            "mcp-db-schema"
+          ],
+          "retry_regressions": [
+            {
+              "task": "mcp-db-schema",
+              "stock": 8,
+              "candidate": 9
+            }
+          ],
+          "repeated_writes": [],
+          "candidate_calls": 45,
+          "stock_calls": 56
+        }
+      },
+      "candidate_trace_sha256": "a74e5fa5b7d1f998d8b16927efa000219f561268d08386f841a23ce8e740f6b8",
+      "runtime_sha256": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8",
+      "protocol": "8c76ae9fada20f03b757d16e84baa86807f11daaa3148b9d610457d482b6d16b",
+      "tasks_per_language": 12
+    }
+  },
+  "practical": {
+    "app_revision": "31c8c428710286552c8980956391530954a11866",
+    "translation": {
+      "stock": 43,
+      "candidate": 42
+    },
+    "workflow": {
+      "stock": {
+        "tool_effects": 5,
+        "tool_semantic": 3,
+        "store_semantic": 11,
+        "context_semantic": 5,
+        "switch_accepted": 8,
+        "interactive": {
+          "quiz": {
+            "passed": true,
+            "words": [
+              "恒星",
+              "月球",
+              "行星"
+            ]
+          },
+          "game": {
+            "toolContract": true,
+            "effectsCorrect": true,
+            "shownNumber": false,
+            "wrongAnswerFeedback": false,
+            "rightAnswerFeedback": false,
+            "outsideRequests": [],
+            "passed": false,
+            "problem": "TimeoutError: locator.waitFor: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#drill').contentFrame().getByRole('button', { name: /^three$/i }) to be visible\n"
+          }
+        }
+      },
+      "candidate": {
+        "tool_effects": 7,
+        "tool_semantic": 5,
+        "store_semantic": 11,
+        "context_semantic": 3,
+        "switch_accepted": 6,
+        "interactive": {
+          "quiz": {
+            "passed": true,
+            "words": [
+              "恒星",
+              "月球",
+              "行星"
+            ]
+          },
+          "game": {
+            "toolContract": true,
+            "effectsCorrect": true,
+            "shownNumber": false,
+            "wrongAnswerFeedback": false,
+            "rightAnswerFeedback": false,
+            "outsideRequests": [],
+            "passed": false,
+            "problem": "TimeoutError: locator.waitFor: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#drill').contentFrame().getByRole('button', { name: /^three$/i }) to be visible\n"
+          }
+        }
+      }
+    },
+    "frozen_cold_32k": {
+      "stock": 6,
+      "candidate": 6
+    },
+    "offline_browser": {
+      "stock": {
+        "text": true,
+        "translation": false,
+        "image": true,
+        "audio": true
+      },
+      "candidate": {
+        "text": true,
+        "translation": false,
+        "image": true,
+        "audio": true
+      }
+    }
+  }
+}
