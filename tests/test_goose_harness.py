@@ -118,3 +118,13 @@ def test_streamed_chunks_of_one_message_are_joined(tmp_path, monkeypatch):
     _printing(tmp_path, monkeypatch, _msg("assistant", _text("Fixed ")), _msg("assistant", _text("calc.py.")), COMPLETE)
     res = run_goose("x", tmp_path, URL, HarnessConfig(model="m"))
     assert res.final == "Fixed calc.py."
+
+
+def test_goose_install_stays_visible_in_sandbox(tmp_path, monkeypatch):
+    # The attempt sandbox hides /tmp; a goose binary installed there must stay readable.
+    binary = tmp_path / "bin" / "goose"
+    binary.parent.mkdir()
+    binary.write_text("")
+    monkeypatch.setenv("GOOSE_CLI", str(binary))
+    from agent_loop_bench.harnesses import readonly_paths
+    assert binary.parent.resolve() in readonly_paths(HarnessConfig(model="m"))

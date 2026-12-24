@@ -315,12 +315,16 @@ def _pi_command(cfg: HarnessConfig) -> list[str] | None:
 
 def readonly_paths(cfg: HarnessConfig) -> list[Path]:
     """Directories a harness must still see inside an attempt's sandbox (which hides ``/tmp``)."""
+    keep: list[Path] = []
     cmd = _pi_command(cfg)
-    if cmd is None:
-        return []
-    cli = Path(cmd[-1]).resolve()
-    roots = [p.parent for p in cli.parents if p.name == "node_modules"]
-    return [roots[-1] if roots else cli.parent]
+    if cmd is not None:
+        cli = Path(cmd[-1]).resolve()
+        roots = [p.parent for p in cli.parents if p.name == "node_modules"]
+        keep.append(roots[-1] if roots else cli.parent)
+    goose = _goose_command()
+    if goose is not None:
+        keep.append(Path(goose[-1]).resolve().parent)
+    return list(dict.fromkeys(keep))
 
 
 def run_pi(prompt: str, ws: Path, base_url: str, cfg: HarnessConfig) -> HarnessResult:
