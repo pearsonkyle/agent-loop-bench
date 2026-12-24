@@ -1,8 +1,8 @@
 # Mo translator MCP study
 
-The [translator](https://pearsonkyle.github.io/free-live-translator/me/ai) needs a model that finishes a conversation, calls the right tools and stops when evidence runs out. We test the deployed decoders on all twelve mock MCP tasks with a restricted version of the reference harness. These results are separate from the Agent Loop Index coding leaderboard.
+The [translator](https://pearsonkyle.github.io/learn-chinese-for-free/me/ai) needs a model that finishes a conversation, calls the right tools and stops when evidence runs out. We tested the original deployed decoders on all twelve mock MCP tasks with a restricted version of the reference harness. These results are separate from the Agent Loop Index coding leaderboard.
 
-| Deployed IQ4_XS decoder | Solved | Any loop | Stuck | Unfinished | Calls | Completion tokens | Median seconds |
+| Original IQ4_XS baseline | Solved | Any loop | Stuck | Unfinished | Calls | Completion tokens | Median seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [LFM3 Omni 2B](lfm-release.json) | 6/12 | 1 | 1 | 1 | 51 | 2,236 | 17.45 |
 | [Gemma 4 E2B](gemma-release.json) | 7/12 | 0 | 0 | 0 | 31 | 1,133 | 9.95 |
@@ -23,6 +23,18 @@ python3 "$study/compare.py" out/base out/new > out/paired.json
 ```
 
 The comparison rejects mismatched harnesses and incomplete results. A candidate must retain each solved task, finish all tasks, avoid malformed calls and show no detected loops. Review the remaining wrong answers, token use and latency before deployment. No task transcripts enter the preference data.
+
+## Published Gemma practical preview v2
+
+[Preview v2](https://huggingface.co/pearsonkyle/gemma4-e2b-translator-iq4-xs-gguf/tree/8b30e587c3a92cf931df04f4eb389668f2daa552) is the exact retained IQ4_XS checkpoint with a pilot importance matrix. Full calibration is pending. Each paired raw MCP suite uses twelve tasks per language, a seed-42 greedy sample and the same pinned runtime and protocol as its original baseline. The English cases repeat across the two suites; count them once when summarizing.
+
+| Language | Stock solved | Preview solved | Detected preview loops | Tool calls, stock → preview |
+|---|---:|---:|---:|---:|
+| English | 7/12 | 6/12 | 0 | 31 → 32 |
+| Simplified Mandarin | 8/12 | 9/12 | 0 | 31 → 32 |
+| Cantonese | 6/12 | 7/12 | 0 | 30 → 33 |
+
+The English duplicate-tracker task regressed. The Cantonese rejected tracker update repeated its write attempt; this is recorded separately from the loop classifier. The preview was released for the guarded study app, which independently passed all twelve website workflows and improved short translation acceptance from 67/120 to 73/120. The raw benchmark does not establish reliable behavior in an arbitrary agent harness. [Paired benchmark record](gemma-practical-preview-v2.json) · [Exact app evaluation and limitations](https://huggingface.co/pearsonkyle/gemma4-e2b-translator-iq4-xs-gguf/blob/8b30e587c3a92cf931df04f4eb389668f2daa552/qualification.json).
 
 ## Early preference trials
 

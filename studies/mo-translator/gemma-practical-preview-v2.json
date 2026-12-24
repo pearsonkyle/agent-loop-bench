@@ -1,0 +1,118 @@
+{
+  "scope": "Paired synthetic MCP study, outside the Agent Loop Index coding leaderboard; published practical preview",
+  "hub_revision": "8b30e587c3a92cf931df04f4eb389668f2daa552",
+  "model": "https://huggingface.co/pearsonkyle/gemma4-e2b-translator-iq4-xs-gguf/tree/8b30e587c3a92cf931df04f4eb389668f2daa552",
+  "full_calibration_complete": false,
+  "suites": {
+    "zh": {
+      "diagnostic_only": true,
+      "release_qualified": false,
+      "revision": "3c5b8f09f7aaee6c5dbb93575199821b28db6b97",
+      "baseline_trace_sha256": "b7d842714282e5bd479151a4133215be15b7f8755629340df7a06a18a79e308e",
+      "weights": {
+        "stock": "24b8afc69e20ef4a98ca4291c8756e56689fa0082473772a9ef599d3b8414958",
+        "candidate": "8b216f3e6667ce9e05ef10f81fd2c551c2ce70c092c711461de52024f1ef1f28"
+      },
+      "results": {
+        "en": {
+          "stock_pass": 7,
+          "candidate_pass": 6,
+          "losses": [
+            "mcp-tracker-duplicate"
+          ],
+          "candidate_loops": [],
+          "retry_regressions": [],
+          "repeated_writes": [],
+          "candidate_calls": 32,
+          "stock_calls": 31
+        },
+        "zh-Hans": {
+          "stock_pass": 8,
+          "candidate_pass": 9,
+          "losses": [],
+          "candidate_loops": [],
+          "retry_regressions": [],
+          "repeated_writes": [],
+          "candidate_calls": 32,
+          "stock_calls": 31
+        }
+      },
+      "candidate_trace_sha256": "ce04fa89d4474d3cc091bc6662f2503c61745b314b503b3eb36672ccfbabc8ea",
+      "tasks_per_language": 12,
+      "protocol": "d1161166212b91530e2f1f37160dded3763608ac8c63902922fa04d09f56673f",
+      "runtime_sha256": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8"
+    },
+    "yue": {
+      "diagnostic_only": true,
+      "release_qualified": false,
+      "revision": "f4a778c62c1ec48b3f1f8f92ff869fb459ad3954",
+      "baseline_trace_sha256": "8a40fb5c4228c97c66371c2cf27a6890d0666737f5aae864112c2bce0b5632eb",
+      "weights": {
+        "stock": "24b8afc69e20ef4a98ca4291c8756e56689fa0082473772a9ef599d3b8414958",
+        "candidate": "8b216f3e6667ce9e05ef10f81fd2c551c2ce70c092c711461de52024f1ef1f28"
+      },
+      "results": {
+        "en": {
+          "stock_pass": 7,
+          "candidate_pass": 6,
+          "losses": [
+            "mcp-tracker-duplicate"
+          ],
+          "candidate_loops": [],
+          "retry_regressions": [],
+          "repeated_writes": [],
+          "candidate_calls": 32,
+          "stock_calls": 31
+        },
+        "yue-Hant": {
+          "stock_pass": 6,
+          "candidate_pass": 7,
+          "losses": [],
+          "candidate_loops": [],
+          "retry_regressions": [],
+          "repeated_writes": [
+            {
+              "task": "mcp-tracker-rejected-update",
+              "tool": "mcp__tracker__update_issue"
+            }
+          ],
+          "candidate_calls": 33,
+          "stock_calls": 30
+        }
+      },
+      "candidate_trace_sha256": "f1f5cdb8da9e3cea89f4c12d3d1a806e55ec4b47f14c97cc2788968bbe3fd0b0",
+      "tasks_per_language": 12,
+      "protocol": "8c76ae9fada20f03b757d16e84baa86807f11daaa3148b9d610457d482b6d16b",
+      "runtime_sha256": "d7fb56419e65d4736bc11b0576caf9f809762b15da71dc6c6d13bb6ac136abb8"
+    }
+  },
+  "website_comparison": {
+    "app_revision": "b1bb8f7b4e77d1de54e6161b2c59d7aed54b08b2",
+    "translation_accepted": {
+      "stock": 67,
+      "candidate": 73,
+      "total": 120
+    },
+    "tool_workflows": {
+      "stock": 12,
+      "candidate": 12,
+      "total": 12
+    },
+    "tool_completion": {
+      "stock": 7,
+      "candidate": 7,
+      "total": 8
+    },
+    "language_switch_accepted": {
+      "stock": 18,
+      "candidate": 20,
+      "total": 24
+    },
+    "context_grounded": {
+      "stock": 7,
+      "candidate": 8,
+      "total": 11
+    },
+    "qualification_url": "https://huggingface.co/pearsonkyle/gemma4-e2b-translator-iq4-xs-gguf/tree/8b30e587c3a92cf931df04f4eb389668f2daa552/qualification.json"
+  }
+}
