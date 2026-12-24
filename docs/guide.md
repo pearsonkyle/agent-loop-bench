@@ -279,7 +279,7 @@ repeated.
 | `cycle` | A pattern of period 2 to 8 (A B A B, A B C A B C): 3 rounds with the same results, or 4 whatever came back |
 | `near_repeat` | 4 or more consecutive calls to one tool whose arguments differ only cosmetically and that return the same thing |
 | `stagnation` | 8 or more consecutive tool steps where every (call, result) pair was already seen in the attempt |
-| `text_loop` | One response whose text or reasoning degenerates into repetition (the rule of `eval_reasoning_loops.py`) |
+| `text_loop` | One response whose text or reasoning degenerates into repetition (`detectors.repetition`) |
 
 The thresholds are `detectors.Thresholds`. Per attempt the verdict is:
 
@@ -496,7 +496,7 @@ is a grid of directories. `profiles.parquet` and the Space list every one of the
 | `dataset/tasks.parquet` | pass and loop rates per coding task family, language and loop trap |
 | `dataset/profiles.parquet` | every run of every model, with its sampling settings, server and benchmark version |
 | `dataset/README.md`, `dataset/eval.yaml` | the dataset card (with the board as a table) and the list of ranked scores |
-| `space/` | `index.html`, `methodology.html`, `app.js`, `i18n.js`, `style.css` and `data/index.json` |
+| `space/` | the Space's pages (board, Harnesses, Edits, method), their script, texts and style, and `data/index.json` |
 
 Rules of the board:
 
@@ -575,6 +575,10 @@ Found while running real models; each one produced failures that were the setup'
   turn), yet the model still opens a thought block by itself in some replies. That is the model's
   behaviour, so a non-zero `reasoning` column in a thinking-off profile is expected for it; check
   the template with `POST /apply-template` before suspecting the harness.
+- **A harness the sandbox cannot see.** An attempt gets its own empty `/tmp`. The install of the
+  harness in use (pi, goose, OpenCode, squishy) stays readable even when it lives there. If a new
+  harness fails every attempt at once with exit code 127 or `ended=infra`, check this first: add
+  its command to `readonly_paths`.
 - **Attempts sharing a machine.** The model has a shell, so without a boundary it writes wherever the
   benchmark user can and later attempts inherit it. One attempt left a script at `/tests/check.py` that
   ran itself twice; a later attempt ran it from `/`, and the resulting fork bomb took the model server
@@ -592,12 +596,11 @@ Found while running real models; each one produced failures that were the setup'
 
 ## Limits
 
-- The `mcp` and `repo` suites are new and have no published results. They are hand-written, not
-  generated from a seed, so over time they can end up in training data like any public task.
+- The `mcp` and `repo` suites have results for only a few models, one sample per task. They are
+  hand-written, not generated from a seed, so over time they can end up in training data like any
+  public task.
 - The trap suite is ten tasks. It shows which situations trip a model; it is too small to rank
   two models that are close.
 - `repeat_after_error_rate` recognises errors by pattern in the tool output, so it is approximate.
-- A streamed reply reaches the harness only once it is complete (the proxy buffers it). Harness
-  behaviour is unchanged, but a client-side stream timeout shorter than a generation would fire.
 - `selftest` validates the detectors and the wiring with scripted models. It says nothing about
   any real model.

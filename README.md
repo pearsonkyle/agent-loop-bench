@@ -208,10 +208,10 @@ full steps, and also covers adding tasks, harnesses and translations.
 - [Watching a session while it runs](docs/guide.md#watching-a-session-while-it-runs): `alb monitor`
   fits a classifier on finished runs that flags a session going wrong before it is lost.
 
+## Translator MCP study
+
+The [Mo study](studies/mo-translator) measures two browser translator decoders on multi-step MCP tasks, including when to retry and when to stop. Its restricted harness results are reported separately from the coding leaderboard.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
-
-### Translator MCP study
-
-The [Mo study](studies/mo-translator) measures two browser translator decoders on multi-step MCP tasks, including when to retry and when to stop. Its restricted harness results are reported separately from the coding leaderboard.

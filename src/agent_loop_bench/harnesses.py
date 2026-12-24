@@ -313,17 +313,39 @@ def _pi_command(cfg: HarnessConfig) -> list[str] | None:
     return ["node", cli] if cli.endswith(".js") else [cli]
 
 
+def _node_modules_or_parent(path: Path) -> Path:
+    roots = [p.parent for p in path.parents if p.name == "node_modules"]
+    return roots[-1] if roots else path.parent
+
+
+def _install_dirs(cmd: list[str]) -> list[Path]:
+    """Directories the command line ``cmd`` needs: its program's install and any file it names."""
+    dirs: list[Path] = []
+    for position, token in enumerate(cmd):
+        if os.path.isabs(token):
+            found = token if os.path.isfile(token) else None
+        else:  # only the program is looked up; a bare argument is not a path to mount
+            found = shutil.which(token) if position == 0 else None
+        if found is None:
+            continue
+        path = Path(found).absolute()
+        dirs.append(_node_modules_or_parent(path.resolve()))
+        dirs.append(path.parent.resolve())  # where a symlink that gets executed lives
+        env_root = path.parent.parent
+        if (env_root / "pyvenv.cfg").is_file():  # a virtualenv's interpreter or script needs all of it
+            dirs.append(env_root.resolve())
+    return dirs
+
+
 def readonly_paths(cfg: HarnessConfig) -> list[Path]:
     """Directories a harness must still see inside an attempt's sandbox (which hides ``/tmp``)."""
     keep: list[Path] = []
     cmd = _pi_command(cfg)
     if cmd is not None:
-        cli = Path(cmd[-1]).resolve()
-        roots = [p.parent for p in cli.parents if p.name == "node_modules"]
-        keep.append(roots[-1] if roots else cli.parent)
-    goose = _goose_command()
-    if goose is not None:
-        keep.append(Path(goose[-1]).resolve().parent)
+        keep.append(_node_modules_or_parent(Path(cmd[-1]).resolve()))
+    for command in (_goose_command(), _opencode_command(), _squishy_command()):
+        if command is not None:
+            keep.extend(_install_dirs(command))
     return list(dict.fromkeys(keep))
 
 
