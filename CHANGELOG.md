@@ -3,6 +3,15 @@
 The package version follows semantic versioning. The *edition* (`results/edition.json`) is
 separate: it changes only when scores stop being comparable.
 
+## 0.12.0
+
+- **Harness comparison:** `alb harness-board compare` pairs another harness's run of the board's
+  tasks with the same models' pi attempts. The Harnesses page has a new section for it, showing the
+  spread of pi's three runs next to the other harness.
+- **First comparison:** goose against pi for Gemma 4 E4B, LFM3-1.7B and Dory2.0-4B (k=2). Only
+  LFM3-1.7B differs clearly: it solved 7 of 28 under goose and 11–12 under pi.
+- No change to tasks, limits, detectors or scores (edition 0.1).
+
 ## 0.11.1
 
 Edition 0.1: scores and ranks are unchanged.

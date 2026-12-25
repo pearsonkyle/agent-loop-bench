@@ -351,7 +351,31 @@ function renderLocalRuns(data) {
     ...(src.note ? [h("li", { text: src.note })] : []));
 }
 
+// Another harness against pi on the board's own tasks, one attempt per task on each side.
+function renderCompare(data) {
+  const hc = data.harness_compare;
+  document.getElementById("hc").hidden = !hc;
+  if (!hc) return;
+  const src = hc.source || {};
+  document.getElementById("hc-meta").replaceChildren(src.hardware || "");
+  const cols = [["solved", "hr_c_solved"], ["loop", "hr_c_loop"], ["stuck", "hb_c_stuck"],
+    ["turn_cap", "hc_c_turncap"], ["timeout", "hr_c_timeout"], ["steps", "hr_c_steps"]];
+  const head = h("tr", {}, h("th", { text: t("hr_c_model") }), h("th", { text: t("hb_c_harness") }),
+    cols.map(([, label]) => h("th", { text: t(label) })));
+  const body = h("tbody", {}, hc.models.flatMap((m) => m.rows.map((r) => h("tr", {},
+    h("td", { translate: "no", text: m.name }), h("td", { translate: "no" }, h("strong", { text: r.harness })),
+    cols.map(([k]) => {
+      const spread = r.min && r.min[k] !== r.max[k] ? `${num(r.min[k])}–${num(r.max[k])}` : num((r.min || r)[k]);
+      return h("td", { text: k === "steps" ? spread : `${spread} / ${r.n}` });
+    })))));
+  document.getElementById("hc-table").replaceChildren(h("thead", {}, head), body);
+  document.getElementById("hc-notes").replaceChildren(
+    ...["hc_n1", "hc_n2"].map((k) => h("li", { text: t(k) })),
+    ...(src.note ? [h("li", { text: src.note })] : []));
+}
+
 function renderHarnesses(data) {
+  renderCompare(data);
   renderLocalRuns(data);
   const hb = data.harness_board;
   document.getElementById("hb-empty").hidden = Boolean(hb);
