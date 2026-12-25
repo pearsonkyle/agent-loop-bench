@@ -386,6 +386,15 @@ def cmd_harness_board(a: argparse.Namespace) -> int:
         Path(a.out).write_text(json.dumps(harbor_jobs.check(summary), indent=1, sort_keys=True) + "\n")
         print(f"{summary['n_trials']} trials, {len(summary['rows'])} model x harness rows -> {a.out}")
         return 0
+    if a.action == "compare":
+        from agent_loop_bench import harness_compare
+
+        source = {"hardware": a.hardware, "note": a.note}
+        summary = harness_compare.compare(Path(a.results), [Path(r) for r in a.scans], source)
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out).write_text(json.dumps(summary, indent=1, sort_keys=True) + "\n")
+        print(f"{len(summary['models'])} model(s) compared -> {a.out}")
+        return 0
     if a.action == "scan":
         added = atif.scan(a.trials, a.out, attempt=a.attempt, workers=a.workers)
         print(f"scored {added} trial(s) into {a.out}")
@@ -560,9 +569,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(fn=cmd_publish)
 
     p = sub.add_parser("harness-board", help="score the Harness Leaderboard's public trajectories for loops")
-    p.add_argument("action", choices=["scan", "summary", "local"])
+    p.add_argument("action", choices=["scan", "summary", "local", "compare"])
     p.add_argument("scans", nargs="*", help="summary: the JSON-lines files written by scan; "
-                   "local: Harbor job folders of your own run")
+                   "local: Harbor job folders of your own run; "
+                   "compare: profile folders of another harness's matrix run")
+    p.add_argument("--results", default="results", help="compare: the board's results folder")
     p.add_argument("--trials", help="scan: the board's trials.csv.gz (results/ folder of its public bucket)")
     p.add_argument("--out", required=True, help="scan: JSON lines to append to; summary: the JSON to write")
     p.add_argument("--attempt", default="1", help="which attempt of each task to score (default 1)")

@@ -41,6 +41,34 @@ alb harness-board scan --trials trials.csv.gz --out scan.jsonl      # about 34k 
 alb harness-board summary scan.jsonl --release v0.1.20 --out results/_external/harness-leaderboard.json
 ```
 
+## Our board tasks: goose against pi
+
+Three board models ran the board's 28 tasks once under goose 1.64.0, with their board sampling
+settings, on 4 CPU cores. pi ran the same tasks three times for the board (ranges below).
+
+| Model | Harness | Solved | Looped | Stuck | Hit turn limit |
+|---|---|---|---|---|---|
+| Gemma 4 E4B | pi (3 runs) | 18–19 | 1–4 | 0 | 0 |
+| Gemma 4 E4B | goose | 17 | 5 | 0 | 0 |
+| LFM3-1.7B | pi (3 runs) | 11–12 | 8–12 | 5–11 | 15–16 |
+| LFM3-1.7B | goose | 7 | 12 | 11 | 21 |
+| Dory2.0-4B (k=2) | pi (3 runs) | 19–24 | 0–1 | 0 | 1–5 |
+| Dory2.0-4B (k=2) | goose | 24 | 1 | 0 | 1 |
+
+- **LFM3-1.7B does worse under goose:** fewer tasks solved and more runs out of turns than in any
+  pi run. Its looping is at the top of pi's range.
+- **Gemma and Dory show no clear difference.** Gemma's 5 looped tasks are one more than pi's worst
+  run; they are real repeats (for example, the same no-op edit six times), but a gap of one task
+  is within noise. Dory's 24 solved equals pi's best run.
+- goose's built-in guard against repeated tool calls (`--max-tool-repetitions`) was left off.
+
+Reproduce, after an `alb matrix --harness goose` run for each model:
+
+```bash
+alb harness-board compare out/<model>-goose/none_think-off --results results \
+  --out results/_external/harness-compare.json
+```
+
 ## Our own runs: small models on Terminal-Bench 2.1
 
 The Harness Leaderboard only has larger models. To see how the small models on this board behave

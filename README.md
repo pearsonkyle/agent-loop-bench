@@ -114,6 +114,9 @@ The figure and tables above are generated from [`results/`](results/README.md) b
   looping to 14–18% at the same pass rate; repetition, presence, frequency and DRY penalties at
   0.1 do not help. Turning reasoning on raises its pass rate to 64–71%. One sample per setting
   in the sweep, so provisional: [docs/lfm3-sampling.md](docs/lfm3-sampling.md).
+- **goose against pi on our own tasks.** LFM3-1.7B solved 7 of 28 under goose against 11–12 in pi's
+  three runs. Gemma 4 E4B and Dory2.0-4B showed no clear difference. One goose run per model;
+  details in [docs/harness-loops.md](docs/harness-loops.md#our-board-tasks-goose-against-pi).
 - **The harness changes how often a model loops.** Scoring the 33,128 public trajectories of the
   [Harness Leaderboard](https://huggingface.co/spaces/harness-hub/harness-leaderboard) (7 larger
   models, 25 harnesses, attempt 1) with this detector: on Terminal-Bench 2.1, tool-call loops range

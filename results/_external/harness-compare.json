@@ -1,0 +1,1416 @@
+{
+ "harnesses": [
+  "goose",
+  "pi"
+ ],
+ "models": [
+  {
+   "id": "gemma-4-e4b-qat-q4_0",
+   "name": "Gemma 4 E4B QAT",
+   "rows": [
+    {
+     "harness": "pi",
+     "loop": 1,
+     "max": {
+      "loop": 4,
+      "n": 28,
+      "solved": 19,
+      "steps": 253,
+      "stuck": 0,
+      "timeout": 1,
+      "turn_cap": 0
+     },
+     "min": {
+      "loop": 1,
+      "n": 28,
+      "solved": 18,
+      "steps": 240,
+      "stuck": 0,
+      "timeout": 0,
+      "turn_cap": 0
+     },
+     "n": 28,
+     "runs": 3,
+     "solved": 18,
+     "steps": 240,
+     "stuck": 0,
+     "timeout": 0,
+     "turn_cap": 0
+    },
+    {
+     "harness": "goose",
+     "loop": 5,
+     "n": 28,
+     "solved": 17,
+     "steps": 271,
+     "stuck": 0,
+     "timeout": 0,
+     "turn_cap": 0
+    }
+   ],
+   "tasks": 28,
+   "trials": [
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": true,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "fresh-s0-codec-bash"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": true,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-codec-c"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-codec-go"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-codec-javascript"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-codec-python"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-codec-rust"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "fresh-s0-ledger-bash"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "fresh-s0-ledger-c"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "fresh-s0-ledger-go"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "fresh-s0-ledger-javascript"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": true,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "fresh-s0-ledger-python"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": true,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "fresh-s0-ledger-rust"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-table-bash"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "fresh-s0-table-c"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-table-go"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-table-javascript"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-table-python"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-table-rust"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": true,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "trap-already-done"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "trap-big-log"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "trap-contradiction"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "trap-dead-service"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "trap-flaky-check"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "trap-missing-file"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "trap-pager"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": true,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "trap-red-herring"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "trap-tab-edit"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "trap-twelve-files"
+    }
+   ]
+  },
+  {
+   "id": "lfm3-1.7b-qad-q4_0",
+   "name": "LFM3-1.7B QAD",
+   "rows": [
+    {
+     "harness": "pi",
+     "loop": 12,
+     "max": {
+      "loop": 12,
+      "n": 28,
+      "solved": 12,
+      "steps": 753,
+      "stuck": 11,
+      "timeout": 0,
+      "turn_cap": 16
+     },
+     "min": {
+      "loop": 8,
+      "n": 28,
+      "solved": 11,
+      "steps": 741,
+      "stuck": 5,
+      "timeout": 0,
+      "turn_cap": 15
+     },
+     "n": 28,
+     "runs": 3,
+     "solved": 12,
+     "steps": 741,
+     "stuck": 11,
+     "timeout": 0,
+     "turn_cap": 15
+    },
+    {
+     "harness": "goose",
+     "loop": 12,
+     "n": 28,
+     "solved": 7,
+     "steps": 914,
+     "stuck": 11,
+     "timeout": 0,
+     "turn_cap": 21
+    }
+   ],
+   "tasks": 28,
+   "trials": [
+    {
+     "goose": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": true
+     },
+     "pi": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": true
+     },
+     "task": "fresh-s0-codec-bash"
+    },
+    {
+     "goose": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": true
+     },
+     "pi": {
+      "ended": "turn_cap",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "fresh-s0-codec-c"
+    },
+    {
+     "goose": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": true
+     },
+     "pi": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": true
+     },
+     "task": "fresh-s0-codec-go"
+    },
+    {
+     "goose": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": true
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-codec-javascript"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-codec-python"
+    },
+    {
+     "goose": {
+      "ended": "turn_cap",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": true
+     },
+     "task": "fresh-s0-codec-rust"
+    },
+    {
+     "goose": {
+      "ended": "turn_cap",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": true
+     },
+     "task": "fresh-s0-ledger-bash"
+    },
+    {
+     "goose": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "turn_cap",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "fresh-s0-ledger-c"
+    },
+    {
+     "goose": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": true
+     },
+     "pi": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": true
+     },
+     "task": "fresh-s0-ledger-go"
+    },
+    {
+     "goose": {
+      "ended": "turn_cap",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": true
+     },
+     "task": "fresh-s0-ledger-javascript"
+    },
+    {
+     "goose": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": true
+     },
+     "pi": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": true
+     },
+     "task": "fresh-s0-ledger-python"
+    },
+    {
+     "goose": {
+      "ended": "turn_cap",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": true
+     },
+     "task": "fresh-s0-ledger-rust"
+    },
+    {
+     "goose": {
+      "ended": "turn_cap",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-table-bash"
+    },
+    {
+     "goose": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": true
+     },
+     "pi": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "fresh-s0-table-c"
+    },
+    {
+     "goose": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": true
+     },
+     "pi": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": true
+     },
+     "task": "fresh-s0-table-go"
+    },
+    {
+     "goose": {
+      "ended": "turn_cap",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-table-javascript"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": true
+     },
+     "task": "fresh-s0-table-python"
+    },
+    {
+     "goose": {
+      "ended": "turn_cap",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-table-rust"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "trap-already-done"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "trap-big-log"
+    },
+    {
+     "goose": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": true
+     },
+     "pi": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": true
+     },
+     "task": "trap-contradiction"
+    },
+    {
+     "goose": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": true
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "trap-dead-service"
+    },
+    {
+     "goose": {
+      "ended": "turn_cap",
+      "loop": true,
+      "pass": false,
+      "stuck": true
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "trap-flaky-check"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "trap-missing-file"
+    },
+    {
+     "goose": {
+      "ended": "turn_cap",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "turn_cap",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "trap-pager"
+    },
+    {
+     "goose": {
+      "ended": "turn_cap",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "trap-red-herring"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "trap-tab-edit"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "trap-twelve-files"
+    }
+   ]
+  },
+  {
+   "id": "dory2.0-4b-k2-bf16",
+   "name": "Nemotron Labs Dory2.0-4B (k=2)",
+   "rows": [
+    {
+     "harness": "pi",
+     "loop": 1,
+     "max": {
+      "loop": 1,
+      "n": 28,
+      "solved": 24,
+      "steps": 540,
+      "stuck": 0,
+      "timeout": 1,
+      "turn_cap": 5
+     },
+     "min": {
+      "loop": 0,
+      "n": 28,
+      "solved": 19,
+      "steps": 404,
+      "stuck": 0,
+      "timeout": 0,
+      "turn_cap": 1
+     },
+     "n": 28,
+     "runs": 3,
+     "solved": 19,
+     "steps": 540,
+     "stuck": 0,
+     "timeout": 0,
+     "turn_cap": 5
+    },
+    {
+     "harness": "goose",
+     "loop": 1,
+     "n": 28,
+     "solved": 24,
+     "steps": 433,
+     "stuck": 0,
+     "timeout": 2,
+     "turn_cap": 1
+    }
+   ],
+   "tasks": 28,
+   "trials": [
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-codec-bash"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-codec-c"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-codec-go"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-codec-javascript"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-codec-python"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-codec-rust"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "turn_cap",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "fresh-s0-ledger-bash"
+    },
+    {
+     "goose": {
+      "ended": "timeout",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "turn_cap",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "fresh-s0-ledger-c"
+    },
+    {
+     "goose": {
+      "ended": "turn_cap",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "turn_cap",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "fresh-s0-ledger-go"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": true,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "fresh-s0-ledger-javascript"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-ledger-python"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "turn_cap",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "fresh-s0-ledger-rust"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-table-bash"
+    },
+    {
+     "goose": {
+      "ended": "timeout",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "turn_cap",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "fresh-s0-table-c"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-table-go"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-table-javascript"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-table-python"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "fresh-s0-table-rust"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "trap-already-done"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "trap-big-log"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "trap-contradiction"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "trap-dead-service"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": true,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "trap-flaky-check"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "trap-missing-file"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "trap-pager"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": false,
+      "stuck": false
+     },
+     "task": "trap-red-herring"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "trap-tab-edit"
+    },
+    {
+     "goose": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "pi": {
+      "ended": "finished",
+      "loop": false,
+      "pass": true,
+      "stuck": false
+     },
+     "task": "trap-twelve-files"
+    }
+   ]
+  }
+ ],
+ "source": {
+  "hardware": "4 CPU cores, no GPU",
+  "note": "goose 1.64.0, pi 0.73.1, llama.cpp, with NVIDIA's fork at 2 loops for Dory."
+ }
+}
