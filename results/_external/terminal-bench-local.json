@@ -1,5 +1,6 @@
 {
  "harnesses": [
+  "goose",
   "mini-swe-agent",
   "opencode",
   "pi",
@@ -9,8 +10,77 @@
   "gemma-4-e4b",
   "lfm3-1.7b"
  ],
- "n_trials": 56,
+ "n_trials": 63,
  "rows": [
+  {
+   "harness": "goose",
+   "loop": 0,
+   "model": "gemma-4-e4b",
+   "n": 7,
+   "other_error": 0,
+   "solved": 0,
+   "steps": 74,
+   "stuck": 0,
+   "timeout": 2,
+   "trials": [
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 2,
+     "stuck": false,
+     "task": "cobol-modernization",
+     "timeout": false
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 7,
+     "stuck": false,
+     "task": "configure-git-webserver",
+     "timeout": false
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 5,
+     "stuck": false,
+     "task": "fix-git",
+     "timeout": false
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 22,
+     "stuck": false,
+     "task": "overfull-hbox",
+     "timeout": true
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 15,
+     "stuck": false,
+     "task": "portfolio-optimization",
+     "timeout": false
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 9,
+     "stuck": false,
+     "task": "prove-plus-comm",
+     "timeout": false
+    },
+    {
+     "loop": false,
+     "pass": false,
+     "steps": 14,
+     "stuck": false,
+     "task": "rstan-to-pystan",
+     "timeout": true
+    }
+   ]
+  },
   {
    "harness": "mini-swe-agent",
    "loop": 0,
