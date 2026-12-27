@@ -153,19 +153,19 @@
   },
   {
    "harness": "opencode",
-   "loop": 0,
+   "loop": 1,
    "model": "dory2.0-4b",
    "n": 7,
-   "other_error": 0,
+   "other_error": 1,
    "solved": 0,
-   "steps": 5,
+   "steps": 43,
    "stuck": 0,
-   "timeout": 7,
+   "timeout": 6,
    "trials": [
     {
      "loop": false,
      "pass": false,
-     "steps": 0,
+     "steps": 4,
      "stuck": false,
      "task": "cobol-modernization",
      "timeout": true
@@ -173,7 +173,7 @@
     {
      "loop": false,
      "pass": false,
-     "steps": 0,
+     "steps": 2,
      "stuck": false,
      "task": "configure-git-webserver",
      "timeout": true
@@ -181,7 +181,7 @@
     {
      "loop": false,
      "pass": false,
-     "steps": 2,
+     "steps": 8,
      "stuck": false,
      "task": "fix-git",
      "timeout": true
@@ -189,23 +189,23 @@
     {
      "loop": false,
      "pass": false,
-     "steps": 0,
+     "steps": 5,
      "stuck": false,
      "task": "overfull-hbox",
      "timeout": true
     },
     {
-     "loop": false,
+     "loop": true,
      "pass": false,
-     "steps": 3,
+     "steps": 7,
      "stuck": false,
      "task": "portfolio-optimization",
-     "timeout": true
+     "timeout": false
     },
     {
      "loop": false,
      "pass": false,
-     "steps": 0,
+     "steps": 2,
      "stuck": false,
      "task": "prove-plus-comm",
      "timeout": true
@@ -213,7 +213,7 @@
     {
      "loop": false,
      "pass": false,
-     "steps": 0,
+     "steps": 15,
      "stuck": false,
      "task": "rstan-to-pystan",
      "timeout": true
