@@ -501,19 +501,19 @@
    "loop": 0,
    "model": "gemma-4-e4b",
    "n": 7,
-   "other_error": 0,
+   "other_error": 4,
    "solved": 0,
-   "steps": 38,
+   "steps": 86,
    "stuck": 0,
-   "timeout": 6,
+   "timeout": 1,
    "trials": [
     {
      "loop": false,
      "pass": false,
-     "steps": 2,
+     "steps": 5,
      "stuck": false,
      "task": "cobol-modernization",
-     "timeout": true
+     "timeout": false
     },
     {
      "loop": false,
@@ -521,12 +521,12 @@
      "steps": 2,
      "stuck": false,
      "task": "configure-git-webserver",
-     "timeout": true
+     "timeout": false
     },
     {
      "loop": false,
      "pass": false,
-     "steps": 5,
+     "steps": 6,
      "stuck": false,
      "task": "fix-git",
      "timeout": false
@@ -534,23 +534,23 @@
     {
      "loop": false,
      "pass": false,
-     "steps": 4,
+     "steps": 11,
      "stuck": false,
      "task": "overfull-hbox",
-     "timeout": true
+     "timeout": false
     },
     {
      "loop": false,
      "pass": false,
-     "steps": 16,
+     "steps": 30,
      "stuck": false,
      "task": "portfolio-optimization",
-     "timeout": true
+     "timeout": false
     },
     {
      "loop": false,
      "pass": false,
-     "steps": 4,
+     "steps": 17,
      "stuck": false,
      "task": "prove-plus-comm",
      "timeout": true
@@ -558,10 +558,10 @@
     {
      "loop": false,
      "pass": false,
-     "steps": 5,
+     "steps": 15,
      "stuck": false,
      "task": "rstan-to-pystan",
-     "timeout": true
+     "timeout": false
     }
    ]
   },
