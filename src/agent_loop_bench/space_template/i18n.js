@@ -25,7 +25,7 @@ window.I18N = {
     hc_n1: "goose ran each task once; pi ran each task three times, and its cells show the lowest and highest of those runs. A goose number inside that range, or just outside it, is not a clear difference. This is not a board ranking.",
     hc_n2: "goose runs with its own shell and editing tools and its built-in repetition guard left off, so loops are not hidden.",
     hr_title: "Our runs: small models on Terminal-Bench 2.1",
-    hr_lede: "The same harnesses, run here with two small local models on a few Terminal-Bench 2.1 tasks, one attempt per task, scored with the same loop detector.",
+    hr_lede: "The same harnesses, run here with three small local models on a few Terminal-Bench 2.1 tasks, one attempt per task, scored with the same loop detector.",
     hr_c_model: "Model", hr_c_solved: "Solved", hr_c_loop: "Looped", hr_c_timeout: "Hit time limit", hr_c_steps: "Agent steps",
     hr_n1: "This run is small: one attempt per task, so a difference of one or two trials is noise.",
     hr_n2: "On a CPU the task time limits allow only a few dozen steps, and loops usually build up over more turns than that. Read it as how far each harness gets in the time, not as a loop rate.",

@@ -49,7 +49,8 @@ def scan_trial(trial: Path) -> dict | None:
             "stuck": bool(verdict and verdict["stuck"]),
             "ended": verdict["ended"] if verdict else None,
             "steps": len((doc or {}).get("steps") or []),
-            "timeout": bool(error and "Timeout" in error),
+            # A setup timeout means the harness never started, so it is an error, not a time limit.
+            "timeout": bool(error and "Timeout" in error and "Setup" not in error),
             "error": _name(error, "exception") if error else None}
 
 

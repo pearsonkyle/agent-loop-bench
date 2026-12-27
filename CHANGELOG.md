@@ -3,6 +3,18 @@
 The package version follows semantic versioning. The *edition* (`results/edition.json`) is
 separate: it changes only when scores stop being comparable.
 
+## 0.13.0
+
+Edition 0.1: board scores and ranks are unchanged.
+
+- **Terminal-Bench, second round:** our own runs now cover Gemma 4 E4B, LFM3-1.7B and Dory2.0-4B
+  (k=2) under pi, goose, mini-swe-agent, opencode and squishy, 105 trials in all.
+- **opencode rerun:** its session-naming request is now off, because on a one-request-at-a-time
+  server it held up the task. The new opencode rows replace the first round's, and they withdraw
+  the earlier reading that opencode gets fewer steps than the other harnesses.
+- Fix: `alb harness-board local` counted a harness that timed out while installing as a trial that
+  hit its time limit. It now counts it as an error.
+
 ## 0.12.0
 
 - **Harness comparison:** `alb harness-board compare` pairs another harness's run of the board's
