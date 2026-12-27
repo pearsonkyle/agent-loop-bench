@@ -83,3 +83,13 @@ def test_scan_rejects_odd_names(tmp_path: Path) -> None:
     trial(tmp_path / "j", "fix-git", model="m;rm", harness="pi", reward=1.0, exc=None, steps=[])
     with pytest.raises(ValueError):
         harbor_jobs.scan([tmp_path / "j"])
+
+
+def test_setup_timeout_is_an_error_not_a_time_limit(tmp_path: Path) -> None:
+    """The harness never started, so the model did not run out of time."""
+    job = tmp_path / "job"
+    trial(job, "fix-git", model="local/m", harness="opencode", reward=None, exc="AgentSetupTimeoutError", steps=None)
+    rec = harbor_jobs.scan([job])[0]
+    assert rec["timeout"] is False
+    row = harbor_jobs.summarize([rec], {"name": "n", "hardware": "h"})["rows"][0]
+    assert (row["timeout"], row["other_error"]) == (0, 1)
