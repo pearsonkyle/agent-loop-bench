@@ -1,5 +1,8 @@
 # Terminal-Bench through Harbor, with a local model
 
+To run every harness at once with several attempts (for example on a GPU), see
+[`docs/gpu-handoff.md`](../../docs/gpu-handoff.md) and `run_matrix.sh`.
+
 How the second table on the Space's Harnesses page was made. Needs Docker, [Harbor](https://github.com/laude-institute/harbor)
 0.30.0 and a llama.cpp `llama-server`.
 

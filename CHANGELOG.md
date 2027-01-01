@@ -3,6 +3,13 @@
 The package version follows semantic versioning. The *edition* (`results/edition.json`) is
 separate: it changes only when scores stop being comparable.
 
+## 0.13.1
+
+Edition 0.1: scores and ranks are unchanged.
+
+- `scripts/harbor/run_matrix.sh` runs one served model through all five harnesses with several
+  attempts, and `docs/gpu-handoff.md` describes how to repeat the Terminal-Bench comparison on a GPU.
+
 ## 0.13.0
 
 Edition 0.1: board scores and ranks are unchanged.
